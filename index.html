@@ -155,6 +155,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
     <div class="gauge"><div class="h"><span class="mute">Koopdruk laatste 15 min</span><b class="num" id="gK" style="font-size:20px">–</b></div><div class="gbar"><i id="gB" style="background:var(--grn);width:50%"></i><i id="gS" style="background:var(--red);width:50%"></i></div><div class="mute" style="margin-top:6px" id="gT"></div></div>
     <div class="gauge" id="fxPanel"></div>
     <div class="gauge" id="agList"></div>
+    <div class="gauge" id="fedBox"></div>
     <div class="gauge"><div class="h"><span class="mute">Grootste order laatste minuut</span><b class="num" id="wMax" style="font-size:20px">–</b></div><div class="mute" id="wTot"></div></div>
   </div>
 
@@ -688,6 +689,13 @@ function agShow(){const L=evList().filter(e=>e.ms>Date.now()-3600000).slice(0,4)
   $('agList').innerHTML=`<div class="h"><span class="mute">Agenda</span><button data-big="1" id="agKal" style="min-height:28px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12px">Kalender</button></div>`+L.map((e,i)=>`<div class="h" data-ag="${i}" style="cursor:pointer;margin-top:4px;font-size:13px"><span>${esc2(e.naam)}</span><b class="num" style="font-size:13px;color:${e.ms-Date.now()<86400000?'#ff8a3d':'var(--mute)'}">${new Date(e.ms).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} ${new Date(e.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</b></div>`).join('');
   $('agList').querySelectorAll('[data-ag]').forEach(d=>d.onclick=()=>{const all=evList(),t=L[+d.dataset.ag];evIdx=all.findIndex(x=>x.t===t.t);evRender()});
   $('agKal').onclick=()=>$('kalBtn').click()}
+/* FedWatch: kansen volgende Fed-vergadering uit fed.json (bijgewerkt door de nieuwsscan) */
+let FED=null;async function fedLoad(){try{const r=await fetch('fed.json?'+Date.now(),{cache:'no-store'});if(r.ok){FED=await r.json();fedShow()}}catch(e){}}
+function fedShow(){const f=FED;if(!f||!f.kansen)return;const k=f.kansen,d=new Date(f.vergadering+'T12:00:00Z'),dg=Math.ceil((d-Date.now())/864e5);
+  const bar=(n,v,c)=>`<div class="h" style="font-size:13px;margin-top:4px"><span>${n}</span><b class="num">${v}%</b></div><div style="height:6px;background:var(--line);border-radius:3px"><i style="display:block;height:6px;width:${v}%;background:${c};border-radius:3px"></i></div>`;
+  const uit=k.verhoging>=60?'Markt rekent op <b style="color:var(--red)">nog een verhoging</b>: dure dollar, druk op BTC. Valt een cijfer (CPI, banen) hoger uit, dan stijgt deze kans en zakt BTC meestal.':k.verlaging>=60?'Markt rekent op <b style="color:var(--grn)">een verlaging</b>: meestal steun voor BTC.':'Markt twijfelt: cijfers (CPI, banen) kunnen BTC hard laten bewegen.';
+  $('fedBox').innerHTML=`<div class="h"><span class="mute">FedWatch · Fed ${d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} (${dg} d)</span><b class="num" style="font-size:13px">rente ${esc2(f.rente_nu)}</b></div>`+bar('Verhoging',k.verhoging,'var(--red)')+bar('Gelijk',k.gelijk,'var(--amb)')+bar('Verlaging',k.verlaging,'var(--grn)')+`<div style="font-size:12px;margin-top:6px">${uit}</div><div class="mute" style="font-size:11px;margin-top:4px">Laatste besluit ${esc2(f.laatste_besluit)} · stand ${new Date(f.bijgewerkt).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`}
+fedLoad();setInterval(fedLoad,600000);
 fxVol();coins();setInterval(fxVol,20000);setInterval(coins,30000);setTimeout(agShow,2500);setInterval(agShow,60000);
 
 /* ingebouwde YouTube rechts: eigen link of standaard Bloomberg live */

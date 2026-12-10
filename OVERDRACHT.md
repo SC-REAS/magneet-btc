@@ -21,6 +21,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `news.json` | Nieuwsbanner, elk uur bijgewerkt door de geplande taak |
 | `backtest.json` | Uitslag backtest (vakje onder Oefenen) |
 | `cpi_stats.json` | (oud) BTC-beweging rond 12 inflatiecijfers |
+| `fed.json` | FedWatch: rente nu, laatste Fed-besluit en kansen volgende vergadering (vak onder Agenda), elk uur bijgewerkt door de nieuwsscan |
 | `event_stats.json` | BTC-beweging rond CPI, banenrapport en Fed-besluiten (agenda-uitleg) |
 | `OVERDRACHT.md` | Dit bestand |
 
