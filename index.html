@@ -370,14 +370,14 @@ function advies(A,sd,ent){
       ['  Stop long','onder de lont',r(near.p*.994)],['  Winst 1 (50%)','verkopen · weerstand EMA',tL1],['  Winst 2 (50%)','verkopen · magneet boven',tL2],
       ['VERKOOP (short)',P<emaTop?'Bij terugtik onder EMA7/14, trend omlaag':'Niet: koers boven EMA\'s',r(emaTop*.998)],['  Stop short','boven EMA14',r(emaTop*1.006)],['  Winst short','kopen · magneet onder',r(near.p*1.002)]]}
   const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
-  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+lezing(data&&data.H);
+  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+lezing(data&&data.H);try{$('adv').insertAdjacentHTML('afterbegin',watNu(A,sd,ent))}catch(e){}
 }
 
 function render(){
   const{A}=data,P=A.P,sd=$('side').value,ent=num($('ent').value);
   $('pNow').textContent=fmt(P);$('p24').textContent=`${sg(A.ch)} · 24u ${fmt(A.lo24)}–${fmt(A.hi24)}`;
   if(A.mag){const k=Math.round(A.raakV(P,A.mag.p)*100);$('box').hidden=view!=='heat';$('bK').textContent=k+'%';$('bB').style.width=k+'%';$('bP').textContent=`${fmt(A.mag.p)} · ${usd(A.mag.amt)} · zonder trend ${Math.round(A.raakB(P,A.mag.p)*100)}% · ≈ ${eta(A,A.mag.p)}`}
-  const row=(z,col,lab)=>{const k=Math.round(A.raakV(P,z.p)*100);return`<div class="r"><div class="h"><span>${lab}${z===A.mag?' · magneet':''} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,P))}) · ${usd(z.amt)} · verwacht ≈ ${eta(A,z.p)}</span></span><b class="num">${k}%</b></div><div class="bar2"><i style="--c:${col};width:${k}%"></i></div></div>`};
+  const row=(z,col,lab)=>{const k=Math.round(A.raakV(P,z.p)*100);const mg=z===A.mag;return`<div class="r"${mg?' style="border:2px solid #ffd23f;background:rgba(255,210,63,.12)"':''}><div class="h"><span>${mg?'🧲 ':''}${lab}${mg?' · <b style="color:#ffd23f">MAGNEET</b>':''} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,P))}) · ${usd(z.amt)} · verwacht ≈ ${eta(A,z.p)}</span></span><b class="num">${k}%</b></div><div class="bar2"><i style="--c:${mg?'#ffd23f':col};width:${k}%"></i></div></div>`};
   let html='';
   if(!document.body.classList.contains('stream')&&sd!=='none'&&ent>0){const pl=sd==='short'?pct(ent,P):pct(P,ent);html+=`<div class="r"><div class="h"><span>Jouw ${sd} op <span class="num">${fmt(ent)}</span></span><b class="num" style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}</b></div></div>`}
   html+=A.up.slice().sort((x,y)=>y.p-x.p).map((z,i,a)=>row(z,'var(--grn)',`Omhoog ${a.length-i}`)).join('');
@@ -409,7 +409,7 @@ try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('s
 ['side','ent','size'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}catch(e){}if(data)render()}));
 new ResizeObserver(()=>draw()).observe($('chart'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
-tick(true);setInterval(()=>tick(false),15000);setInterval(()=>tick(true),300000);
+tick(true);setInterval(()=>tick(false),5000);setInterval(()=>tick(true),300000);
 
 /* breed scherm */
 $('bigBtn').addEventListener('click',()=>{document.body.classList.add('stream');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}setTimeout(draw,200)});
@@ -833,8 +833,27 @@ function lezing(H){try{if(!H||H.N<40)return'';const N=H.N,c=H.c,o=H.o,h=H.h,l=H.
   L.push(`Volume laatste 8 kaarsen: ${Math.round(vu/(vu+vd)*100)}% bij stijgende, ${Math.round(vd/(vu+vd)*100)}% bij dalende kaarsen`+(bi<i-1?` · grootste balk was ${c[bi]<o[bi]?'rood (verkopers)':'groen (kopers)'}`:''));sc+=vu>vd*1.2?1:vd>vu*1.2?-1:0;
   const hi=Math.max(...h.slice(i-3,i+1)),lo=Math.min(...l.slice(i-3,i+1));
   const opH=Math.max(...h.slice(i-2,i+1)),opL=Math.min(...c.slice(i-2,i+1));
-  const conc=sc>=2?'<b style="color:var(--grn)">Eerder omhoog</b>':sc<=-2?'<b style="color:var(--red)">Eerder omlaag</b>':'<b style="color:var(--amb)">Twijfel — wacht op de sluiting</b>';
+  window.__lz={sc,opH,opL,e28:e28[i],vu,vd};const conc=sc>=2?'<b style="color:var(--grn)">Eerder omhoog</b>':sc<=-2?'<b style="color:var(--red)">Eerder omlaag</b>':'<b style="color:var(--amb)">Twijfel — wacht op de sluiting</b>';
   return `<div class="adv" style="margin-top:8px"><div class="mute">Grafieklezing (${typeof tf==='string'?tf:''}) · ${conc}</div><ul class="pers">${L.map(x=>`<li><details><summary style="cursor:pointer">${x}</summary><div class="mute" style="margin:4px 0 8px;color:var(--ink)">${ul(x)}</div></details></li>`).join('')}<li><details><summary style="cursor:pointer">Sluit een kaars <b>boven ${fmt(Math.round(opH))}</b>: beweging omhoog gaat door. Sluit hij <b>onder ${fmt(Math.round(opL))}</b>: beweging omhoog is voorbij.</summary><div class="mute" style="margin:4px 0 8px;color:var(--ink)">${UL['Sluit een kaars']}</div></details></li><li class="mute" style="font-size:12px">Tik op een regel voor uitleg</li></ul></div>`}catch(e){console.warn('lezing',e);return''}}
+
+/* Wat nu: uitleg in gewone taal, elke verversing opnieuw */
+function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=>fmt(Math.round(x/10)*10);
+  const dn=A.dn.slice().sort((x,y)=>y.p-x.p),up=A.up.slice().sort((x,y)=>x.p-y.p),d1=dn[0],u1=up[0],k=q=>Math.round(A.raakV(P,q.p)*100);
+  const kd=d1?k(d1):0,ku=u1?k(u1):0,cond=(typeof ST!=='undefined'&&ST.cond)||'';
+  const F=[`Koers ${fmt(P)}${cond?` · uur ${cond}`:''} · RSI6 (1u) ${Math.round(A.R6)}`];
+  if(d1)F.push(`Eerste zone omlaag ${fmt(d1.p)} (${sg(pct(d1.p,P))}): ${kd}%`);if(u1)F.push(`Eerste zone omhoog ${fmt(u1.p)} (${sg(pct(u1.p,P))}): ${ku}%`);
+  if(A.mag)F.push(`🧲 Magneet ${fmt(A.mag.p)}: ${k(A.mag)}% — daar gaat de koers waarschijnlijk naartoe`);
+  const I=[];const vp=Math.round(z.vu/(z.vu+z.vd)*100);
+  if(z.sc<=-2)I.push('Verkopers hebben de overhand: trend en kaarsen wijzen omlaag.');else if(z.sc>=2)I.push('Kopers hebben de overhand: trend en kaarsen wijzen omhoog.');else I.push(`Evenwicht: de trend wijst ${A.E7<A.E14?'omlaag':'omhoog'}, maar ${vp}% van het volume ging naar ${vp>=50?'stijgende':'dalende'} kaarsen.`);
+  if(A.R6<30)I.push('RSI onder 30: oververkocht, een stuiter ligt op de loer.');else if(A.R6>70)I.push('RSI boven 70: overkocht, een terugval ligt op de loer.');
+  if(kd>ku+15)I.push(`Omlaag is waarschijnlijker dan omhoog (${kd}% tegen ${ku}%).`);else if(ku>kd+15)I.push(`Omhoog is waarschijnlijker dan omlaag (${ku}% tegen ${kd}%).`);
+  I.push(`Beslissing bij de sluiting: boven ${fmt(Math.round(z.opH))} omhoog, onder ${fmt(Math.round(z.opL))} omlaag.`);
+  const D=[];
+  if(sd==='short'&&ent>0){D.push(`Short: stop boven ${r(Math.max(z.opH,A.E7)*1.002)}`);if(d1)D.push(`Winst nemen (koop-order) rond ${r(d1.p*1.0005)}`);if(d1&&Math.abs(pct(P,d1.p))<.3)D.push('Zone bijna geraakt: neem (deels) winst')}
+  else if(sd==='long'&&ent>0){D.push(`Long: stop onder ${r(Math.min(z.opL,d1?d1.p:z.opL)*.998)}`);if(u1)D.push(`Winst nemen (verkoop-order) rond ${r(u1.p*.9995)}`)}
+  else D.push(`Geen positie: wacht op een 15m-sluiting buiten ${fmt(Math.round(z.opL))}–${fmt(Math.round(z.opH))}`);
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return `<div class="adv" style="border:2px solid #ffd23f"><div class="mute">Wat nu · ${new Date().toLocaleTimeString('nl-NL')}</div><div class="mute" style="margin-top:6px"><b>FEIT</b></div><ul class="pers">${li(F)}</ul><div class="mute"><b>INTERPRETATIE</b></div><ul class="pers">${li(I)}</ul><div class="mute"><b>DOEN</b></div><ul class="pers">${D.map(x=>`<li>🔴 ${x}</li>`).join('')}</ul><div class="mute" style="font-size:11px">Informatie, geen financieel advies</div></div>`}catch(e){console.warn('watNu',e);return''}}
 }
 </script>
 </body>

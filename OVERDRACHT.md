@@ -39,6 +39,9 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Beurstijden**: Tokio, Londen, New York (met zomertijd), waarschuwing 30 min voor opening, alarm 20 min voor New York
 - **Alarm** (knop): geluid, trilling, melding bij "magneet nadert" (0,4%), magneet geraakt, instap (break-even), koers boven EMA's, agenda, belangrijk nieuws. Werkt alleen zolang de pagina openstaat; voor de telefoon in de zak: koersalarmen in Bybit
 - **Agendabalk** met aftellen; tik = agenda om door te bladeren (Vorige/Volgende) met kansen per soort moment uit `event_stats.json` (CPI 12x, banenrapport 10x, Fed 8x), berekening op de markt van nu en advies voor de eigen positie
+- **Wat nu** (geel kader bovenaan het signaalblok): FEIT / INTERPRETATIE / DOEN in gewone taal, ververst elke 5 s, rekent met Mijn positie
+- **Magneet** in de raakkanslijst goud omkaderd met 🧲
+- Pagina ververst koers en zones elke 5 s (was 15 s)
 - **Grafieklezing** (onder het signaalblok, per gekozen tijdvak): EMA7/14-kruising op komst, koers t.o.v. EMA28, lont van de laatste kaars, volume stijgend vs dalend, beslisniveaus (sluiting boven/onder) en een conclusie omhoog / omlaag / twijfel
 - **Redenen** (RSI, EMA, BOLL) zijn aanklikbaar met uitleg: wat het is, wat het nu zegt, wat je ermee doet
 - **95%-vak** in de statusrij: bereik waarbinnen de koers met 95% kans blijft in 24 u (±1,96·σ24)
