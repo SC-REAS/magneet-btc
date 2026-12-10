@@ -38,16 +38,26 @@ ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .disc{display:none}
+#left{margin-top:14px}
+#left h2{margin:0 0 6px}
+.wr{position:relative;height:260px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 110%,#2b1a66,#0d0820 70%);border:1px solid var(--line)}
+.wr canvas{position:absolute;inset:0;width:100%;height:100%}
+.gauge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.gbar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-top:6px;background:var(--line)}
+.gbar i{display:block;height:100%;transition:width .6s}
 .adv{background:linear-gradient(135deg,#2a1d5c,#1a1238);border:1px solid #4a3a90;border-radius:12px;padding:12px 14px;margin-top:14px}
 .adv .a{font-size:19px;font-weight:800;line-height:1.25;margin:2px 0 6px}
 .adv li{color:var(--ink)}
 body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
-body.stream .wrap{max-width:none;height:100vh;padding:18px 24px;display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 22px}
+body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 20px}
 body.stream .top{grid-column:1/-1}
 body.stream h1{font-size:34px}body.stream .price{font-size:52px}
-body.stream .chart{grid-column:1;grid-row:2;height:auto;min-height:0;margin:0}
-body.stream #side2{grid-column:2;grid-row:2;overflow:hidden}
+body.stream .chart{grid-column:2;grid-row:2;height:auto;min-height:0;margin:0}
+body.stream #side2{grid-column:3;grid-row:2;overflow:hidden}
+body.stream #left{grid-column:1;grid-row:2;display:flex;flex-direction:column;min-height:0;margin:0}
+body.stream #left .wr{flex:1;height:auto}
+body.stream #bigBtn{display:none}
 body.stream .tabs,body.stream #set,body.stream #note{display:none}
 body.stream .disc{display:block;grid-column:1/-1;text-align:center;font-size:15px;color:#d9cffc;padding-top:4px}
 body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
@@ -70,7 +80,14 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button></div>
+  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button id="bigBtn" data-big="1" style="margin-left:auto">Breed scherm</button></div>
+
+  <div id="left">
+    <h2>Walvis-radar</h2>
+    <div class="wr"><canvas id="wr"></canvas></div>
+    <div class="gauge"><div class="h"><span class="mute">Koopdruk laatste 15 min</span><b class="num" id="gK" style="font-size:20px">–</b></div><div class="gbar"><i id="gB" style="background:var(--grn);width:50%"></i><i id="gS" style="background:var(--red);width:50%"></i></div><div class="mute" style="margin-top:6px" id="gT"></div></div>
+    <div class="gauge"><div class="h"><span class="mute">Grootste order laatste minuut</span><b class="num" id="wMax" style="font-size:20px">–</b></div><div class="mute" id="wTot"></div></div>
+  </div>
 
   <div id="side2">
   <div id="adv"></div>
@@ -221,12 +238,48 @@ async function tick(full){
   catch(e){$('dot').className='dot err';$('st').textContent='Geen verbinding, nieuwe poging volgt'}
   busy=false}
 
-$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.tf;[...$('tf').children].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.big)return;tf=b.dataset.tf;[...$('tf').children].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
 try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').children].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
 ['side','ent'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value}))}catch(e){}if(data)render()}));
 new ResizeObserver(()=>draw()).observe($('chart'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
 tick(true);setInterval(()=>tick(false),15000);setInterval(()=>tick(true),300000);
+
+/* breed scherm */
+$('bigBtn').addEventListener('click',()=>{document.body.classList.add('stream');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}setTimeout(draw,200)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!/[?&]stream=1/.test(location.search)){document.body.classList.remove('stream');setTimeout(draw,200)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/[?&]stream=1/.test(location.search)){document.body.classList.remove('stream');setTimeout(draw,200)}});
+
+/* walvis-radar: grote transacties als bellen */
+const bub=[],seen={id:0},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let wrFut=true,lastMin=[];
+async function trades(){
+  let r=null;
+  if(wrFut){try{const x=await fetch('https://fapi.binance.com/fapi/v1/aggTrades?symbol=BTCUSDT&limit=300',{cache:'no-store'});if(x.ok)r=await x.json();else wrFut=false}catch(e){wrFut=false}}
+  if(!r){try{const x=await fetch('https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDC&limit=300',{cache:'no-store'});if(x.ok)r=await x.json()}catch(e){}}
+  if(!r)return;const min=wrFut?1:.05,now=Date.now();
+  for(const t of r){if(t.a<=seen.id)continue;const q=+t.q,p=+t.p;lastMin.push({q,p,sell:t.m,T:t.T});if(seen.id&&q>=min)bub.push({q,sell:t.m,p,x:Math.random(),y:1.05,v:.0015+Math.random()*.002,born:now})}
+  seen.id=Math.max(seen.id,...r.map(t=>t.a));lastMin=lastMin.filter(t=>now-t.T<60000);if(bub.length>60)bub.splice(0,bub.length-60);
+  if(lastMin.length){const big=lastMin.reduce((a,b)=>b.q>a.q?b:a);$('wMax').textContent=`${big.q.toFixed(2).replace('.',',')} BTC`;$('wMax').style.color=big.sell?'var(--red)':'var(--grn)';
+    const b=lastMin.filter(t=>!t.sell).reduce((a,t)=>a+t.q,0),s=lastMin.filter(t=>t.sell).reduce((a,t)=>a+t.q,0);$('wTot').textContent=`${big.sell?'verkoop':'koop'} op ${fmt(big.p)} · minuut: ${b.toFixed(1).replace('.',',')} BTC gekocht, ${s.toFixed(1).replace('.',',')} BTC verkocht`}
+}
+async function druk(){
+  let k=null;
+  try{const x=await fetch(wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=15':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1m&limit=15',{cache:'no-store'});if(x.ok)k=await x.json()}catch(e){}
+  if(!k)return;const v=k.reduce((a,x)=>a+ +x[5],0),tb=k.reduce((a,x)=>a+ +x[9],0),p=v?Math.round(tb/v*100):50;
+  $('gK').textContent=p+'% koop';$('gK').style.color=p>=50?'var(--grn)':'var(--red)';$('gB').style.width=p+'%';$('gS').style.width=(100-p)+'%';
+  $('gT').textContent=p>=58?'Kopers zijn agressief: druk omhoog':p<=42?'Verkopers zijn agressief: druk omlaag':'In balans: geen duidelijke kant'}
+function wrDraw(){
+  const cv=$('wr'),W=cv.clientWidth,H=cv.clientHeight;if(!W)return requestAnimationFrame(wrDraw);const d=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  g.strokeStyle='rgba(160,140,255,.12)';for(let r=40;r<Math.max(W,H);r+=40){g.beginPath();g.arc(W/2,H*1.05,r,Math.PI,2*Math.PI);g.stroke()}
+  const now=Date.now(),mxq=Math.max(1,...bub.map(b=>b.q));
+  for(let i=bub.length-1;i>=0;i--){const b=bub[i];if(!still)b.y-=b.v;const age=(now-b.born)/1000;if(b.y<-.1||age>45){bub.splice(i,1);continue}
+    const r=6+Math.sqrt(b.q/mxq)*Math.min(W,H)*.16,x=12+b.x*(W-24),y=b.y*H,a=Math.max(.15,1-age/45);
+    const gr=g.createRadialGradient(x,y,0,x,y,r);const c=b.sell?'255,77,106':'34,211,154';gr.addColorStop(0,`rgba(${c},${.9*a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+    if(r>18){g.fillStyle=`rgba(255,255,255,${a})`;g.font='700 11px system-ui';g.textAlign='center';g.fillText(b.q.toFixed(1).replace('.',','),x,y+4)}}
+  g.textAlign='left';g.fillStyle='rgba(220,210,255,.6)';g.font='11px system-ui';g.fillText(`Groen = koop · rood = verkoop · vanaf ${wrFut?'1':'0,05'} BTC`,8,H-8);
+  requestAnimationFrame(wrDraw)}
+trades();druk();setInterval(trades,4000);setInterval(druk,15000);requestAnimationFrame(wrDraw);
 }
 </script>
 </body>
