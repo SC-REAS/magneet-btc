@@ -82,7 +82,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -106,8 +106,8 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
     <div><label for="size">Grootte (BTC)</label><input id="size" inputmode="decimal"></div>
   </div>
   </div>
-  <div class="disc">Educatief · geen financieel advies · schattingen op basis van openbare Binance-data · SC-REAS N.V. · www.sc-reas.com</div>
-  <p class="mute" id="note">Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
+  <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare Binance-data</div>
+  <p class="mute" id="note">Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
 </div>
 
 <script>
@@ -124,7 +124,7 @@ function rsi(c,n){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d
 const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-y};
 const LEV=[[10,.3],[25,.3],[50,.25],[100,.15]];
 const TF={'15m':{lim:400,show:160,ms:9e5},'1h':{lim:300,show:120,ms:36e5},'4h':{lim:200,show:90,ms:144e5}};
-let zoom=1,tf='15m',K1h=null,data=null,src='',busy=false;
+let view='heat',auto=false,zoom=1,tf='15m',K1h=null,data=null,src='',busy=false;
 
 async function get(path,fut){
   const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&']:['https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&','https://api.binance.com/api/v3/klines?symbol=BTCUSDC&'];
@@ -133,7 +133,7 @@ async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true
 
 /* heatmap: per candle-entry, liquidation level per leverage; band lives from entry until swept */
 function build(K){
-  const N=K.length,o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),q=K.map(k=>+k[7]);
+  const N=K.length,o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),q=K.map(k=>+k[7]),vol=K.map(k=>+k[5]);
   const P=c[N-1],step=Math.max(10,Math.round(P*.0012/10)*10),lo=P*.86,nb=Math.ceil(P*.28/step);
   const grid=Array.from({length:N},()=>new Float32Array(nb)),last=new Float32Array(nb),lastL=new Float32Array(nb),lastS=new Float32Array(nb);
   const idx=p=>Math.floor((p-lo)/step);
@@ -143,7 +143,7 @@ function build(K){
         let t=i+1;for(;t<N;t++){if(side<0?l[t]<=lq:h[t]>=lq)break}
         const amt=w*lw/2;for(let u=i+1;u<Math.min(t,N);u++)grid[u][j]+=amt;
         if(t>=N){last[j]+=amt;(side<0?lastL:lastS)[j]+=amt}}}}
-  return{N,o,h,l,c,P,step,lo,nb,grid,last,lastL,lastS};
+  return{N,o,h,l,c,vol,P,step,lo,nb,grid,last,lastL,lastS};
 }
 
 function analyse(H,K1){
@@ -178,10 +178,17 @@ function draw(){
   g.fillStyle='#120b2b';g.fillRect(0,0,W,Hh);
   let mx=0;for(let i=s0;i<H.N;i++)for(let j=0;j<H.nb;j++)if(H.grid[i][j]>mx)mx=H.grid[i][j];
   const bh=Math.max(1.5,(H.step/(pmax-pmin))*Hh);
-  for(let i=s0;i<H.N;i++){const row=H.grid[i],x=(i-s0)*xw;for(let j=0;j<H.nb;j++){const v=row[j];if(!v)continue;const p=H.lo+(j+.5)*H.step;if(p<pmin||p>pmax)continue;
+  if(view==='heat')for(let i=s0;i<H.N;i++){const row=H.grid[i],x=(i-s0)*xw;for(let j=0;j<H.nb;j++){const v=row[j];if(!v)continue;const p=H.lo+(j+.5)*H.step;if(p<pmin||p>pmax)continue;
       const[r,gg,bb]=heat(Math.pow(v/mx,.45));g.fillStyle=`rgb(${r|0},${gg|0},${bb|0})`;g.fillRect(x,y(p)-bh/2,xw+.6,bh)}}
   for(let i=s0;i<H.N;i++){const x=(i-s0)*xw+xw/2,up=H.c[i]>=H.o[i];g.strokeStyle=up?'#7af5c8':'#ff7a90';g.fillStyle=g.strokeStyle;
     g.beginPath();g.moveTo(x,y(H.h[i]));g.lineTo(x,y(H.l[i]));g.lineWidth=1;g.stroke();const t=y(Math.max(H.o[i],H.c[i])),bt=y(Math.min(H.o[i],H.c[i]));g.fillRect(x-Math.max(1,xw*.32),t,Math.max(2,xw*.64),Math.max(1,bt-t))}
+  if(view==='koers'){
+    const ser=(n)=>{const k=2/(n+1),a=[];let e=H.c[0];for(let i=0;i<H.N;i++){e=i?H.c[i]*k+e*(1-k):e;a.push(e)}return a},line=(a,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();for(let i=s0;i<H.N;i++){const x=(i-s0)*xw+xw/2;i===s0?g.moveTo(x,y(a[i])):g.lineTo(x,y(a[i]))}g.stroke();g.lineWidth=1};
+    const bm=[],bu=[],bl=[];for(let i=0;i<H.N;i++){const a=H.c.slice(Math.max(0,i-19),i+1),m=a.reduce((x,z)=>x+z,0)/a.length,sd=Math.sqrt(a.reduce((x,z)=>x+(z-m)**2,0)/a.length);bm.push(m);bu.push(m+2*sd);bl.push(m-2*sd)}
+    g.fillStyle='rgba(120,100,255,.08)';g.beginPath();for(let i=s0;i<H.N;i++)g.lineTo((i-s0)*xw+xw/2,y(bu[i]));for(let i=H.N-1;i>=s0;i--)g.lineTo((i-s0)*xw+xw/2,y(bl[i]));g.fill();
+    line(bm,'rgba(180,160,255,.5)',1);line(ser(7),'#ffd23f',1.6);line(ser(14),'#6fb8ff',1.6);
+    let mv=0;for(let i=s0;i<H.N;i++)mv=Math.max(mv,H.vol[i]);for(let i=s0;i<H.N;i++){const vh=H.vol[i]/mv*Hh*.16;g.fillStyle=H.c[i]>=H.o[i]?'rgba(34,211,154,.35)':'rgba(255,77,106,.35)';g.fillRect((i-s0)*xw+xw*.15,Hh-vh,xw*.7,vh)}
+    g.font='700 11px system-ui';g.fillStyle='#ffd23f';g.fillText('EMA7',8,16);g.fillStyle='#6fb8ff';g.fillText('EMA14',50,16);g.fillStyle='#b4a0ff';g.fillText('BOLL',100,16)}
   g.fillStyle='#1c1540';g.fillRect(cw,0,axis,Hh);g.font='11px system-ui';g.textAlign='left';
   const st=[100,250,500,1000,2000].find(s=>(pmax-pmin)/s<9)||2000;g.fillStyle='#b9b0e0';
   for(let p=Math.ceil(pmin/st)*st;p<pmax;p+=st){const yy=y(p);g.fillText(fmt(p),cw+6,yy+4);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,yy,cw,1);g.fillStyle='#b9b0e0'}
@@ -224,7 +231,7 @@ function advies(A,sd,ent){
 function render(){
   const{A}=data,P=A.P,sd=$('side').value,ent=num($('ent').value);
   $('pNow').textContent=fmt(P);$('p24').textContent=`${sg(A.ch)} · 24u ${fmt(A.lo24)}–${fmt(A.hi24)}`;
-  if(A.mag){const k=Math.round(A.raakV(P,A.mag.p)*100);$('box').hidden=false;$('bK').textContent=k+'%';$('bB').style.width=k+'%';$('bP').textContent=`${fmt(A.mag.p)} · ${usd(A.mag.amt)}`}
+  if(A.mag){const k=Math.round(A.raakV(P,A.mag.p)*100);$('box').hidden=view!=='heat';$('bK').textContent=k+'%';$('bB').style.width=k+'%';$('bP').textContent=`${fmt(A.mag.p)} · ${usd(A.mag.amt)}`}
   const row=(z,col,lab)=>{const k=Math.round(A.raakV(P,z.p)*100);return`<div class="r"><div class="h"><span>${lab}${z===A.mag?' · magneet':''} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,P))}) · ${usd(z.amt)}</span></span><b class="num">${k}%</b></div><div class="bar2"><i style="--c:${col};width:${k}%"></i></div></div>`};
   let html='';
   if(!document.body.classList.contains('stream')&&sd!=='none'&&ent>0){const pl=sd==='short'?pct(ent,P):pct(P,ent);html+=`<div class="r"><div class="h"><span>Jouw ${sd} op <span class="num">${fmt(ent)}</span></span><b class="num" style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}</b></div></div>`}
@@ -305,6 +312,14 @@ $('zIn').addEventListener('click',()=>setZ(zoom/1.35));$('zOut').addEventListene
 $('chart').addEventListener('wheel',e=>{e.preventDefault();setZ(zoom*(e.deltaY>0?1.15:1/1.15))},{passive:false});
 let pd=0;$('chart').addEventListener('touchmove',e=>{if(e.touches.length!==2)return;e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)setZ(zoom*pd/d);pd=d},{passive:false});
 $('chart').addEventListener('touchend',()=>{pd=0});
+
+/* weergave wisselen: heatmap / koers, automatisch elke 20 s of vast */
+const setView=v=>{view=v;$('vHeat').classList.toggle('on',v==='heat');$('vKoers').classList.toggle('on',v==='koers');if(data)render()};
+$('vHeat').addEventListener('click',()=>{auto=false;$('vAuto').classList.remove('on');setView('heat')});
+$('vKoers').addEventListener('click',()=>{auto=false;$('vAuto').classList.remove('on');setView('koers')});
+$('vAuto').addEventListener('click',()=>{auto=!auto;$('vAuto').classList.toggle('on',auto);$('vAuto').textContent=auto?'Wissel 20 s (aan)':'Wissel 20 s'});
+setInterval(()=>{if(auto)setView(view==='heat'?'koers':'heat')},20000);
+if(/[?&]stream=1/.test(location.search)){auto=true;$('vAuto').classList.add('on');$('vAuto').textContent='Wissel 20 s (aan)'}
 }
 </script>
 </body>
