@@ -82,7 +82,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 
 ## Open punten / volgende stappen
 
-1. **Raakkans "vóór de stop"** bouwen (in plaats van binnen 24 uur) en opnieuw backtesten — daar zit de echte verbetering
+1. **Kans doel vóór stop** staat in "Mijn positie" en in het signaalblok (random walk met trend, σ24 en b). Nog te doen: in de strategieën en backtest gebruiken
 2. Sweep-strategie aanscherpen: minder trades, grotere doelen (past bij "grotere swings"); daarna backtest + papiergeld
 3. **OBS** op de pc inrichten voor YouTube Live (bron: de streamweergave, 1920×1080). De eigenaar plakt zelf de streamsleutel uit YouTube Studio. OBS was gedownload maar nog niet gevonden als app
 4. Eventueel: 3D-wereldbol / eigen "world flow"-weergave
