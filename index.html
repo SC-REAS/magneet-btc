@@ -133,7 +133,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -245,7 +245,7 @@ function build(K){
         let t=i+1;for(;t<N;t++){if(side<0?l[t]<=lq:h[t]>=lq)break}
         const amt=w*lw/2;for(let u=i+1;u<Math.min(t,N);u++)grid[u][j]+=amt;
         if(t>=N){last[j]+=amt;(side<0?lastL:lastS)[j]+=amt}}}}
-  return{N,o,h,l,c,vol,P,step,lo,nb,grid,last,lastL,lastS};
+  return{N,o,h,l,c,vol,P,step,lo,nb,grid,last,lastL,lastS,t:K.map(k=>+k[0])};
 }
 
 function analyse(H,K1){
@@ -306,6 +306,7 @@ function draw(){
   if(!document.body.classList.contains('stream')&&sd!=='none'&&ent>pmin&&ent<pmax){g.strokeStyle='#ffd23f';g.setLineDash([6,4]);g.beginPath();g.moveTo(0,y(ent));g.lineTo(cw,y(ent));g.stroke();g.setLineDash([]);g.fillStyle='#ffd23f';g.font='700 11px system-ui';g.fillText('instap '+fmt(ent),6,y(ent)-4)}
   g.strokeStyle='rgba(255,255,255,.7)';g.setLineDash([2,3]);g.beginPath();g.moveTo(0,y(H.P));g.lineTo(cw,y(H.P));g.stroke();g.setLineDash([]);
   tag(H.P,fmt(H.P),'','#22d39a','#06150f');
+  window.__map={s0,xw,pmin,pmax,Hh,cw,t:H.t,N:H.N};try{drawLines(g)}catch(e){}
 }
 
 
@@ -692,6 +693,26 @@ ytShow();
 const SW=[400,520,680,860];let swI=0;try{swI=+localStorage.getItem('mgSW')||0}catch(e){}
 function swSet(i){swI=Math.max(0,Math.min(SW.length-1,i));document.documentElement.style.setProperty('--sw',SW[swI]+'px');try{localStorage.setItem('mgSW',swI)}catch(e){}setTimeout(draw,250)}
 $('ytL').addEventListener('click',()=>swSet(swI+1));$('ytS').addEventListener('click',()=>swSet(swI-1));swSet(swI);
+
+/* tekenen: horizontale lijnen en trendlijnen, bewaard op dit apparaat, alarm bij doorbreken */
+let LN=[],dMode='',dA=null,lastP=0;try{LN=JSON.parse(localStorage.getItem('mgLines')||'[]')}catch(e){}
+const lnSave=()=>{try{localStorage.setItem('mgLines',JSON.stringify(LN))}catch(e){}};
+const setMode=m=>{dMode=dMode===m?'':m;dA=null;$('dH').classList.toggle('on',dMode==='h');$('dT').classList.toggle('on',dMode==='t');$('chart').style.cursor=dMode?'crosshair':''};
+$('dH').onclick=()=>setMode('h');$('dT').onclick=()=>setMode('t');$('dU').onclick=()=>{LN.pop();lnSave();draw()};$('dX').onclick=()=>{LN=[];lnSave();draw()};
+function mapPt(e){const M=window.__map,r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!M||x>M.cw)return null;
+  const p=M.pmin+(M.Hh-y)/M.Hh*(M.pmax-M.pmin),dt=M.t[1]-M.t[0],i=M.s0+(x/M.xw)-.5,t=M.t[0]+i*dt;return{p,t}}
+$('chart').addEventListener('click',e=>{if(!dMode)return;const q=mapPt(e);if(!q)return;
+  if(dMode==='h'){LN.push({k:'h',p:Math.round(q.p)});lnSave();setMode('h');draw();return}
+  if(!dA){dA=q;draw();return}LN.push({k:'t',a:dA,b:q});dA=null;lnSave();setMode('t');draw()});
+function drawLines(g){const M=window.__map;if(!M)return;const y=p=>M.Hh-(p-M.pmin)/(M.pmax-M.pmin)*M.Hh,dt=M.t[1]-M.t[0],x=t=>((t-M.t[0])/dt-M.s0+.5)*M.xw;
+  g.save();g.lineWidth=1.6;g.font='700 11px system-ui';g.setLineDash([]);
+  for(const L of LN){if(L.k==='h'){const yy=y(L.p);if(yy<0||yy>M.Hh)continue;g.strokeStyle='#00e5ff';g.beginPath();g.moveTo(0,yy);g.lineTo(M.cw,yy);g.stroke();g.fillStyle='#00e5ff';g.fillText(fmt(L.p),6,yy-4)}
+    else{const x1=x(L.a.t),y1=y(L.a.p),x2=x(L.b.t),y2=y(L.b.p);if(x2===x1)continue;const k=(y2-y1)/(x2-x1),xe=M.cw,ye=y1+k*(xe-x1);g.strokeStyle='#ff9f1c';g.beginPath();g.moveTo(x1,y1);g.lineTo(xe,ye);g.stroke();
+      g.fillStyle='#ff9f1c';[[x1,y1],[x2,y2]].forEach(([a,b])=>{g.beginPath();g.arc(a,b,3,0,7);g.fill()});const pNow=L.a.p+(L.b.p-L.a.p)*((M.t[M.N-1]-L.a.t)/(L.b.t-L.a.t));g.fillText(fmt(pNow),Math.max(4,Math.min(xe-60,x2+6)),Math.max(12,Math.min(M.Hh-4,y(pNow)-4)))}}
+  if(dA){g.fillStyle='#ff9f1c';g.beginPath();g.arc(x(dA.t),y(dA.p),4,0,7);g.fill()}
+  g.restore()}
+setInterval(()=>{if(!data)return;const P=data.A.P;if(lastP){for(const L of LN){const lv=L.k==='h'?L.p:L.a.p+(L.b.p-L.a.p)*((Date.now()-L.a.t)/(L.b.t-L.a.t));if((lastP-lv)*(P-lv)<0)alert2('ln'+Math.round(lv)+Math.floor(Date.now()/60000),`Koers door jouw ${L.k==='h'?'lijn':'trendlijn'} op ${fmt(lv)}`)}}lastP=P},5000);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='h')setMode('h');if(e.key==='t')setMode('t');if(e.key==='Escape'&&dMode)setMode(dMode)});
 }
 </script>
 </body>
