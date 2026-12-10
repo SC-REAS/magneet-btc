@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0716">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Magneet BTC Live</title>
+<title>Magneet BTC Live – liquidatie-heatmap, magneten en koop/verkoopsignalen voor bitcoin</title>
+<meta name="description" content="Live bitcoin liquidatie-heatmap met magneetzones, raakkansen, koop- en verkoopsignalen, agenda (CPI, Fed, banenrapport), handelskalender en beurstijden. Gratis, live elke 15 seconden. Made by Jeffrey Pengel.">
+<meta name="keywords" content="bitcoin, BTC, liquidatie heatmap, liquidation heatmap, magneet, koopsignaal, verkoopsignaal, buy signal, sell signal, crypto, Bybit, BTC/USDC">
+<meta name="author" content="Jeffrey Pengel">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sc-reas.github.io/magneet-btc/">
+<meta property="og:title" content="Magneet BTC Live – bitcoin liquidatie-heatmap en signalen">
+<meta property="og:description" content="Live magneetzones, raakkansen en koop/verkoopsignalen voor bitcoin. Made by Jeffrey Pengel.">
+<meta property="og:url" content="https://sc-reas.github.io/magneet-btc/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Magneet BTC Live","url":"https://sc-reas.github.io/magneet-btc/","applicationCategory":"FinanceApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Jeffrey Pengel"},"description":"Live bitcoin liquidatie-heatmap met magneetzones, raakkansen en koop/verkoopsignalen.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 :root{--bg:#0a0716;--card:#141029;--ink:#eee9ff;--mute:#9a92bd;--line:#2a2350;--red:#ff4d6a;--grn:#22d39a;--amb:#ffd23f}
 *{box-sizing:border-box;min-width:0}
@@ -192,7 +203,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   </div>
   </div>
   <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare Binance-data</div>
-  <p class="mute" id="note">Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
+  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
 </div>
 <div id="tv" hidden style="position:fixed;right:14px;bottom:14px;width:min(420px,92vw);aspect-ratio:16/9;z-index:50;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);border:2px solid #ffd23f;background:#000">
   <button id="tvX" style="position:absolute;right:6px;top:6px;z-index:2;min-height:32px;padding:2px 10px;border-radius:8px;border:0;background:#ffd23f;color:#111;font-weight:800">Sluiten</button>
@@ -279,6 +290,9 @@ function draw(){
     line(bm,'rgba(180,160,255,.5)',1);line(ser(7),'#ffd23f',1.6);line(ser(14),'#6fb8ff',1.6);
     let mv=0;for(let i=s0;i<H.N;i++)mv=Math.max(mv,H.vol[i]);for(let i=s0;i<H.N;i++){const vh=H.vol[i]/mv*Hh*.16;g.fillStyle=H.c[i]>=H.o[i]?'rgba(34,211,154,.35)':'rgba(255,77,106,.35)';g.fillRect((i-s0)*xw+xw*.15,Hh-vh,xw*.7,vh)}
     g.font='700 11px system-ui';g.fillStyle='#ffd23f';g.fillText('EMA7',8,16);g.fillStyle='#6fb8ff';g.fillText('EMA14',50,16);g.fillStyle='#b4a0ff';g.fillText('BOLL',100,16)}
+  {const k7=2/8,k14=2/15;let a=H.c[0],b=H.c[0];const sig=[];for(let i=0;i<H.N;i++){const pa=a,pb=b;a=i?H.c[i]*k7+a*(1-k7):a;b=i?H.c[i]*k14+b*(1-k14):b;if(i>20){if(pa<=pb&&a>b)sig.push({i,t:'B'});else if(pa>=pb&&a<b)sig.push({i,t:'S'})}}
+   window.__sig=sig.length?{...sig[sig.length-1],ms:TF[tf]&&H.N?Date.now()-(H.N-1-sig[sig.length-1].i)*({'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'4h':144e5,'12h':432e5,'1d':864e5,'1w':6048e5}[tf]):0}:null;
+   for(const x of sig){if(x.i<s0)continue;const cx=(x.i-s0)*xw+xw/2,buy=x.t==='B',yy=buy?y(H.l[x.i])+14:y(H.h[x.i])-14;g.fillStyle=buy?'#22d39a':'#ff4d6a';g.beginPath();g.arc(cx,yy,8,0,7);g.fill();g.fillStyle='#0a0716';g.font='800 10px system-ui';g.textAlign='center';g.fillText(x.t,cx,yy+3.5);g.textAlign='left'}}
   g.fillStyle='#1c1540';g.fillRect(cw,0,axis,Hh);g.font='11px system-ui';g.textAlign='left';
   const st=[100,250,500,1000,2000].find(s=>(pmax-pmin)/s<9)||2000;g.fillStyle='#b9b0e0';
   for(let p=Math.ceil(pmin/st)*st;p<pmax;p+=st){const yy=y(p);g.fillText(fmt(p),cw+6,yy+4);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,yy,cw,1);g.fillStyle='#b9b0e0'}
@@ -434,7 +448,7 @@ function alert2(key,txt){if(!alarm||fired[key]&&Date.now()-fired[key]<600000)ret
   try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
   try{if('Notification' in window&&Notification.permission==='granted')new Notification('Magneet BTC',{body:txt})}catch(e){}}
 $('alBar').addEventListener('click',()=>{$('alBar').hidden=true});
-function checkAlarm(){if(!data)return;const A=data.A,P=A.P,near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],emaTop=Math.max(A.E7,A.E14,A.BM);
+function checkAlarm(){if(!data)return;{const x=window.__sig;if(x&&Date.now()-x.ms<20*60000)alert2('sig'+tf+x.t+Math.round(x.ms/6e4),`${x.t==='B'?'Koopsignaal':'Verkoopsignaal'} gedetecteerd (${tf}): EMA7 kruist EMA14 ${x.t==='B'?'omhoog':'omlaag'}`)}const A=data.A,P=A.P,near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],emaTop=Math.max(A.E7,A.E14,A.BM);
   if(near){const d=pct(P,near.p);if(d<=.4&&d>.12)alert2('nadert'+Math.round(near.p),`Koers nadert magneet ${fmt(near.p)} (nog ${d.toFixed(1).replace('.',',')}%)`);if(d<=.12)alert2('raak'+Math.round(near.p),`Magneet ${fmt(near.p)} geraakt: tijd om je orders te checken`)}
   if(P>emaTop)alert2('trend'+Math.round(emaTop/100),`Koers boven EMA's/BOLL (${fmt(emaTop)}): daling voorbij, stop checken`);
   const ent=num($('ent').value),sd=$('side').value;if(sd!=='none'&&ent>0){if(sd==='short'?P<=ent:P>=ent)alert2('be'+ent,`Koers op je instap ${fmt(ent)}: break-even`)}}
@@ -594,6 +608,7 @@ async function stat1m(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klin
 async function stat52(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=365':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1d&limit=365';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=await r.json();ST.y={lo:Math.min(...k.map(x=>+x[3])),hi:Math.max(...k.map(x=>+x[2]))}}}catch(e){}}
 function statShow(){if(!data)return;condCalc();const A=data.A,P=A.P,pos=(lo,hi)=>Math.max(0,Math.min(100,(P-lo)/(hi-lo)*100)),col=ST.cond==='BULLISH'?'var(--grn)':ST.cond==='BEARISH'?'var(--red)':'var(--amb)';
   $('stats').innerHTML=`<div class="c"><span class="mute">Marktconditie (1u)</span><b style="color:${col}">${ST.cond||'–'}</b><span class="mute">sinds ${ST.since?dur(ST.since):'–'} geleden</span></div>
+  ${(()=>{const x=window.__sig;if(!x)return'';const buy=x.t==='B';return `<div class="c" style="border-color:${buy?'var(--grn)':'var(--red)'}"><span class="mute">Signaal (${tf})</span><b style="color:${buy?'var(--grn)':'var(--red)'}">${buy?'KOOPSIGNAAL':'VERKOOPSIGNAAL'}</b><span class="mute">gedetecteerd ${dur(Date.now()-x.ms)} geleden</span></div>`})()}
   <div class="c"><span class="mute">Transacties laatste minuut</span><b class="num">${ST.tpm?ST.tpm.toLocaleString('nl-NL'):'–'}</b><span class="mute">${ST.vol?ST.vol.toFixed(1).replace('.',',')+' BTC verhandeld':''}</span></div>
   ${(()=>{const f=(d)=>{let a=P,b=P*(1+d*.15);for(let i=0;i<40;i++){const m=(a+b)/2;A.raakV(P,m)>=.95?a=m:b=m}return a};const u=f(1),l=f(-1);return `<div class="c" style="border-color:#ffd23f"><span class="mute">95% kans binnen 24u</span><b class="num" style="font-size:15px"><span style="color:var(--red)">↓ ${fmt(l)}</span> · <span style="color:var(--grn)">↑ ${fmt(u)}</span></b><span class="mute">${pct(l,P).toFixed(1).replace('.',',')}% / +${pct(u,P).toFixed(1).replace('.',',')}%</span></div>`})()}
   <div class="c"><span class="mute">Dagbereik (24u)</span><b class="num" style="font-size:14px">${fmt(A.lo24)} – ${fmt(A.hi24)}</b><div class="rng"><i style="left:${pos(A.lo24,A.hi24)}%"></i></div></div>
