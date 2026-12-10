@@ -67,7 +67,12 @@ body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;gri
 body.stream .top{grid-column:1/-1}
 body.stream h1{font-size:34px}body.stream .price{font-size:52px}
 body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
-body.stream #side2{grid-column:3;grid-row:3;overflow:hidden}
+body.stream #side2{grid-column:3;grid-row:3;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}
+body.stream #side2::-webkit-scrollbar{display:none}
+body.stream #side2 .r{padding:8px 12px;margin-bottom:5px}
+body.stream #side2 .h b{font-size:22px}
+body.stream #side2 h2{margin:10px 0 6px}
+body.stream #adv .a{font-size:16px}
 body.stream #left{grid-column:1;grid-row:3;display:flex;flex-direction:column;min-height:0;margin:0}
 body.stream #left .wr{flex:1;height:auto}
 body.stream #bigBtn{display:none}
@@ -552,6 +557,9 @@ function statShow(){if(!data)return;condCalc();const A=data.A,P=A.P,pos=(lo,hi)=
   <div class="c"><span class="mute">Dagbereik (24u)</span><b class="num" style="font-size:14px">${fmt(A.lo24)} – ${fmt(A.hi24)}</b><div class="rng"><i style="left:${pos(A.lo24,A.hi24)}%"></i></div></div>
   <div class="c"><span class="mute">52 weken</span><b class="num" style="font-size:14px">${ST.y?fmt(ST.y.lo)+' – '+fmt(ST.y.hi):'–'}</b><div class="rng">${ST.y?`<i style="left:${pos(ST.y.lo,ST.y.hi)}%"></i>`:''}</div></div>`}
 stat1m();stat52();setInterval(stat1m,10000);setInterval(stat52,3600000);setInterval(statShow,5000);setTimeout(statShow,4000);
+
+/* streamweergave: rechterkolom loopt langzaam door zodat alles in beeld komt */
+if(/[?&]stream=1/.test(location.search)){setInterval(()=>{const c=$('side2');if(c.matches(':hover'))return;const max=c.scrollHeight-c.clientHeight;if(max<=4)return;c.scrollTop=c.scrollTop>=max-4?0:Math.min(max,c.scrollTop+c.clientHeight*.6)},7000)}
 }
 </script>
 </body>
