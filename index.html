@@ -95,6 +95,7 @@ body.stream h1{font-size:34px}body.stream .price{font-size:52px}
 body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
 body.stream #side2{grid-column:3;grid-row:3;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}
 body.stream #side2::-webkit-scrollbar{display:none}
+.pinbtn{display:none}body.stream .pinbtn{display:block;position:sticky;top:0;z-index:5;margin:0 0 6px auto;padding:4px 10px;font-size:13px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px;cursor:pointer}.pinbtn.on{background:#f5c518;color:#111;border-color:#f5c518}
 body.stream #side2 .r{padding:8px 12px;margin-bottom:5px}
 body.stream #side2 .h b{font-size:22px}
 body.stream #side2 h2{margin:10px 0 6px}
@@ -157,7 +158,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
     <div class="gauge"><div class="h"><span class="mute">Grootste order laatste minuut</span><b class="num" id="wMax" style="font-size:20px">–</b></div><div class="mute" id="wTot"></div></div>
   </div>
 
-  <div id="side2">
+  <div id="side2"><button id="pinBtn" class="pinbtn" title="Kolom vastzetten / laten meelopen">📌 Vastzetten</button>
   <div id="ytBox" hidden style="margin-bottom:8px"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Zoekwoord of YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Zoek / toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div><div id="ytRes" style="max-height:320px;overflow-y:auto;margin-top:6px"></div></div>
   <div id="adv"></div>
@@ -636,7 +637,11 @@ function statShow(){if(!data)return;condCalc();const A=data.A,P=A.P,pos=(lo,hi)=
 stat1m();stat52();setInterval(stat1m,10000);setInterval(stat52,3600000);setInterval(statShow,5000);setTimeout(statShow,4000);
 
 /* streamweergave: rechterkolom loopt langzaam door zodat alles in beeld komt */
-if(/[?&]stream=1/.test(location.search)){setInterval(()=>{const c=$('side2');if(c.matches(':hover'))return;const max=c.scrollHeight-c.clientHeight;if(max<=4)return;c.scrollTop=c.scrollTop>=max-4?0:Math.min(max,c.scrollTop+c.clientHeight*.6)},7000)}
+let pinVast=false;try{pinVast=localStorage.getItem('mbPin')==='1'}catch(e){}
+function pinZet(v){pinVast=v;try{localStorage.setItem('mbPin',v?'1':'0')}catch(e){}const b=$('pinBtn');b.classList.toggle('on',v);b.textContent=v?'📌 Vast (tik = meelopen)':'📌 Vastzetten'}
+pinZet(pinVast);$('pinBtn').addEventListener('click',()=>pinZet(!pinVast));
+let pinTouch=0;['touchstart','wheel'].forEach(e=>$('side2').addEventListener(e,()=>{pinTouch=Date.now()},{passive:true}));
+if(/[?&]stream=1/.test(location.search)){setInterval(()=>{const c=$('side2');if(pinVast||Date.now()-pinTouch<60000||c.matches(':hover'))return;const max=c.scrollHeight-c.clientHeight;if(max<=4)return;c.scrollTop=c.scrollTop>=max-4?0:Math.min(max,c.scrollTop+c.clientHeight*.6)},7000)}
 
 /* uitleg bij elke reden: wat het is, wat het nu zegt, wat je ermee doet */
 function uitleg(w,A){const P=A.P,emaTop=Math.max(A.E7,A.E14);
