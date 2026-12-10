@@ -50,6 +50,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Live tv-popup** (Bloomberg Television, kanaal UCIALMKvObZNtJ6AmdCLP7Lg) rond agendamomenten of via knop "Live tv"
 - **Nieuwsbanner** uit `news.json`
 - **Winstdoel in euro** (op welke koers sluiten, met kosten en raakkans) en **puntendoel** (kans op ±X punten, benodigde BTC-grootte voor €-doel); EUR/USD live van Binance
+- **Mijn positie** (knop bovenin, ook in streamweergave): richting, aankoopprijs, grootte; toont winst/verlies in punten, % en $ na kosten; advies in het signaalblok rekent met je positie (vinkje "ook in streamweergave")
 - **Inkomen**: handmatig boeken, totaal per maand (opgeslagen op het eigen apparaat)
 - **Oefenen met papiergeld**: $1.000, 2x hefboom, 0,1% kosten per kant. Strategieën: "Sweep en EMA-afwijzing" en "Snelle winst bij hoge kans" (drempel 80/90/95%, winst na 10/20/30/50% van de weg). Loopt alleen zolang de pagina open is
 

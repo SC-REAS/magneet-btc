@@ -95,6 +95,10 @@ body.stream h1{font-size:34px}body.stream .price{font-size:52px}
 body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
 body.stream #side2{grid-column:3;grid-row:3;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}
 body.stream #side2::-webkit-scrollbar{display:none}
+
+#posDlg{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}#posDlg.open{display:flex}
+#posDlg .bx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:300px;display:grid;gap:10px}
+#posDlg label{font-size:13px;color:var(--mute)}#posDlg input,#posDlg select{width:100%;padding:8px;font-size:16px;background:#0f0a24;color:inherit;border:1px solid var(--line);border-radius:8px}
 .pinbtn{display:none}body.stream .pinbtn{display:block;position:sticky;top:0;z-index:5;margin:0 0 6px auto;padding:4px 10px;font-size:13px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px;cursor:pointer}.pinbtn.on{background:#f5c518;color:#111;border-color:#f5c518}
 body.stream #side2 .r{padding:8px 12px;margin-bottom:5px}
 body.stream #side2 .h b{font-size:22px}
@@ -147,7 +151,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="posBtn" style="font-weight:700">Mijn positie</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -227,6 +231,13 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
   <iframe id="tvF" title="Live zakelijk nieuws" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </div>
 
+<div id="posDlg"><div class="bx"><b>Mijn positie</b>
+<div><label>Richting</label><select id="pSide"><option value="none">Geen</option><option value="long">Long (gekocht)</option><option value="short">Short (verkocht)</option></select></div>
+<div><label>Aankoopprijs / instap</label><input id="pEnt" inputmode="decimal" placeholder="bv. 48390"></div>
+<div><label>Grootte (BTC)</label><input id="pSize" inputmode="decimal" placeholder="bv. 0,1"></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="pStream" style="width:auto"> Ook tonen in streamweergave</label>
+<div id="pRes" class="num"></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button id="pWis">Wissen</button><button id="pOk" style="font-weight:700">Opslaan</button></div></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -371,7 +382,7 @@ function render(){
   const near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],nxt=near&&A.dn.filter(z=>z.p<near.p*.99).sort((x,y)=>y.p-x.p)[0];
   if(near&&nxt){const tgt=Math.max(Math.min(A.E7,A.E14,A.BM),near.p*1.005);let u=A.raakV(near.p,tgt),d=A.raakV(near.p,nxt.p);if(A.R6<35)u*=1.15;const pu=Math.round(u/(u+d)*100);
     html+=`<div class="r"><div class="mute" style="margin-bottom:4px">Daarna, als ${fmt(near.p)} geraakt is</div><div class="h"><span>Stuiter omhoog <span class="num mute">${fmt(tgt)}</span></span><b class="num" style="color:var(--grn)">${pu}%</b></div><div class="h" style="margin-top:4px"><span>Verder omlaag <span class="num mute">${fmt(nxt.p)}</span></span><b class="num" style="color:var(--red)">${100-pu}%</b></div><div class="bar2"><i style="--c:var(--grn);width:${pu}%"></i></div></div>`}
-  advies(A,document.body.classList.contains('stream')?'none':sd,ent);
+  advies(A,document.body.classList.contains('stream')&&!posStream?'none':sd,ent);
   $('pr').innerHTML=html;$('why').innerHTML=A.why.map(w=>`<li><details><summary style="cursor:pointer">${w.replace(/[<>&]/g,'')}</summary><div style="color:var(--ink);margin:4px 0 8px">${uitleg(w,A)}</div></details></li>`).join('');
   draw();
 }
@@ -776,6 +787,18 @@ if(new URLSearchParams(location.search).get('view')==='tv'){$('tvwF').src=tvwSrc
    g.font='700 12px system-ui';const iw=g.measureText(info).width+16;g.fillStyle='rgba(10,7,22,.85)';g.fillRect(M.cw-iw-6,6,iw,22);g.fillStyle=ch2>=0?'#7af5c8':'#ff7a90';g.fillText(info,M.cw-iw+2,21)}
 }
 }
+
+/* Mijn positie: invullen in elke weergave, ook stream */
+let posStream=true;try{posStream=localStorage.getItem('mgPosStream')!=='0'}catch(e){}
+function posRes(){const sd=$('pSide').value,e=num($('pEnt').value),z=num($('pSize').value)||0,P=data&&data.H?data.H.P:0;
+  if(sd==='none'||!(e>0)||!(P>0)){$('pRes').textContent='';return}const d=sd==='long'?P-e:e-P,usdv=d*z,fee=z*(e+P)*.001;
+  $('pRes').innerHTML=`Koers ${fmt(P)} · ${d>=0?'+':''}${fmt(Math.round(d))} punten (${(d/e*100).toFixed(2).replace('.',',')}%)${z?` · ${usdv>=0?'+':''}$${usdv.toFixed(2).replace('.',',')} · na kosten ${(usdv-fee)>=0?'+':''}$${(usdv-fee).toFixed(2).replace('.',',')}`:''}`}
+$('posBtn').addEventListener('click',()=>{$('pSide').value=$('side').value;$('pEnt').value=$('ent').value;$('pSize').value=$('size').value;$('pStream').checked=posStream;posRes();$('posDlg').classList.add('open')});
+['pSide','pEnt','pSize'].forEach(k=>$(k).addEventListener('input',posRes));
+$('posDlg').addEventListener('click',e=>{if(e.target.id==='posDlg')$('posDlg').classList.remove('open')});
+function posSet(sd,e,z){$('side').value=sd;$('ent').value=e;$('size').value=z;$('size').dispatchEvent(new Event('change'))}
+$('pOk').addEventListener('click',()=>{posStream=$('pStream').checked;try{localStorage.setItem('mgPosStream',posStream?'1':'0')}catch(e){}posSet($('pSide').value,$('pEnt').value,$('pSize').value);$('posDlg').classList.remove('open')});
+$('pWis').addEventListener('click',()=>{posSet('none','','');$('posDlg').classList.remove('open')});
 </script>
 </body>
 </html>
