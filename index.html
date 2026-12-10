@@ -789,7 +789,6 @@ if(new URLSearchParams(location.search).get('view')==='tv'){$('tvwF').src=tvwSrc
    const ch2=(H.c[i]-H.o[i])/H.o[i]*100,info=`O ${fmt(H.o[i])}  H ${fmt(H.h[i])}  L ${fmt(H.l[i])}  C ${fmt(H.c[i])}  ${(ch2>=0?'+':'')+ch2.toFixed(2).replace('.',',')}%   ·   liquidaties hier ≈ ${usd(liq)}`;
    g.font='700 12px system-ui';const iw=g.measureText(info).width+16;g.fillStyle='rgba(10,7,22,.85)';g.fillRect(M.cw-iw-6,6,iw,22);g.fillStyle=ch2>=0?'#7af5c8':'#ff7a90';g.fillText(info,M.cw-iw+2,21)}
 }
-}
 
 /* Mijn positie: invullen in elke weergave, ook stream */
 let posStream=true;try{posStream=localStorage.getItem('mgPosStream')!=='0'}catch(e){}
@@ -835,6 +834,7 @@ function lezing(H){try{if(!H||H.N<40)return'';const N=H.N,c=H.c,o=H.o,h=H.h,l=H.
   const opH=Math.max(...h.slice(i-2,i+1)),opL=Math.min(...c.slice(i-2,i+1));
   const conc=sc>=2?'<b style="color:var(--grn)">Eerder omhoog</b>':sc<=-2?'<b style="color:var(--red)">Eerder omlaag</b>':'<b style="color:var(--amb)">Twijfel — wacht op de sluiting</b>';
   return `<div class="adv" style="margin-top:8px"><div class="mute">Grafieklezing (${typeof tf==='string'?tf:''}) · ${conc}</div><ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}<li>Sluit een kaars <b>boven ${fmt(Math.round(opH))}</b>: beweging omhoog gaat door. Sluit hij <b>onder ${fmt(Math.round(opL))}</b>: beweging omhoog is voorbij.</li></ul></div>`}catch(e){console.warn('lezing',e);return''}}
+}
 </script>
 </body>
 </html>
