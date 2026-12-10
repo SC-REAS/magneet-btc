@@ -60,7 +60,9 @@ body.stream #side2{grid-column:3;grid-row:2;overflow:hidden}
 body.stream #left{grid-column:1;grid-row:2;display:flex;flex-direction:column;min-height:0;margin:0}
 body.stream #left .wr{flex:1;height:auto}
 body.stream #bigBtn{display:none}
-body.stream .tabs,body.stream #set,body.stream #note,body.stream #paper,body.stream #goal{display:none}
+body.stream #tf{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:40;margin:0;padding:6px;border-radius:12px;background:rgba(10,7,22,.85);opacity:0;transition:opacity .3s}
+body.stream:hover #tf,body.stream #tf:focus-within{opacity:1}
+body.stream .tabs:not(#tf),body.stream #set,body.stream #note,body.stream #paper,body.stream #goal{display:none}
 body.stream .disc{display:block;grid-column:1/-1;text-align:center;font-size:15px;color:#d9cffc;padding-top:4px}
 body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -329,7 +331,7 @@ async function druk(){
 let front=.5;const boom=[];
 function wrDraw(){
   const cv=$('wr'),W=cv.clientWidth,H=cv.clientHeight;if(!W)return requestAnimationFrame(wrDraw);const d=Math.min(2,devicePixelRatio||1);
-  if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
   const b=lastMin.filter(t=>!t.sell).reduce((a,t)=>a+t.q,0),s=lastMin.filter(t=>t.sell).reduce((a,t)=>a+t.q,0),tg=(b+s)?.5+.38*(b-s)/(b+s):.5;
   front+=(tg-front)*.02;const fx=front*W;
   const gl=g.createLinearGradient(0,0,W,0);gl.addColorStop(0,'#08261c');gl.addColorStop(Math.max(.01,front-.02),'#0c3a29');gl.addColorStop(Math.min(.99,front+.02),'#3a0c19');gl.addColorStop(1,'#26080f');g.fillStyle=gl;g.fillRect(0,0,W,H);
@@ -490,6 +492,9 @@ function incShow(){const m=new Date().toISOString().slice(0,7),mm=INC.filter(x=>
   $('incLog').innerHTML=INC.slice(-6).reverse().map(x=>`${new Date(x.d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}: € ${x.e.toLocaleString('nl-NL')}`).join(' · ')}
 $('incAdd').addEventListener('click',()=>{const e=num($('incAmt').value);if(!isFinite(e))return;INC.push({d:new Date().toISOString(),e});try{localStorage.setItem('mgInc',JSON.stringify(INC))}catch(x){}$('incAmt').value='';incShow()});
 ['gEur','side','ent','size'].forEach(k=>$(k).addEventListener('input',goal));setInterval(goal,5000);incShow();
+
+/* sneltoetsen voor tijdvak: 1..0 */
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const order=['1m','3m','5m','15m','30m','1h','4h','12h','1d','1w'],i='1234567890'.indexOf(e.key);if(i>=0){const b=document.querySelector(`[data-tf="${order[i]}"]`);b&&b.click()}});
 }
 </script>
 </body>
