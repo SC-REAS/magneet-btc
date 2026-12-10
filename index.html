@@ -99,6 +99,12 @@ body.stream #side2::-webkit-scrollbar{display:none}
 #posDlg{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}#posDlg.open{display:flex}
 #posDlg .bx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:300px;display:grid;gap:10px}
 #posDlg label{font-size:13px;color:var(--mute)}#posDlg input,#posDlg select{width:100%;padding:8px;font-size:16px;background:#0f0a24;color:inherit;border:1px solid var(--line);border-radius:8px}
+
+#lesDlg{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.6);overflow:auto;padding:30px 10px}#lesDlg.open{display:flex}
+#lesDlg .bx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:760px;width:100%}
+#lesDlg .les{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}#lesDlg .les h4{margin:0 0 6px}
+#lesDlg .qb{display:flex;gap:8px;margin-top:8px}#lesDlg .qb button{flex:1;min-height:38px;font-weight:700}
+#lesDlg svg{background:#0f0a24;border-radius:8px}
 .pinbtn{display:none}body.stream .pinbtn{display:block;position:sticky;top:0;z-index:5;margin:0 0 6px auto;padding:4px 10px;font-size:13px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px;cursor:pointer}.pinbtn.on{background:#f5c518;color:#111;border-color:#f5c518}
 body.stream #side2 .r{padding:8px 12px;margin-bottom:5px}
 body.stream #side2 .h b{font-size:22px}
@@ -151,7 +157,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -239,6 +245,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
 <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="pStream" style="width:auto"> Ook tonen in streamweergave</label>
 <div id="pRes" class="num"></div>
 <div style="display:flex;gap:8px;justify-content:flex-end"><button id="pWis">Wissen</button><button id="pOk" style="font-weight:700">Opslaan</button></div></div></div>
+<div id="lesDlg"><div class="bx"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">📘 Lessen van vandaag</b><button id="lesX">✕ Sluiten</button></div><div id="lesBody" class="mute" style="margin-top:8px">Laden…</div></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -854,6 +861,55 @@ function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=
   else D.push(`Geen positie: wacht op een 15m-sluiting buiten ${fmt(Math.round(z.opL))}–${fmt(Math.round(z.opH))}`);
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
   return `<div class="adv" style="border:2px solid #ffd23f"><div class="mute">Wat nu · ${new Date().toLocaleTimeString('nl-NL')}</div><div class="mute" style="margin-top:6px"><b>FEIT</b></div><ul class="pers">${li(F)}</ul><div class="mute"><b>INTERPRETATIE</b></div><ul class="pers">${li(I)}</ul><div class="mute"><b>DOEN</b></div><ul class="pers">${D.map(x=>`<li>🔴 ${x}</li>`).join('')}</ul><div class="mute" style="font-size:11px">Informatie, geen financieel advies</div></div>`}catch(e){console.warn('watNu',e);return''}}
+
+/* Lessen: zoekt kaarspatronen in de 15m-kaarsen van de laatste 24 uur en laat zien wat er daarna gebeurde */
+const LEX={
+ hamer:['Hamer','Klein lichaam bovenaan, lange lont onder (minstens 2× het lichaam). Verkopers duwden de koers omlaag, kopers duwden hem terug.','Na een daling vaak het begin van een stuiter omhoog. Sterker als hij op een magneet of steun staat.','up'],
+ ster:['Vallende ster','Klein lichaam onderaan, lange lont boven. Kopers duwden omhoog, verkopers duwden terug.','Na een stijging vaak het begin van een daling. Sterker tegen een EMA of weerstand.','down'],
+ doji:['Doji','Opening en slot bijna gelijk: lichaam heel klein. Kopers en verkopers in evenwicht.','Besluiteloosheid. De kaars erna bepaalt de richting; wacht op die sluiting.','?'],
+ bullEng:['Opslokkende kaars omhoog (bullish engulfing)','Een groene kaars die de hele vorige rode kaars omsluit.','Kopers nemen het over. Na een daling vaak een omkeer omhoog.','up'],
+ bearEng:['Opslokkende kaars omlaag (bearish engulfing)','Een rode kaars die de hele vorige groene kaars omsluit.','Verkopers nemen het over. Na een stijging vaak een omkeer omlaag.','down'],
+ grootRood:['Grote rode kaars met veel volume','Een kaars die minstens 2× zo groot is als normaal, met hoog volume, en omlaag sluit.','Paniek of grote verkoper. Vaak volgt eerst een korte stuiter, daarna gaat de daling verder als de trend omlaag is.','down'],
+ grootGroen:['Grote groene kaars met veel volume','Een kaars die minstens 2× zo groot is als normaal, met hoog volume, en omhoog sluit.','Sterke kopers. Bij een trend omhoog vaak doorgaan; tegen de trend in vaak een stuiter die terugvalt.','up'],
+ kruisOp:['EMA-kruising omhoog (B)','EMA7 kruist van onder door EMA14.','Korte trend draait omhoog. Betrouwbaarder als het uur ook omhoog wijst.','up'],
+ kruisNeer:['EMA-kruising omlaag (S)','EMA7 kruist van boven door EMA14.','Korte trend draait omlaag. Betrouwbaarder als het uur ook omlaag wijst.','down']};
+let LES=[],lesQ={};
+async function lesLoad(){$('lesBody').innerHTML='Laden…';try{const r=await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDC&interval=15&limit=110',{cache:'no-store'});const j=await r.json();
+  const K=j.result.list.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})).reverse();lesMake(K)}catch(e){$('lesBody').textContent='Kon de kaarsen niet ophalen. Probeer het zo opnieuw.'}}
+function lesMake(K){const n=K.length,body=k=>Math.abs(k.c-k.o),rng=k=>k.h-k.l,avg=K.reduce((a,k)=>a+rng(k),0)/n,avV=K.reduce((a,k)=>a+k.v,0)/n;
+  const ema=(m)=>{const a=[],q=2/(m+1);let e=K[0].c;K.forEach((k,i)=>{e=i?k.c*q+e*(1-q):e;a.push(e)});return a},e7=ema(7),e14=ema(14);
+  const F=[],start=Date.now()-24*3600e3;
+  for(let i=15;i<n-4;i++){const k=K[i],p=K[i-1],b=body(k)||1,up=k.h-Math.max(k.o,k.c),dn=Math.min(k.o,k.c)-k.l;if(k.t<start)continue;
+    const trendDn=K[i-4].c>k.c,trendUp=K[i-4].c<k.c;let typ=null;
+    if(dn>2*b&&dn>up*2&&rng(k)>avg*.8&&trendDn)typ='hamer';
+    else if(up>2*b&&up>dn*2&&rng(k)>avg*.8&&trendUp)typ='ster';
+    else if(k.c>k.o&&p.c<p.o&&k.c>p.o&&k.o<p.c&&b>avg*.5)typ='bullEng';
+    else if(k.c<k.o&&p.c>p.o&&k.c<p.o&&k.o>p.c&&b>avg*.5)typ='bearEng';
+    else if(rng(k)>2*avg&&k.v>1.8*avV)typ=k.c<k.o?'grootRood':'grootGroen';
+    else if(e7[i-1]<=e14[i-1]&&e7[i]>e14[i])typ='kruisOp';else if(e7[i-1]>=e14[i-1]&&e7[i]<e14[i])typ='kruisNeer';
+    else if(b<rng(k)*.1&&rng(k)>avg*.7)typ='doji';
+    if(!typ)continue;if(F.length&&i-F[F.length-1].i<3)continue;
+    const nx=K.slice(i+1,i+5),hi=Math.max(...nx.map(x=>x.h)),lo=Math.min(...nx.map(x=>x.l)),end=nx[nx.length-1].c,ch=(end-k.c)/k.c*100;
+    F.push({i,typ,k,ch,hi,lo,K:K.slice(Math.max(0,i-8),i+5),mark:Math.min(8,i)})}
+  LES=F.slice(-8).reverse();lesShow()}
+function miniSvg(L,m){const W=300,Hh=110,hi=Math.max(...L.map(k=>k.h)),lo=Math.min(...L.map(k=>k.l)),y=v=>6+(hi-v)/(hi-lo||1)*(Hh-12),w=W/L.length;
+  return `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}">${L.map((k,i)=>{const x=i*w+w/2,col=k.c>=k.o?'#7af5c8':'#ff7a90',t=y(Math.max(k.o,k.c)),b=y(Math.min(k.o,k.c));
+   return `${i===m?`<rect x="${i*w}" y="0" width="${w}" height="${Hh}" fill="rgba(255,210,63,.18)"/>`:''}<line x1="${x}" x2="${x}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}"/><rect x="${x-w*.3}" y="${t}" width="${w*.6}" height="${Math.max(1,b-t)}" fill="${col}"/>`}).join('')}</svg>`}
+function lesShow(){if(!LES.length){$('lesBody').innerHTML='Geen duidelijke patronen gevonden in de laatste 24 uur.';return}
+  const tm=t=>new Date(t).toLocaleString('nl-NL',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+  $('lesBody').innerHTML=`<div style="color:var(--ink)">Uit de 15m-kaarsen van de laatste 24 uur. Bekijk het patroon (geel), kies wat jij verwacht, en zie wat er echt gebeurde.</div>`+LES.map((f,ix)=>{const L=LEX[f.typ],a=lesQ[ix];
+   const echt=f.ch>0.15?'up':f.ch<-0.15?'down':'flat',lab={up:'Omhoog',down:'Omlaag',flat:'Zijwaarts'};
+   return `<div class="les"><h4>${ix+1}. ${L[0]} <span class="mute" style="font-weight:400">· ${tm(f.k.t)} · ${fmt(f.k.c)}</span></h4>${miniSvg(f.K,f.mark)}
+   <div style="margin-top:6px"><b>Wat is het:</b> ${L[1]}</div><div><b>Wat betekent het meestal:</b> ${L[2]}</div>
+   ${a?`<div style="margin-top:6px"><b>Wat gebeurde er (volgende uur):</b> ${lab[echt]} ${sg(f.ch)} · hoogste ${fmt(f.hi)}, laagste ${fmt(f.lo)}</div>
+   <div><b>Jij koos:</b> ${lab[a]} — ${a===echt?'<b style="color:var(--grn)">goed</b>':'<b style="color:var(--red)">niet goed</b>'}</div>
+   <div><b>Les:</b> ${L[3]==='?'?'Een doji zegt niets over de richting; de kaars erna wel.':echt===L[3]?'Het patroon deed wat het meestal doet.':'Het patroon werkte deze keer níet. Kijk naar de trend van het uur en de zones: die wonnen het van het patroon.'}</div>`
+   :`<div style="margin-top:6px"><b>Wat verwacht jij het volgende uur?</b></div><div class="qb"><button data-q="${ix}" data-a="up">⬆ Omhoog</button><button data-q="${ix}" data-a="flat">↔ Zijwaarts</button><button data-q="${ix}" data-a="down">⬇ Omlaag</button></div>`}</div>`}).join('')+
+   (()=>{const n=Object.keys(lesQ).length;if(!n)return'';let g=0;for(const k in lesQ){const f=LES[k],e=f.ch>0.15?'up':f.ch<-0.15?'down':'flat';if(lesQ[k]===e)g++}return `<div class="les"><b>Score: ${g} van ${n} goed</b></div>`})();
+  $('lesBody').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{lesQ[b.dataset.q]=b.dataset.a;lesShow()})}
+$('lesBtn').addEventListener('click',()=>{lesQ={};$('lesDlg').classList.add('open');lesLoad()});
+$('lesX').addEventListener('click',()=>$('lesDlg').classList.remove('open'));
+$('lesDlg').addEventListener('click',e=>{if(e.target.id==='lesDlg')$('lesDlg').classList.remove('open')});
 }
 </script>
 </body>
