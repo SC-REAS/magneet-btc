@@ -87,7 +87,7 @@ body.stream .stats{grid-column:1/-1;grid-row:auto;margin:0}
 .plan b{font-size:20px}.plan .t{font-size:13px;color:var(--mute)}
 body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
-body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:6px 20px}
+body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) var(--sw,400px);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:6px 20px}
 body.stream .top{grid-column:1/-1}
 body.stream h1{font-size:34px}body.stream .price{font-size:52px}
 body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
@@ -144,7 +144,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
 
   <div id="side2">
   <div id="ytBox" hidden style="margin-bottom:8px"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Plak een YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Toon</button></div></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Plak een YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div></div>
   <div id="adv"></div>
   <h2>Raakkans komende 24 uur</h2>
   <div id="pr"></div>
@@ -678,6 +678,11 @@ $('ytGo').addEventListener('click',()=>{YT.url=$('ytUrl').value;YT.on=true;ytSav
 $('ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('ytGo').click()});
 document.addEventListener('keydown',e=>{if(e.key==='y'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))$('ytBtn').click()});
 ytShow();
+
+/* YouTube breder/smaller: rechterkolom 400 / 520 / 680 / 860 px */
+const SW=[400,520,680,860];let swI=0;try{swI=+localStorage.getItem('mgSW')||0}catch(e){}
+function swSet(i){swI=Math.max(0,Math.min(SW.length-1,i));document.documentElement.style.setProperty('--sw',SW[swI]+'px');try{localStorage.setItem('mgSW',swI)}catch(e){}setTimeout(draw,250)}
+$('ytL').addEventListener('click',()=>swSet(swI+1));$('ytS').addEventListener('click',()=>swSet(swI-1));swSet(swI);
 }
 </script>
 </body>
