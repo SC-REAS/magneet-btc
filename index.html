@@ -111,6 +111,10 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div id="gOut" style="margin-top:10px"></div>
     </div>
     <div class="r">
+      <div class="grid"><div><label for="ptN">Beweging (punten)</label><input id="ptN" inputmode="decimal" value="500"></div><div><label for="ptE">Wil ik daarmee verdienen (€)</label><input id="ptE" inputmode="decimal" value="500"></div></div>
+      <div id="ptOut" style="margin-top:10px"></div>
+    </div>
+    <div class="r">
       <div class="h"><span>Inkomen deze maand</span><b class="num" id="incM" style="color:var(--grn)">€ 0</b></div>
       <div class="grid" style="margin-top:8px"><div><label for="incAmt">Gerealiseerde winst (€, verlies met min)</label><input id="incAmt" inputmode="decimal"></div><div style="align-self:end"><button data-big="1" id="incAdd" style="width:100%">Boeken</button></div></div>
       <div id="incLog" class="mute" style="margin-top:8px"></div>
@@ -510,6 +514,17 @@ function sesShow(){SES=sessies();const o=SES.open.length?`Open: ${SES.open.join(
   $('sess').textContent=`${o} · ${SES.next.n} opent over ${dur(SES.next.d*60000)}${SES.wk?' · weekend: minder volume, sneller lonten':''}`;
   if(SES.next.n==='New York'&&SES.next.d<=20)alert2('nyo'+new Date().toDateString(),`Opening New York over ${SES.next.d} min: extra beweging, geen nieuwe positie`)}
 sesShow();setInterval(sesShow,30000);
+
+/* punten-doel: kans op +X en -X punten, en welke positiegrootte nodig is voor het eurobedrag */
+function punten(){if(!data||!FX)return;const A=data.A,P=A.P,n=num($('ptN').value)||500,e=num($('ptE').value)||500,up=P+n,dn=P-n,ku=Math.round(A.raakV(P,up)*100),kd=Math.round(A.raakV(P,dn)*100),
+  q=(e*FX)/(n-P*.002),q2=num($('size').value)||0,best=kd>ku?'omlaag':'omhoog';
+  $('ptOut').innerHTML=`<div class="h"><span>Omhoog naar <span class="num">${fmt(up)}</span></span><b class="num" style="color:var(--grn)">${ku}%</b></div>
+  <div class="h" style="margin-top:4px"><span>Omlaag naar <span class="num">${fmt(dn)}</span></span><b class="num" style="color:var(--red)">${kd}%</b></div>
+  <ul style="color:var(--ink)"><li>Grootste kans nu: <b>${best}</b> (raakkans binnen 24 uur, met trend)</li>
+  <li>Voor €${e} netto bij ${n} punten heb je <b>${q.toFixed(3).replace('.',',')} BTC</b> nodig (≈ $${fmt(q*P)} positie, kosten meegerekend)</li>
+  ${q2?`<li>Met jouw ${q2.toFixed(4).replace('.',',')} BTC levert ${n} punten ≈ <b>€${Math.round((q2*(n-P*.002))/FX)}</b> op</li>`:''}
+  <li style="color:var(--amb)">Met max 2x hefboom vraagt ${q.toFixed(3).replace('.',',')} BTC ≈ $${fmt(q*P/2)} eigen inleg. Een stop van ${n} punten kost evenveel als de winst</li></ul>`}
+['ptN','ptE','size'].forEach(k=>$(k).addEventListener('input',punten));setInterval(punten,5000);
 }
 </script>
 </body>
