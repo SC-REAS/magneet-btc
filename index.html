@@ -321,6 +321,7 @@ function draw(){
     g.font='700 11px system-ui';g.fillStyle='#ffd23f';g.fillText('EMA7',8,16);g.fillStyle='#6fb8ff';g.fillText('EMA14',50,16);g.fillStyle='#b4a0ff';g.fillText('BOLL',100,16)}
   {const k7=2/8,k14=2/15;let a=H.c[0],b=H.c[0];const sig=[];for(let i=0;i<H.N;i++){const pa=a,pb=b;a=i?H.c[i]*k7+a*(1-k7):a;b=i?H.c[i]*k14+b*(1-k14):b;if(i>20){if(pa<=pb&&a>b)sig.push({i,t:'B'});else if(pa>=pb&&a<b)sig.push({i,t:'S'})}}
    window.__sig=sig.length?{...sig[sig.length-1],ms:TF[tf]&&H.N?Date.now()-(H.N-1-sig[sig.length-1].i)*({'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'4h':144e5,'12h':432e5,'1d':864e5,'1w':6048e5}[tf]):0}:null;
+   {const k=window.__sig?window.__sig.t+window.__sig.i:'';if(k!==window.__sigK){window.__sigK=k;setTimeout(()=>{try{statShow()}catch(e){}},0)}}
    for(const x of sig){if(x.i<s0)continue;const cx=(x.i-s0)*xw+xw/2,buy=x.t==='B',yy=buy?y(H.l[x.i])+14:y(H.h[x.i])-14;g.fillStyle=buy?'#22d39a':'#ff4d6a';g.beginPath();g.arc(cx,yy,8,0,7);g.fill();g.fillStyle='#0a0716';g.font='800 10px system-ui';g.textAlign='center';g.fillText(x.t,cx,yy+3.5);g.textAlign='left'}}
   g.fillStyle='#1c1540';g.fillRect(cw,0,axis,Hh);g.font='11px system-ui';g.textAlign='left';
   const st=[100,250,500,1000,2000].find(s=>(pmax-pmin)/s<9)||2000;g.fillStyle='#b9b0e0';
