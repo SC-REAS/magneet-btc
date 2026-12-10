@@ -38,6 +38,11 @@ ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .disc{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+.stats .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stats .c b{display:block;font-size:17px;line-height:1.2}
+.rng{position:relative;height:6px;border-radius:9px;background:var(--line);margin-top:6px}.rng i{position:absolute;top:-4px;width:3px;height:14px;background:#fff;border-radius:2px}
+body.stream .stats{grid-column:1/-1;grid-row:auto;margin:0}
 #left{margin-top:14px}
 #left h2{margin:0 0 6px}
 .wr{position:relative;height:260px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 110%,#2b1a66,#0d0820 70%);border:1px solid var(--line)}
@@ -52,12 +57,12 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;mi
 .plan b{font-size:20px}.plan .t{font-size:13px;color:var(--mute)}
 body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
-body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 20px}
+body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px 20px}
 body.stream .top{grid-column:1/-1}
 body.stream h1{font-size:34px}body.stream .price{font-size:52px}
-body.stream .chart{grid-column:2;grid-row:2;height:auto;min-height:0;margin:0}
-body.stream #side2{grid-column:3;grid-row:2;overflow:hidden}
-body.stream #left{grid-column:1;grid-row:2;display:flex;flex-direction:column;min-height:0;margin:0}
+body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
+body.stream #side2{grid-column:3;grid-row:3;overflow:hidden}
+body.stream #left{grid-column:1;grid-row:3;display:flex;flex-direction:column;min-height:0;margin:0}
 body.stream #left .wr{flex:1;height:auto}
 body.stream #bigBtn{display:none}
 body.stream #tf{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:40;margin:0;padding:6px;border-radius:12px;background:rgba(10,7,22,.85);opacity:0;transition:opacity .3s}
@@ -75,6 +80,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
     <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div><div class="mute" id="sess"></div></div>
   </div>
 
+  <div id="stats" class="stats"></div>
   <div id="evBar" hidden role="button" tabindex="0" style="margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer"></div>
   <div id="evInfo" hidden style="margin-top:8px;background:var(--card);border:1px solid #ffd23f;border-radius:12px;padding:14px"></div>
   <div id="nwBar" hidden style="margin-top:8px;padding:10px 14px;border-radius:10px;background:#3a0c19;border:1px solid #ff4d6a;font-weight:600"></div>
@@ -525,6 +531,20 @@ function punten(){if(!data||!FX)return;const A=data.A,P=A.P,n=num($('ptN').value
   ${q2?`<li>Met jouw ${q2.toFixed(4).replace('.',',')} BTC levert ${n} punten ≈ <b>€${Math.round((q2*(n-P*.002))/FX)}</b> op</li>`:''}
   <li style="color:var(--amb)">Met max 2x hefboom vraagt ${q.toFixed(3).replace('.',',')} BTC ≈ $${fmt(q*P/2)} eigen inleg. Een stop van ${n} punten kost evenveel als de winst</li></ul>`}
 ['ptN','ptE','size'].forEach(k=>$(k).addEventListener('input',punten));setInterval(punten,5000);
+
+/* marktconditie, transacties per minuut, dagbereik en 52 weken */
+let ST={tpm:0,vol:0,cond:'',since:0,y:null};
+function condCalc(){if(!K1h)return;const c=K1h.map(k=>+k[4]),t=K1h.map(k=>+k[0]),e=(n)=>{const k=2/(n+1),a=[];let v=c[0];c.forEach((x,i)=>{v=i?x*k+v*(1-k):x;a.push(v)});return a},a7=e(7),a14=e(14);
+  const st=i=>a7[i]>a14[i]&&c[i]>a14[i]?'BULLISH':a7[i]<a14[i]&&c[i]<a14[i]?'BEARISH':'NEUTRAAL';const now=st(c.length-1);let i=c.length-1;while(i>0&&st(i-1)===now)i--;
+  ST.cond=now;ST.since=Date.now()-t[i]}
+async function stat1m(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=2':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1m&limit=2';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=(await r.json())[0];ST.tpm=+k[8];ST.vol=+k[5]}}catch(e){}}
+async function stat52(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=365':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1d&limit=365';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=await r.json();ST.y={lo:Math.min(...k.map(x=>+x[3])),hi:Math.max(...k.map(x=>+x[2]))}}}catch(e){}}
+function statShow(){if(!data)return;condCalc();const A=data.A,P=A.P,pos=(lo,hi)=>Math.max(0,Math.min(100,(P-lo)/(hi-lo)*100)),col=ST.cond==='BULLISH'?'var(--grn)':ST.cond==='BEARISH'?'var(--red)':'var(--amb)';
+  $('stats').innerHTML=`<div class="c"><span class="mute">Marktconditie (1u)</span><b style="color:${col}">${ST.cond||'–'}</b><span class="mute">sinds ${ST.since?dur(ST.since):'–'} geleden</span></div>
+  <div class="c"><span class="mute">Transacties laatste minuut</span><b class="num">${ST.tpm?ST.tpm.toLocaleString('nl-NL'):'–'}</b><span class="mute">${ST.vol?ST.vol.toFixed(1).replace('.',',')+' BTC verhandeld':''}</span></div>
+  <div class="c"><span class="mute">Dagbereik (24u)</span><b class="num" style="font-size:14px">${fmt(A.lo24)} – ${fmt(A.hi24)}</b><div class="rng"><i style="left:${pos(A.lo24,A.hi24)}%"></i></div></div>
+  <div class="c"><span class="mute">52 weken</span><b class="num" style="font-size:14px">${ST.y?fmt(ST.y.lo)+' – '+fmt(ST.y.hi):'–'}</b><div class="rng">${ST.y?`<i style="left:${pos(ST.y.lo,ST.y.hi)}%"></i>`:''}</div></div>`}
+stat1m();stat52();setInterval(stat1m,10000);setInterval(stat52,3600000);setInterval(statShow,5000);setTimeout(statShow,4000);
 }
 </script>
 </body>
