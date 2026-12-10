@@ -38,6 +38,10 @@ ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .disc{display:none}
+.adv{background:linear-gradient(135deg,#2a1d5c,#1a1238);border:1px solid #4a3a90;border-radius:12px;padding:12px 14px;margin-top:14px}
+.adv .a{font-size:19px;font-weight:800;line-height:1.25;margin:2px 0 6px}
+.adv li{color:var(--ink)}
+body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
 body.stream .wrap{max-width:none;height:100vh;padding:18px 24px;display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 22px}
 body.stream .top{grid-column:1/-1}
@@ -69,6 +73,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button></div>
 
   <div id="side2">
+  <div id="adv"></div>
   <h2>Raakkans komende 24 uur</h2>
   <div id="pr"></div>
   <ul id="why"></ul>
@@ -170,6 +175,27 @@ function draw(){
   tag(H.P,fmt(H.P),'','#22d39a','#06150f');
 }
 
+
+function advies(A,sd,ent){
+  const P=A.P,dn=A.dn.slice().sort((x,y)=>y.p-x.p),near=dn[0],emaTop=Math.max(A.E7,A.E14),k=near?Math.round(A.raakV(P,near.p)*100):0;
+  const upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0],ku=upZ?Math.round(A.raakV(P,upZ.p)*100):0;
+  const first=(near&&near.sc>=(upZ?upZ.sc:0))?{d:'omlaag',z:near,k}:{d:'omhoog',z:upZ,k:ku};
+  const L=[];let kop=`Eerst verwacht: ${first.d} naar ${fmt(first.z.p)} (${first.k}%)`;
+  const r=x=>Math.round(x/10)*10;
+  if(sd==='short'&&ent>0){const pl=pct(ent,P);
+    if(P>emaTop&&A.R6>55){kop='Let op: koers boven de EMA\'s, je short loopt risico';L.push(`Sluit de short, of zet de stop strak op ${fmt(r(Math.max(P,emaTop)*1.004))}`)}
+    else if(near&&Math.abs(pct(P,near.p))<.35){kop='Magneet geraakt: tijd om je short te sluiten';L.push(`Sluit nu (margin kopen) rond ${fmt(P)}: ${sg(pl)}`)}
+    else{L.push(`Laat de short staan. Limiet (margin kopen) op ${fmt(r(Math.max(near?near.p*1.002:P,Math.min(ent,P))))}`);L.push(`Stop op ${fmt(r(emaTop*1.004))}, net boven EMA7/14`)}
+    L.push(`Je short staat nu ${sg(pl)}`)}
+  else if(sd==='long'&&ent>0){const pl=pct(P,ent);
+    if(first.d==='omlaag'&&k>=60){kop=`Kans op daling naar ${fmt(near.p)} (${k}%): bescherm je long`;L.push(`Stop onder de magneet: ${fmt(r(near.p*.994))}`)}
+    else L.push(`Laat de long lopen, stop onder ${fmt(r(Math.min(A.E14,P)*.99))}`);
+    if(upZ)L.push(`Winst nemen (deels) rond ${fmt(r(upZ.p*.998))}`);L.push(`Je long staat nu ${sg(pl)}`)}
+  else{if(first.d==='omlaag'&&near){L.push(`Geen nieuwe positie nu. Long pas als ${fmt(near.p)} geraakt is en een 15m-kaars terug boven ${fmt(r(near.p*1.004))} sluit`);L.push(`Stop dan onder de lont, ca. ${fmt(r(near.p*.994))}`)}
+    else if(upZ){L.push(`Momentum omhoog. Long alleen bij terugval naar ${fmt(r(emaTop))}, met een stop eronder`)}}
+  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live</div><div class="a">${kop}</div><ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+
 function render(){
   const{A}=data,P=A.P,sd=$('side').value,ent=num($('ent').value);
   $('pNow').textContent=fmt(P);$('p24').textContent=`${sg(A.ch)} · 24u ${fmt(A.lo24)}–${fmt(A.hi24)}`;
@@ -182,6 +208,7 @@ function render(){
   const near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],nxt=near&&A.dn.filter(z=>z.p<near.p*.99).sort((x,y)=>y.p-x.p)[0];
   if(near&&nxt){const tgt=Math.max(Math.min(A.E7,A.E14,A.BM),near.p*1.005);let u=A.raakV(near.p,tgt),d=A.raakV(near.p,nxt.p);if(A.R6<35)u*=1.15;const pu=Math.round(u/(u+d)*100);
     html+=`<div class="r"><div class="mute" style="margin-bottom:4px">Daarna, als ${fmt(near.p)} geraakt is</div><div class="h"><span>Stuiter omhoog <span class="num mute">${fmt(tgt)}</span></span><b class="num" style="color:var(--grn)">${pu}%</b></div><div class="h" style="margin-top:4px"><span>Verder omlaag <span class="num mute">${fmt(nxt.p)}</span></span><b class="num" style="color:var(--red)">${100-pu}%</b></div><div class="bar2"><i style="--c:var(--grn);width:${pu}%"></i></div></div>`}
+  advies(A,document.body.classList.contains('stream')?'none':sd,ent);
   $('pr').innerHTML=html;$('why').innerHTML=A.why.map(w=>`<li>${w.replace(/[<>&]/g,'')}</li>`).join('');
   draw();
 }
