@@ -87,7 +87,7 @@ body.stream .stats{grid-column:1/-1;grid-row:auto;margin:0}
 .adv li{color:var(--ink)}
 .plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;margin-top:8px;align-items:baseline}
 .plan b{font-size:20px}.plan .t{font-size:13px;color:var(--mute)}
-body.stream #adv .pers{display:none}
+
 body.stream{overflow:hidden}
 body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) var(--sw,400px);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:6px 20px}
 body.stream .top{grid-column:1/-1}
@@ -348,7 +348,10 @@ function advies(A,sd,ent){
     else plan.push(['Deel 2 (50%)','Margin kopen · limiet'+h,r(near.p*1.001)]);
     plan.push(['Stop (100%)','Margin kopen · stop-market'+f,r(emaTop*1.004)]);L.push(`Is deel 1 gevuld? Zet de stop van deel 2 op je instap (${fmt(ent)}): dan kan het geen verlies meer worden`);if(P>emaTop&&A.R6>55)plan=[['Nu sluiten','Margin kopen · markt'+f,r(P)]]}
   else if(sd==='long'&&ent>0){const u2=A.up.slice().sort((x,y)=>x.p-y.p);if(u2[0])plan.push(['Deel 1 (50%)','Margin verkopen · limiet'+h,r(u2[0].p*.998)]);if(u2[1])plan.push(['Deel 2 (50%)','Margin verkopen · limiet'+h,r(u2[1].p*.998)]);plan.push(['Stop (100%)','Margin verkopen · stop-market'+f,r(near?near.p*.994:A.E14*.99)])}
-  else if(near){plan=[['Instap long','Pas na sweep + 15m-slot boven',r(near.p*1.004)],['Stop','onder de lont',r(near.p*.994)]]}
+  else if(near){const u1=A.up.slice().sort((x,y)=>x.p-y.p)[0],tL1=r(Math.min(emaTop,u1?u1.p:emaTop)),tL2=u1?r(u1.p*.998):tL1,sweep=P<=near.p*1.002;
+    plan=[['KOOP (long)',sweep?'NU actief: magneet geraakt, koop als 15m-kaars sluit boven':'Wacht: pas na sweep van '+fmt(near.p)+' en slot boven',r(near.p*1.004)],
+      ['  Stop long','onder de lont',r(near.p*.994)],['  Winst 1 (50%)','verkopen · weerstand EMA',tL1],['  Winst 2 (50%)','verkopen · magneet boven',tL2],
+      ['VERKOOP (short)',P<emaTop?'Bij terugtik onder EMA7/14, trend omlaag':'Niet: koers boven EMA\'s',r(emaTop*.998)],['  Stop short','boven EMA14',r(emaTop*1.006)],['  Winst short','kopen · magneet onder',r(near.p*1.002)]]}
   const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
   $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
