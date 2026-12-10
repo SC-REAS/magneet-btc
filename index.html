@@ -26,7 +26,7 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:.01em}
 .box .k{font-size:40px;font-weight:800;line-height:1.05}
 .box .bar{height:5px;background:#3a3070;border-radius:9px;margin:4px 0 6px;overflow:hidden}.box .bar i{display:block;height:100%;background:#fff}
 .tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.tabs button{font:inherit;font-weight:600;min-height:40px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button{font:inherit;font-weight:600;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .tabs button.on{background:var(--amb);color:#111;border-color:var(--amb)}
 h2{font-size:16px;margin:18px 0 8px}
 .r{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
@@ -86,7 +86,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -161,7 +161,7 @@ const ema=(a,n)=>{const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k
 function rsi(c,n){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100}
 const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-y};
 const LEV=[[10,.3],[25,.3],[50,.25],[100,.15]];
-const TF={'15m':{lim:400,show:160,ms:9e5},'1h':{lim:300,show:120,ms:36e5},'4h':{lim:200,show:90,ms:144e5}};
+const TF={'1m':{lim:500,show:180},'3m':{lim:500,show:160},'5m':{lim:500,show:160},'15m':{lim:400,show:160},'30m':{lim:400,show:140},'1h':{lim:300,show:120},'4h':{lim:200,show:90},'12h':{lim:200,show:80},'1d':{lim:200,show:80},'1w':{lim:150,show:70}};
 let view='heat',auto=false,zoom=1,tf='15m',K1h=null,data=null,src='',busy=false;
 
 async function get(path,fut){
@@ -296,8 +296,8 @@ async function tick(full){
   catch(e){$('dot').className='dot err';$('st').textContent='Geen verbinding, nieuwe poging volgt'}
   busy=false}
 
-$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.big)return;tf=b.dataset.tf;[...$('tf').children].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
-try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;if(s.size)$('size').value=s.size;const u=new URLSearchParams(location.search);if(u.get('pos')){$('side').value=u.get('pos');$('ent').value=u.get('ent')||'';$('size').value=u.get('size')||'';localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').children].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.tf)return;tf=b.dataset.tf;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
+try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;if(s.size)$('size').value=s.size;const u=new URLSearchParams(location.search);if(u.get('pos')){$('side').value=u.get('pos');$('ent').value=u.get('ent')||'';$('size').value=u.get('size')||'';localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
 ['side','ent','size'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}catch(e){}if(data)render()}));
 new ResizeObserver(()=>draw()).observe($('chart'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
