@@ -145,7 +145,7 @@ function draw(){
   const st=[100,250,500,1000,2000].find(s=>(pmax-pmin)/s<9)||2000;g.fillStyle='#b9b0e0';
   for(let p=Math.ceil(pmin/st)*st;p<pmax;p+=st){const yy=y(p);g.fillText(fmt(p),cw+6,yy+4);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,yy,cw,1);g.fillStyle='#b9b0e0'}
   const tag=(p,txt,sub,bg,fg)=>{const yy=Math.max(14,Math.min(Hh-14,y(p)));g.fillStyle=bg;const hh=sub?30:18;g.fillRect(cw+2,yy-hh/2,axis-4,hh);g.fillStyle=fg;g.font='700 11px system-ui';g.fillText(txt,cw+6,yy+(sub?-2:4));if(sub){g.font='10px system-ui';g.fillText(sub,cw+6,yy+11)}};
-  [...A.dn,...A.up].forEach(z=>{if(z.p>pmin&&z.p<pmax){const m=z===A.mag;g.strokeStyle=m?'#fff':'rgba(255,255,255,.35)';g.setLineDash(m?[]:[3,4]);g.beginPath();g.moveTo(cw*.55,y(z.p));g.lineTo(cw,y(z.p));g.stroke();g.setLineDash([]);
+  const used=[y(H.P)];[A.mag,...A.dn,...A.up].filter((z,i,a)=>z&&a.indexOf(z)===i).forEach(z=>{if(z.p>pmin&&z.p<pmax){const yz=y(z.p);if(used.some(u=>Math.abs(u-yz)<32))return;used.push(yz);const m=z===A.mag;g.strokeStyle=m?'#fff':'rgba(255,255,255,.35)';g.setLineDash(m?[]:[3,4]);g.beginPath();g.moveTo(cw*.55,y(z.p));g.lineTo(cw,y(z.p));g.stroke();g.setLineDash([]);
       tag(z.p,usd(z.amt),fmt(z.p),m?'#ffd23f':'#efe7d4','#111')}});
   if(A.mag&&A.mag.p>pmin&&A.mag.p<pmax){const yy=y(A.mag.p);g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(cw*.55,yy-7,cw*.45-2,14);g.beginPath();g.arc(cw-2,yy,7,0,7);g.stroke();g.lineWidth=1}
   const sd=$('side').value,ent=num($('ent').value);
