@@ -842,7 +842,7 @@ function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=
   const kd=d1?k(d1):0,ku=u1?k(u1):0,cond=(typeof ST!=='undefined'&&ST.cond)||'';
   const F=[`Koers ${fmt(P)}${cond?` · uur ${cond}`:''} · RSI6 (1u) ${Math.round(A.R6)}`];
   if(d1)F.push(`Eerste zone omlaag ${fmt(d1.p)} (${sg(pct(d1.p,P))}): ${kd}%`);if(u1)F.push(`Eerste zone omhoog ${fmt(u1.p)} (${sg(pct(u1.p,P))}): ${ku}%`);
-  if(A.mag)F.push(`🧲 Magneet ${fmt(A.mag.p)}: ${k(A.mag)}% — daar gaat de koers waarschijnlijk naartoe`);
+  if(A.mag)F.push(`🧲 Magneet ${fmt(A.mag.p)}: ${k(A.mag)}% — grootste zone (sterkte × kans): het hoofddoel als de beweging doorzet, niet per se het eerste`);
   const I=[];const vp=Math.round(z.vu/(z.vu+z.vd)*100);
   if(z.sc<=-2)I.push('Verkopers hebben de overhand: trend en kaarsen wijzen omlaag.');else if(z.sc>=2)I.push('Kopers hebben de overhand: trend en kaarsen wijzen omhoog.');else I.push(`Evenwicht: de trend wijst ${A.E7<A.E14?'omlaag':'omhoog'}, maar ${vp}% van het volume ging naar ${vp>=50?'stijgende':'dalende'} kaarsen.`);
   if(A.R6<30)I.push('RSI onder 30: oververkocht, een stuiter ligt op de loer.');else if(A.R6>70)I.push('RSI boven 70: overkocht, een terugval ligt op de loer.');
