@@ -309,7 +309,7 @@ function render(){
   if(near&&nxt){const tgt=Math.max(Math.min(A.E7,A.E14,A.BM),near.p*1.005);let u=A.raakV(near.p,tgt),d=A.raakV(near.p,nxt.p);if(A.R6<35)u*=1.15;const pu=Math.round(u/(u+d)*100);
     html+=`<div class="r"><div class="mute" style="margin-bottom:4px">Daarna, als ${fmt(near.p)} geraakt is</div><div class="h"><span>Stuiter omhoog <span class="num mute">${fmt(tgt)}</span></span><b class="num" style="color:var(--grn)">${pu}%</b></div><div class="h" style="margin-top:4px"><span>Verder omlaag <span class="num mute">${fmt(nxt.p)}</span></span><b class="num" style="color:var(--red)">${100-pu}%</b></div><div class="bar2"><i style="--c:var(--grn);width:${pu}%"></i></div></div>`}
   advies(A,document.body.classList.contains('stream')?'none':sd,ent);
-  $('pr').innerHTML=html;$('why').innerHTML=A.why.map(w=>`<li>${w.replace(/[<>&]/g,'')}</li>`).join('');
+  $('pr').innerHTML=html;$('why').innerHTML=A.why.map(w=>`<li><details><summary style="cursor:pointer">${w.replace(/[<>&]/g,'')}</summary><div style="color:var(--ink);margin:4px 0 8px">${uitleg(w,A)}</div></details></li>`).join('');
   draw();
 }
 
@@ -575,6 +575,13 @@ stat1m();stat52();setInterval(stat1m,10000);setInterval(stat52,3600000);setInter
 
 /* streamweergave: rechterkolom loopt langzaam door zodat alles in beeld komt */
 if(/[?&]stream=1/.test(location.search)){setInterval(()=>{const c=$('side2');if(c.matches(':hover'))return;const max=c.scrollHeight-c.clientHeight;if(max<=4)return;c.scrollTop=c.scrollTop>=max-4?0:Math.min(max,c.scrollTop+c.clientHeight*.6)},7000)}
+
+/* uitleg bij elke reden: wat het is, wat het nu zegt, wat je ermee doet */
+function uitleg(w,A){const P=A.P,emaTop=Math.max(A.E7,A.E14);
+  if(/^RSI/.test(w))return `<b>Wat het is:</b> de RSI6 meet hoe hard de koers de laatste 6 uur steeg of daalde, op een schaal van 0 tot 100. Onder 30 heet oververkocht, boven 70 overkocht.<br><b>Nu:</b> ${A.R6.toFixed(0)}. ${A.R6<30?'Er is de laatste uren veel en snel verkocht. Dat houdt meestal niet lang zo aan: een stuiter omhoog wordt waarschijnlijker, al kan de koers eerst nog een magneet onder de koers raken.':A.R6>70?'Er is snel veel gekocht. Een terugval wordt waarschijnlijker.':'Geen uiterste: de RSI geeft vooral de richting van het momentum aan.'}<br><b>Wat je ermee doet:</b> ${A.R6<30?'geen nieuwe short openen op dit niveau; wie short staat, pakt winst bij de magneet in plaats van door te gaan.':A.R6>70?'geen nieuwe long openen op dit niveau; wie long staat, pakt (deels) winst.':'gebruik hem samen met de EMA\'s, niet alleen.'}`;
+  if(/EMA/.test(w))return `<b>Wat het is:</b> de EMA7 en EMA14 zijn de gemiddelde koers van de laatste 7 en 14 uur, waarbij recente uren zwaarder tellen. Ze laten de korte trend zien.<br><b>Nu:</b> koers ${fmt(P)}, EMA7 ${fmt(A.E7)}, EMA14 ${fmt(A.E14)}. ${P<A.E7&&P<A.E14?'De koers staat eronder: verkopers hebben de korte termijn in handen. Bij een stuiter is '+fmt(emaTop)+' de eerste plek waar opnieuw verkocht wordt (weerstand).':P>A.E7&&P>A.E14?'De koers staat erboven: kopers hebben de korte termijn in handen. Bij een terugval is de EMA de eerste steun.':'De koers zit ertussen: de markt twijfelt.'}<br><b>Wat je ermee doet:</b> een 1u-kaars die ${P<emaTop?'boven '+fmt(emaTop)+' sluit, betekent dat de daling voorbij is (stop voor shorts net daarboven)':'onder '+fmt(Math.min(A.E7,A.E14))+' sluit, betekent dat de stijging voorbij is'}.`;
+  if(/BOLL/.test(w))return `<b>Wat het is:</b> de Bollinger-banden: het midden is de gemiddelde koers van 20 uur, de banden erboven en eronder geven aan hoe ver de koers normaal uitschiet (2 standaardafwijkingen). Ongeveer 95% van de tijd blijft de koers binnen de banden.<br><b>Nu:</b> midden ${fmt(A.BM)}; de koers staat ${P<A.BM?'eronder':'erboven'}. ${P<A.BM?'Dat past bij een zwakke korte termijn.':'Dat past bij een sterke korte termijn.'}<br><b>Wat je ermee doet:</b> het midden is het eerste doel bij een stuiter (${P<A.BM?'omhoog':'omlaag'}). Raakt de koers de buitenste band, dan is een terugkeer naar het midden waarschijnlijk.`;
+  return 'Deze regel telt mee in de berekening van de kansen met trend.'}
 }
 </script>
 </body>
