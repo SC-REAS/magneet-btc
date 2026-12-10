@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:45:09Z",
+ "updated": "2026-12-10T08:39:25Z",
  "items": [
   {
    "t": "2026-12-10T06:13:00Z",
@@ -9,11 +9,25 @@
    "url": "https://farside.co.uk/btc/"
   },
   {
+   "t": "2026-12-10T05:55:00Z",
+   "titel": "Vandaag 13:30 UTC CPI november: verwacht 3,7% j/j en −0,1% m/m, kern 2,9%; bitcoin onder $49.000",
+   "impact": "hoog",
+   "bron": "crypto.news",
+   "url": "https://crypto.news/bitcoin-price-us-cpi-etf-inflows-price-prediction"
+  },
+  {
    "t": "2026-12-10T04:04:00Z",
    "titel": "Azië fors hoger op AI-prognose Broadcom; kans op nieuwe Fed-verhoging in januari stijgt naar 75%",
    "impact": "middel",
    "bron": "FXStreet",
    "url": "https://www.fxstreet.com/news/asian-stock-markets-capitalize-on-broadcoms-upgraded-guidance-ignore-hawkish-fed-policy-202612100404"
+  },
+  {
+   "t": "2026-12-10T03:29:00Z",
+   "titel": "Iraanse IRGC: opnieuw olietankers ontploft bij Straat van Hormuz, onrust rond olieaanvoer houdt aan",
+   "impact": "middel",
+   "bron": "IANS via The Hawk",
+   "url": "https://www.thehawk.in/news/world/middle-east/irans-irgc-says-2-violating-vessels-exploded-in-hormuz-strait"
   },
   {
    "t": "2026-12-10T03:16:00Z",
@@ -30,25 +44,11 @@
    "url": "https://www.swissinfo.ch/eng/us-stock-futures-decline,-treasuries-extend-gains:-markets-wrap/92516573"
   },
   {
-   "t": "2026-12-10T01:28:00Z",
-   "titel": "Aziatische beurzen herstellen na Fed-verhoging; bitcoin rond $50.000, dollar en 10-jaarsrente iets hoger",
-   "impact": "middel",
-   "bron": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/asia-markets-stage-relief-rally-as-fed-hikes-nvidia-files-10q-5077961"
-  },
-  {
    "t": "2026-12-10T00:04:00Z",
    "titel": "VS-Senaat haalt 60 stemmen niet voor financieringspakket; shutdown van de overheid dreigt later deze week",
    "impact": "middel",
    "bron": "Reuters via Yahoo",
    "url": "https://www.yahoo.com/news/politics/articles/us-senate-fails-advance-own-000431925.html"
-  },
-  {
-   "t": "2026-12-09T23:37:00Z",
-   "titel": "Democraten in Huis: nieuwe versie cryptomarktwet Clarity Act kan nog, mits met ethiekregels voor bestuurders",
-   "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/policy/2026/12/09/some-u-s-house-democrats-think-there-s-still-a-place-for-next-version-of-clarity-act"
   },
   {
    "t": "2026-12-09T21:38:00Z",
