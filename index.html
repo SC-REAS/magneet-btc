@@ -79,7 +79,7 @@ body.stream #left .wr{flex:1;height:auto}
 body.stream #bigBtn{display:none}
 body.stream #tf{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:40;margin:0;padding:6px;border-radius:12px;background:rgba(10,7,22,.85);opacity:0;transition:opacity .3s}
 body.stream:hover #tf,body.stream #tf:focus-within{opacity:1}
-body.stream .tabs:not(#tf),body.stream #set,body.stream #note,body.stream #paper,body.stream #goal{display:none}
+body.stream .tabs:not(#tf),body.stream #set,body.stream #note,body.stream #paper,body.stream #goal,body.stream #kal{display:none}
 body.stream .disc{display:block;grid-column:1/-1;text-align:center;font-size:15px;color:#d9cffc;padding-top:4px}
 body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -136,6 +136,15 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="h"><span>Inkomen deze maand</span><b class="num" id="incM" style="color:var(--grn)">€ 0</b></div>
       <div class="grid" style="margin-top:8px"><div><label for="incAmt">Gerealiseerde winst (€, verlies met min)</label><input id="incAmt" inputmode="decimal"></div><div style="align-self:end"><button data-big="1" id="incAdd" style="width:100%">Boeken</button></div></div>
       <div id="incLog" class="mute" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div id="kal">
+    <h2>Handelskalender</h2>
+    <div class="r">
+      <div class="tabs" style="margin:0 0 8px"><button data-big="1" id="kPrev">‹</button><b id="kMnd" style="align-self:center;min-width:130px;text-align:center"></b><button data-big="1" id="kNext">›</button></div>
+      <div id="kGrid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px"></div>
+      <div class="mute" style="margin-top:8px"><span style="color:#22d39a">■</span> zeer gunstig · <span style="color:#7fd8b4">■</span> gunstig · <span style="color:#6b6290">■</span> rustig · <span style="color:#ff8a3d">●</span> groot moment (veel beweging, ook meer risico)</div>
+      <div id="kDag" style="margin-top:10px"></div>
     </div>
   </div>
   <div id="paper">
@@ -582,6 +591,29 @@ function uitleg(w,A){const P=A.P,emaTop=Math.max(A.E7,A.E14);
   if(/EMA/.test(w))return `<b>Wat het is:</b> de EMA7 en EMA14 zijn de gemiddelde koers van de laatste 7 en 14 uur, waarbij recente uren zwaarder tellen. Ze laten de korte trend zien.<br><b>Nu:</b> koers ${fmt(P)}, EMA7 ${fmt(A.E7)}, EMA14 ${fmt(A.E14)}. ${P<A.E7&&P<A.E14?'De koers staat eronder: verkopers hebben de korte termijn in handen. Bij een stuiter is '+fmt(emaTop)+' de eerste plek waar opnieuw verkocht wordt (weerstand).':P>A.E7&&P>A.E14?'De koers staat erboven: kopers hebben de korte termijn in handen. Bij een terugval is de EMA de eerste steun.':'De koers zit ertussen: de markt twijfelt.'}<br><b>Wat je ermee doet:</b> een 1u-kaars die ${P<emaTop?'boven '+fmt(emaTop)+' sluit, betekent dat de daling voorbij is (stop voor shorts net daarboven)':'onder '+fmt(Math.min(A.E7,A.E14))+' sluit, betekent dat de stijging voorbij is'}.`;
   if(/BOLL/.test(w))return `<b>Wat het is:</b> de Bollinger-banden: het midden is de gemiddelde koers van 20 uur, de banden erboven en eronder geven aan hoe ver de koers normaal uitschiet (2 standaardafwijkingen). Ongeveer 95% van de tijd blijft de koers binnen de banden.<br><b>Nu:</b> midden ${fmt(A.BM)}; de koers staat ${P<A.BM?'eronder':'erboven'}. ${P<A.BM?'Dat past bij een zwakke korte termijn.':'Dat past bij een sterke korte termijn.'}<br><b>Wat je ermee doet:</b> het midden is het eerste doel bij een stuiter (${P<A.BM?'omhoog':'omlaag'}). Raakt de koers de buitenste band, dan is een terugkeer naar het midden waarschijnlijk.`;
   return 'Deze regel telt mee in de berekening van de kansen met trend.'}
+
+/* handelskalender: per dag hoe gunstig (verwachte beweging per weekdag uit ~80 dagen) + grote momenten + beste uren */
+let KS=null,kOff=0;const WD=['zo','ma','di','wo','do','vr','za'];
+async function kalData(){try{const u='https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000',a=await (await fetch(u)).json(),b=await (await fetch(u+'&endTime='+(a[0][0]-1))).json(),K=b.concat(a);
+  const day={},hr={};for(const k of K){const t=new Date(+k[0]),loc=new Date(t.getTime()-3*3600e3),key=loc.toISOString().slice(0,10),h=loc.getUTCHours(),r=(+k[2]-+k[3])/+k[1]*100;(hr[h]=hr[h]||[]).push(r);const d=day[key]=day[key]||{hi:-1e9,lo:1e9,o:+k[1],wd:loc.getUTCDay()};d.hi=Math.max(d.hi,+k[2]);d.lo=Math.min(d.lo,+k[3])}
+  const per=[[],[],[],[],[],[],[]];Object.values(day).forEach(d=>per[d.wd].push((d.hi-d.lo)/d.o*100));const all=[].concat(...per),mAll=med(all);
+  KS={wd:per.map(a=>a.length?med(a)/mAll:1),wdPct:per.map(a=>a.length?med(a):0),hr:Object.keys(hr).map(h=>({h:+h,m:med(hr[h])})).sort((x,y)=>y.m-x.m),mAll,n:Object.keys(day).length};kal()}catch(e){}}
+function kal(){if(!KS)return;const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+kOff,1),y=base.getFullYear(),m=base.getMonth(),dn=new Date(y,m+1,0).getDate(),first=base.getDay();
+  $('kMnd').textContent=base.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
+  const evd={};EV.forEach(e=>{const d=new Date(Date.parse(e.t)).toLocaleDateString('sv-SE',{timeZone:'America/Paramaribo'});(evd[d]=evd[d]||[]).push(e)});
+  let h=WD.map(w=>`<div class="mute" style="text-align:center;font-size:12px">${w}</div>`).join('')+'<div></div>'.repeat(first);
+  for(let d=1;d<=dn;d++){const dt=new Date(y,m,d),key=dt.toLocaleDateString('sv-SE'),sc=KS.wd[dt.getDay()],ev=evd[key],past=dt<new Date(now.getFullYear(),now.getMonth(),now.getDate()),
+    bg=sc>=1.15?'#22d39a':sc>=1?'#7fd8b4':'#6b6290',today=key===now.toLocaleDateString('sv-SE');
+    h+=`<button data-big="1" data-d="${key}" style="min-height:46px;border-radius:8px;border:${today?'2px solid #fff':'0'};background:${bg};color:#0a0716;font-weight:800;opacity:${past?.35:1};position:relative;padding:4px">${d}${ev?'<span style="position:absolute;top:3px;right:5px;color:#ff8a3d;font-size:14px">●</span>':''}</button>`}
+  $('kGrid').innerHTML=h;$('kGrid').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>kDag(b.dataset.d,evd[b.dataset.d]))}
+function kDag(key,ev){const dt=new Date(key+'T12:00:00'),wd=dt.getDay(),sc=KS.wd[wd],top=KS.hr.slice(0,3).sort((a,b)=>a.h-b.h);
+  $('kDag').innerHTML=`<div style="font-weight:800">${dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}</div><ul style="color:var(--ink)">
+   <li>Verwachte beweging op een ${dt.toLocaleDateString('nl-NL',{weekday:'long'})}: <b>${KS.wdPct[wd].toFixed(1).replace('.',',')}%</b> van laag tot hoog (gemiddelde dag ${KS.mAll.toFixed(1).replace('.',',')}%) → <b>${sc>=1.15?'zeer gunstig':sc>=1?'gunstig':'rustig'}</b></li>
+   <li>Beste uren (Paramaribo-tijd, grootste bewegingen): ${top.map(t=>`<b>${String(t.h).padStart(2,'0')}:00</b>`).join(', ')}</li>
+   ${ev?ev.map(e=>`<li style="color:#ff8a3d"><b>${esc2(e.naam)}</b> om ${new Date(Date.parse(e.t)).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}: veel beweging, wacht 15 min erna en handel de sweep</li>`).join(''):''}
+   ${wd===0||wd===6?'<li>Weekend: minder volume, magneten worden vaker met een lont geraakt</li>':''}</ul><div class="mute">Gebaseerd op ${KS.n} dagen BTC-koers (Binance, per uur). Gunstig = grote beweging, dus doelen halen sneller; het risico is net zo groot.</div>`}
+$('kPrev').onclick=()=>{kOff--;kal()};$('kNext').onclick=()=>{kOff++;kal()};
+kalData();setInterval(kal,600000);
 }
 </script>
 </body>
