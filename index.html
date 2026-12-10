@@ -48,6 +48,8 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;mi
 .adv{background:linear-gradient(135deg,#2a1d5c,#1a1238);border:1px solid #4a3a90;border-radius:12px;padding:12px 14px;margin-top:14px}
 .adv .a{font-size:19px;font-weight:800;line-height:1.25;margin:2px 0 6px}
 .adv li{color:var(--ink)}
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;margin-top:8px;align-items:baseline}
+.plan b{font-size:20px}.plan .t{font-size:13px;color:var(--mute)}
 body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
 body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 20px}
@@ -101,6 +103,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   <div class="grid">
     <div><label for="side">Jouw positie</label><select id="side"><option value="none">Geen</option><option value="short">Short</option><option value="long">Long</option></select></div>
     <div><label for="ent">Instapprijs</label><input id="ent" inputmode="decimal"></div>
+    <div><label for="size">Grootte (BTC)</label><input id="size" inputmode="decimal"></div>
   </div>
   </div>
   <div class="disc">Educatief · geen financieel advies · schattingen op basis van openbare Binance-data · SC-REAS N.V. · www.sc-reas.com</div>
@@ -210,7 +213,12 @@ function advies(A,sd,ent){
     if(upZ)L.push(`Winst nemen (deels) rond ${fmt(r(upZ.p*.998))}`);L.push(`Je long staat nu ${sg(pl)}`)}
   else{if(first.d==='omlaag'&&near){L.push(`Geen nieuwe positie nu. Long pas als ${fmt(near.p)} geraakt is en een 15m-kaars terug boven ${fmt(r(near.p*1.004))} sluit`);L.push(`Stop dan onder de lont, ca. ${fmt(r(near.p*.994))}`)}
     else if(upZ){L.push(`Momentum omhoog. Long alleen bij terugval naar ${fmt(r(emaTop))}, met een stop eronder`)}}
-  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live</div><div class="a">${kop}</div><ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  const sz=num($('size').value)||0,h=sz?` · ${(sz/2).toFixed(4).replace('.',',')} BTC`:'',f=sz?` · ${sz.toFixed(4).replace('.',',')} BTC`:'';let plan=[];
+  if(sd==='short'&&ent>0&&near){plan=[['Deel 1 (50%)','Margin kopen · limiet'+h,r(Math.max(near.p*1.004,Math.min(ent,P*.999)))],['Deel 2 (50%)','Margin kopen · limiet'+h,r(near.p*1.001)],['Stop (100%)','Margin kopen · stop-market'+f,r(emaTop*1.004)]];if(P>emaTop&&A.R6>55)plan=[['Nu sluiten','Margin kopen · markt'+f,r(P)]]}
+  else if(sd==='long'&&ent>0){const u2=A.up.slice().sort((x,y)=>x.p-y.p);if(u2[0])plan.push(['Deel 1 (50%)','Margin verkopen · limiet'+h,r(u2[0].p*.998)]);if(u2[1])plan.push(['Deel 2 (50%)','Margin verkopen · limiet'+h,r(u2[1].p*.998)]);plan.push(['Stop (100%)','Margin verkopen · stop-market'+f,r(near?near.p*.994:A.E14*.99)])}
+  else if(near){plan=[['Instap long','Pas na sweep + 15m-slot boven',r(near.p*1.004)],['Stop','onder de lont',r(near.p*.994)]]}
+  const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
+  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 
 function render(){
@@ -239,8 +247,8 @@ async function tick(full){
   busy=false}
 
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.big)return;tf=b.dataset.tf;[...$('tf').children].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
-try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').children].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
-['side','ent'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value}))}catch(e){}if(data)render()}));
+try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;if(s.size)$('size').value=s.size;const u=new URLSearchParams(location.search);if(u.get('pos')){$('side').value=u.get('pos');$('ent').value=u.get('ent')||'';$('size').value=u.get('size')||'';localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').children].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
+['side','ent','size'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}catch(e){}if(data)render()}));
 new ResizeObserver(()=>draw()).observe($('chart'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
 tick(true);setInterval(()=>tick(false),15000);setInterval(()=>tick(true),300000);
