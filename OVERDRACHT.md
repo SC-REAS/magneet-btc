@@ -40,7 +40,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Alarm** (knop): geluid, trilling, melding bij "magneet nadert" (0,4%), magneet geraakt, instap (break-even), koers boven EMA's, agenda, belangrijk nieuws. Werkt alleen zolang de pagina openstaat; voor de telefoon in de zak: koersalarmen in Bybit
 - **Agendabalk** met aftellen; tik = agenda om door te bladeren (Vorige/Volgende) met kansen per soort moment uit `event_stats.json` (CPI 12x, banenrapport 10x, Fed 8x), berekening op de markt van nu en advies voor de eigen positie
 - **Redenen** (RSI, EMA, BOLL) zijn aanklikbaar met uitleg: wat het is, wat het nu zegt, wat je ermee doet
-- **95%-vak** in de statusrij: tot waar de koers met 95% kans binnen 24 u komt, omlaag en omhoog
+- **95%-vak** in de statusrij: bereik waarbinnen de koers met 95% kans blijft in 24 u (±1,96·σ24)
 - Nieuws ingeklapt; in streamweergave als balk onder de grafiek; rechterkolom scrollt vanzelf
 - **Handelskalender** (maandoverzicht, knop "Kalender" of toets K): groen = zeer gunstig (wo/do/vr, ~3,5–3,8% dagbereik), lichtgroen = gunstig, paars = rustig (za 1,6%); oranje stip = groot moment; beste uren 10:00–13:00 Paramaribo
 - **Statusrij**: marktconditie, signaal (andere chat), BTC verhandeld laatste minuut (groot), 95%-vak, dagbereik en 52 weken als groene balk met driehoek
