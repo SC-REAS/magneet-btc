@@ -161,7 +161,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
   <div id="ytBox" hidden style="margin-bottom:8px"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Zoekwoord of YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Zoek / toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div><div id="ytRes" style="max-height:320px;overflow-y:auto;margin-top:6px"></div></div>
   <div id="adv"></div>
-  <h2>Raakkans komende 24 uur</h2>
+  <h2>Raakkans komende 24 uur <span class="mute" style="font-weight:400">· ≈ = verwachte tijd tot de zone (50% kans)</span></h2>
   <div id="pr"></div>
   <ul id="why"></ul>
   </div>
@@ -323,6 +323,7 @@ function draw(){
 }
 
 
+function eta(A,p){const d=Math.abs(Math.log(p/A.P)),t=24*Math.pow(d/(1.15*A.sig),2);return t<1?Math.max(5,Math.round(t*60/5)*5)+' min':t<48?(t<10?t.toFixed(1).replace('.',','):Math.round(t))+' uur':Math.round(t/24)+' dagen'}
 function advies(A,sd,ent){
   const P=A.P,dn=A.dn.slice().sort((x,y)=>y.p-x.p),near=dn[0],emaTop=Math.max(A.E7,A.E14),k=near?Math.round(A.raakV(P,near.p)*100):0;
   const upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0],ku=upZ?Math.round(A.raakV(P,upZ.p)*100):0;
@@ -359,8 +360,8 @@ function advies(A,sd,ent){
 function render(){
   const{A}=data,P=A.P,sd=$('side').value,ent=num($('ent').value);
   $('pNow').textContent=fmt(P);$('p24').textContent=`${sg(A.ch)} · 24u ${fmt(A.lo24)}–${fmt(A.hi24)}`;
-  if(A.mag){const k=Math.round(A.raakV(P,A.mag.p)*100);$('box').hidden=view!=='heat';$('bK').textContent=k+'%';$('bB').style.width=k+'%';$('bP').textContent=`${fmt(A.mag.p)} · ${usd(A.mag.amt)} · zonder trend ${Math.round(A.raakB(P,A.mag.p)*100)}%`}
-  const row=(z,col,lab)=>{const k=Math.round(A.raakV(P,z.p)*100);return`<div class="r"><div class="h"><span>${lab}${z===A.mag?' · magneet':''} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,P))}) · ${usd(z.amt)}</span></span><b class="num">${k}%</b></div><div class="bar2"><i style="--c:${col};width:${k}%"></i></div></div>`};
+  if(A.mag){const k=Math.round(A.raakV(P,A.mag.p)*100);$('box').hidden=view!=='heat';$('bK').textContent=k+'%';$('bB').style.width=k+'%';$('bP').textContent=`${fmt(A.mag.p)} · ${usd(A.mag.amt)} · zonder trend ${Math.round(A.raakB(P,A.mag.p)*100)}% · ≈ ${eta(A,A.mag.p)}`}
+  const row=(z,col,lab)=>{const k=Math.round(A.raakV(P,z.p)*100);return`<div class="r"><div class="h"><span>${lab}${z===A.mag?' · magneet':''} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,P))}) · ${usd(z.amt)} · verwacht ≈ ${eta(A,z.p)}</span></span><b class="num">${k}%</b></div><div class="bar2"><i style="--c:${col};width:${k}%"></i></div></div>`};
   let html='';
   if(!document.body.classList.contains('stream')&&sd!=='none'&&ent>0){const pl=sd==='short'?pct(ent,P):pct(P,ent);html+=`<div class="r"><div class="h"><span>Jouw ${sd} op <span class="num">${fmt(ent)}</span></span><b class="num" style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}</b></div></div>`}
   html+=A.up.slice().sort((x,y)=>y.p-x.p).map((z,i,a)=>row(z,'var(--grn)',`Omhoog ${a.length-i}`)).join('');
