@@ -39,6 +39,14 @@ ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .disc{display:none}
+.tick{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding:6px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:14px;white-space:nowrap}
+.tick::-webkit-scrollbar{display:none}
+.tick span b{margin-left:6px}
+.fxr{display:grid;grid-template-columns:44px minmax(0,1fr) 52px 40px;gap:6px;align-items:center;font-size:13px;margin-top:3px}
+.fxr i{display:block;height:6px;border-radius:9px;background:var(--amb)}
+body.stream .tick{grid-column:1/-1;grid-row:5;margin:0}
+body.stream #left{overflow:hidden}
+body.stream #left .gauge{padding:8px 10px;margin-top:6px}
 .onlystream{display:none}body.stream .onlystream{display:inline-block}
 #nwBar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;padding:8px 12px!important}
 #nwList details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
@@ -48,7 +56,7 @@ body.stream #nwBar{grid-column:2/-1;grid-row:4;margin:0!important;align-self:sta
 body.stream .disc{padding-bottom:30px}
 body.stream #evInfo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,92vw);max-height:86vh;overflow:auto;z-index:60;margin:0!important;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 body.stream #evBar,body.stream #alBar{align-self:start;grid-column:1;grid-row:4}
-body.stream .disc{grid-column:1/-1;grid-row:5;padding-bottom:0}
+body.stream .disc{grid-column:1/-1;grid-row:6;padding-bottom:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
 .stats .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .stats .c b{display:block;font-size:17px;line-height:1.2}
@@ -68,7 +76,7 @@ body.stream .stats{grid-column:1/-1;grid-row:auto;margin:0}
 .plan b{font-size:20px}.plan .t{font-size:13px;color:var(--mute)}
 body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
-body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:6px 20px}
+body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:6px 20px}
 body.stream .top{grid-column:1/-1}
 body.stream h1{font-size:34px}body.stream .price{font-size:52px}
 body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
@@ -98,6 +106,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   </div>
 
   <div id="stats" class="stats"></div>
+  <div id="tick" class="tick"></div>
   <div id="evBar" hidden role="button" tabindex="0" style="margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer"></div>
   <div id="evInfo" hidden style="margin-top:8px;background:var(--card);border:1px solid #ffd23f;border-radius:12px;padding:14px"></div>
   <div id="nwBar" hidden style="margin-top:8px;padding:10px 14px;border-radius:10px;background:#3a0c19;border:1px solid #ff4d6a;font-weight:600"></div>
@@ -117,6 +126,8 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
     <h2>Slagveld: kopers tegen verkopers</h2>
     <div class="wr"><canvas id="wr"></canvas></div>
     <div class="gauge"><div class="h"><span class="mute">Koopdruk laatste 15 min</span><b class="num" id="gK" style="font-size:20px">–</b></div><div class="gbar"><i id="gB" style="background:var(--grn);width:50%"></i><i id="gS" style="background:var(--red);width:50%"></i></div><div class="mute" style="margin-top:6px" id="gT"></div></div>
+    <div class="gauge" id="fxPanel"></div>
+    <div class="gauge" id="agList"></div>
     <div class="gauge"><div class="h"><span class="mute">Grootste order laatste minuut</span><b class="num" id="wMax" style="font-size:20px">–</b></div><div class="mute" id="wTot"></div></div>
   </div>
 
@@ -623,6 +634,19 @@ kalData();setInterval(kal,600000);
 /* kalender openen/sluiten (in streamweergave als venster, anders naar de kalender scrollen) */
 $('kalBtn2').addEventListener('click',()=>$('kalBtn').click());$('kalBtn').addEventListener('click',()=>{if(document.body.classList.contains('stream')){document.body.classList.toggle('kalopen');kal()}else $('kal').scrollIntoView({behavior:'smooth'})});
 document.addEventListener('keydown',e=>{if(e.key==='k'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))$('kalBtn').click();if(e.key==='Escape'){document.body.classList.remove('kalopen');$('evInfo').hidden=true}});
+
+/* BTC per valuta (Binance, laatste volle minuut), andere munten, agendalijst */
+const FXS=[['USD',['BTCUSDT','BTCUSDC','BTCFDUSD']],['EUR',['BTCEUR']],['JPY',['BTCJPY']],['TRY',['BTCTRY']],['BRL',['BTCBRL']],['MXN',['BTCMXN']]];
+async function fxVol(){try{const res=await Promise.all(FXS.map(async([c,syms])=>{let v=0;for(const sy of syms){try{const r=await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sy}&interval=1m&limit=2`,{cache:'no-store'});if(r.ok){const k=await r.json();v+=+k[0][5]}}catch(e){}}return[c,v]}));
+  const tot=res.reduce((a,x)=>a+x[1],0)||1,mx=Math.max(...res.map(x=>x[1]),1e-9);
+  $('fxPanel').innerHTML=`<div class="h"><span class="mute">BTC verhandeld vorige minuut (Binance spot)</span><b class="num" style="font-size:20px;color:var(--amb)">${tot.toFixed(2).replace('.',',')}</b></div>`+res.map(([c,v])=>`<div class="fxr"><b>${c}</b><i style="width:${Math.max(2,v/mx*100)}%"></i><span class="num" style="text-align:right">${v.toFixed(2).replace('.',',')}</span><span class="num mute" style="text-align:right">${Math.round(v/tot*100)}%</span></div>`).join('')}catch(e){}}
+async function coins(){try{const L=['ETHUSDT','XRPUSDT','SOLUSDT','BNBUSDT','DOGEUSDT','ADAUSDT','LTCUSDT','TRXUSDT'],r=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(L)),{cache:'no-store'});if(!r.ok)return;const a=await r.json();
+  $('tick').innerHTML=a.map(x=>{const p=+x.lastPrice,c=+x.priceChangePercent;return`<span>${x.symbol.replace('USDT','')}<b class="num">${p<1?p.toFixed(4).replace('.',','):p<100?p.toFixed(2).replace('.',','):fmt(p)}</b> <b class="num" style="color:${c>=0?'var(--grn)':'var(--red)'}">${c>=0?'+':''}${c.toFixed(2).replace('.',',')}%</b></span>`}).join('')}catch(e){}}
+function agShow(){const L=evList().filter(e=>e.ms>Date.now()-3600000).slice(0,4);if(!L.length){$('agList').innerHTML='';return}
+  $('agList').innerHTML=`<div class="h"><span class="mute">Agenda</span><button data-big="1" id="agKal" style="min-height:28px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12px">Kalender</button></div>`+L.map((e,i)=>`<div class="h" data-ag="${i}" style="cursor:pointer;margin-top:4px;font-size:13px"><span>${esc2(e.naam)}</span><b class="num" style="font-size:13px;color:${e.ms-Date.now()<86400000?'#ff8a3d':'var(--mute)'}">${new Date(e.ms).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} ${new Date(e.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</b></div>`).join('');
+  $('agList').querySelectorAll('[data-ag]').forEach(d=>d.onclick=()=>{const all=evList(),t=L[+d.dataset.ag];evIdx=all.findIndex(x=>x.t===t.t);evRender()});
+  $('agKal').onclick=()=>$('kalBtn').click()}
+fxVol();coins();setInterval(fxVol,20000);setInterval(coins,30000);setTimeout(agShow,2500);setInterval(agShow,60000);
 }
 </script>
 </body>
