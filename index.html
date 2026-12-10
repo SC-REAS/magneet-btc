@@ -151,7 +151,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="alm2" style="font-weight:700">🔔 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -164,7 +164,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
   </div>
 
   <div id="side2"><button id="pinBtn" class="pinbtn" title="Kolom vastzetten / laten meelopen">📌 Vastzetten</button>
-  <div id="ytBox" hidden style="margin-bottom:8px"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <div id="ytBox" hidden style="margin-bottom:8px"><div style="display:flex;justify-content:flex-end;margin-bottom:4px"><button id="ytX" style="min-height:30px;padding:2px 12px;font-weight:700">✕ YouTube sluiten</button></div><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Zoekwoord of YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Zoek / toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div><div id="ytRes" style="max-height:320px;overflow-y:auto;margin-top:6px"></div></div>
   <div id="adv"></div>
   <h2>Raakkans komende 24 uur <span class="mute" style="font-weight:400">· ≈ = verwachte tijd tot de zone (50% kans)</span></h2>
@@ -473,7 +473,7 @@ if(/[?&]stream=1/.test(location.search)){auto=true;$('vAuto').classList.add('on'
 
 /* alarm: geluid, trilling en melding bij magneet, orders en trendbreuk */
 let alarm=false,actx=null;const fired={};
-$('alm').addEventListener('click',()=>{alarm=!alarm;$('alm').textContent=alarm?'Alarm aan':'Alarm uit';$('alm').classList.toggle('on',alarm);
+$('alm').addEventListener('click',()=>{alarm=!alarm;$('alm').textContent=alarm?'Alarm aan':'Alarm uit';$('alm').classList.toggle('on',alarm);try{const a2=document.getElementById('alm2');if(a2){a2.textContent=alarm?'🔔 Alarm aan':'🔕 Alarm uit';a2.classList.toggle('on',alarm);a2.style.background=alarm?'#22d39a':'';a2.style.color=alarm?'#06150f':''}}catch(e){}
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
   try{if(alarm&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
   if(alarm)beep(1)});
@@ -502,7 +502,7 @@ function showFeeds(){const now=Date.now();
   const nx=EV.map(e=>({...e,ms:Date.parse(e.t)})).filter(e=>e.ms>now-3600000).sort((a,b)=>a.ms-b.ms)[0];const b=$('evBar');
   if(nx&&nx.ms-now<86400000){const live=now>=nx.ms-300000;b.hidden=false;b.style.background=live?'#ff4d6a':nx.ms-now<1800000?'#ff8a3d':'#ffd23f';b.style.color='#111';
     b.textContent=(live?`NU: ${nx.naam} · extra beweging verwacht · live tv staat aan`:`Over ${dur(nx.ms-now)}: ${nx.naam} (${new Date(nx.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}) · verwacht extra beweging, check je stop`)+' · tik voor uitleg';window.__nx=nx;
-    if(live&&now-tvClosed>1800000){if(document.body.classList.contains('stream')){if(!YT.on){YT.on=true;YT.auto=true;ytShow()}}else tvOpen()}if(nx.ms-now<1800000&&nx.ms-now>0)alert2('ev'+nx.t,`Over ${dur(nx.ms-now)}: ${nx.naam}`);if(live)alert2('evlive'+nx.t,`NU: ${nx.naam}`)}else b.hidden=true;
+    if(live&&now-tvClosed>1800000){if(document.body.classList.contains('stream')){if(!YT.on&&!(YT.dicht&&now-YT.dicht<12*3600000)){YT.on=true;YT.auto=true;ytShow()}}else tvOpen()}if(nx.ms-now<1800000&&nx.ms-now>0)alert2('ev'+nx.t,`Over ${dur(nx.ms-now)}: ${nx.naam}`);if(live)alert2('evlive'+nx.t,`NU: ${nx.naam}`)}else b.hidden=true;
   const it=(NW.items||[]).map(n=>({...n,ms:Date.parse(n.t)})).sort((a,b)=>b.ms-a.ms),hot=it.filter(n=>n.impact==='hoog'&&now-n.ms<10800000);
   const nb=$('nwBar');if(hot.length){nb.hidden=false;nb.innerHTML=`<span style="color:#ff8a9c">BELANGRIJK NIEUWS</span> · ${esc2(hot[0].titel)} <span class="mute">(${new Date(hot[0].ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}, ${esc2(hot[0].bron||'')})</span>`;alert2('nw'+hot[0].t+hot[0].titel.length,`Nieuws: ${hot[0].titel}`)}else nb.hidden=true;
   $('nwList').innerHTML=it.length?`<details${window.__nwOpen?' open':''}><summary>Nieuws dat de koers kan bewegen (${it.length})</summary>${it.slice(0,8).map(n=>`<div class="r"><div class="h"><span>${esc2(n.titel)}</span><b class="num" style="font-size:13px;color:${n.impact==='hoog'?'var(--red)':'var(--amb)'}">${n.impact==='hoog'?'HOOG':'MIDDEL'}</b></div><div class="mute">${new Date(n.ms).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${/^https:\/\//.test(n.url||'')?`<a href="${esc2(n.url)}" style="color:var(--mute)">${esc2(n.bron||'bron')}</a>`:esc2(n.bron||'')}</div></div>`).join('')}<div class="mute">Nieuws bijgewerkt ${NW.updated?new Date(NW.updated).toLocaleString('nl-NL',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'–'}</div>`:''}
@@ -719,7 +719,8 @@ function ytSrc(u){u=String(u||'').trim();let m;
 let YT={on:false,url:''};try{YT=Object.assign(YT,JSON.parse(localStorage.getItem('mgYT')||'{}'))}catch(e){}
 const ytSave=()=>{try{localStorage.setItem('mgYT',JSON.stringify(YT))}catch(e){}};
 function ytShow(){$('ytBox').hidden=!YT.on;$('ytBtn').classList.toggle('on',YT.on);$('ytUrl').value=YT.url||'';if(YT.on){const src=ytSrc(YT.url);if($('ytF').src!==src)$('ytF').src=src}else $('ytF').src=''}
-$('ytBtn').addEventListener('click',()=>{YT.on=!YT.on;ytSave();ytShow()});
+$('ytBtn').addEventListener('click',()=>{YT.on=!YT.on;if(!YT.on)YT.dicht=Date.now();ytSave();ytShow()});
+$('ytX').addEventListener('click',()=>{YT.on=false;YT.dicht=Date.now();ytSave();ytShow()});
 $('ytGo').addEventListener('click',async()=>{const v=$('ytUrl').value.trim();
   if(v&&!/youtu|UC[\w-]{22}/.test(v)){YT.on=true;ytShow();const box=$('ytRes');box.innerHTML='<div class="mute">Zoeken…</div>';
     const hosts=['https://api.piped.private.coffee','https://pipedapi.kavin.rocks'];let items=null;
@@ -810,9 +811,8 @@ function doelVoorStop(sd,P,doel,stop,A){if(!(P>0&&doel>0&&stop>0&&A))return null
   const p0=x0/L,nu=(up?1:-1)*.3*(A.b||0)/s,p1=Math.abs(nu)<1e-6?p0:(1-Math.exp(-2*nu*x0))/(1-Math.exp(-2*nu*L));
   return{p0,p1:Math.max(0,Math.min(1,p1))}}
 
-/* Alarm-knop ook in de bovenbalk (zichtbaar in elke weergave) */
-$('alm2').addEventListener('click',()=>$('alm').click());
-new MutationObserver(()=>{const on=$('alm').classList.contains('on');$('alm2').textContent=(on?'🔔 Alarm aan':'🔔 Alarm uit');$('alm2').classList.toggle('on',on)}).observe($('alm'),{attributes:true,childList:true,characterData:true,subtree:true});
+/* Alarm-knop ook in de bovenbalk */
+$('alm2').addEventListener('click',e=>{e.stopPropagation();$('alm').click()});
 
 /* Grafieklezing: leest de laatste kaarsen van het gekozen tijdvak zoals een trader */
 function lezing(H){try{if(!H||H.N<40)return'';const N=H.N,c=H.c,o=H.o,h=H.h,l=H.l,v=H.vol;
@@ -834,7 +834,7 @@ function lezing(H){try{if(!H||H.N<40)return'';const N=H.N,c=H.c,o=H.o,h=H.h,l=H.
   const hi=Math.max(...h.slice(i-3,i+1)),lo=Math.min(...l.slice(i-3,i+1));
   const opH=Math.max(...h.slice(i-2,i+1)),opL=Math.min(...c.slice(i-2,i+1));
   const conc=sc>=2?'<b style="color:var(--grn)">Eerder omhoog</b>':sc<=-2?'<b style="color:var(--red)">Eerder omlaag</b>':'<b style="color:var(--amb)">Twijfel — wacht op de sluiting</b>';
-  return `<div class="adv" style="margin-top:8px"><div class="mute">Grafieklezing (${tf}) · ${conc}</div><ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}<li>Sluit een kaars <b>boven ${fmt(Math.round(opH))}</b>: beweging omhoog gaat door. Sluit hij <b>onder ${fmt(Math.round(opL))}</b>: beweging omhoog is voorbij.</li></ul></div>`}catch(e){return''}}
+  return `<div class="adv" style="margin-top:8px"><div class="mute">Grafieklezing (${typeof tf==='string'?tf:''}) · ${conc}</div><ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}<li>Sluit een kaars <b>boven ${fmt(Math.round(opH))}</b>: beweging omhoog gaat door. Sluit hij <b>onder ${fmt(Math.round(opL))}</b>: beweging omhoog is voorbij.</li></ul></div>`}catch(e){console.warn('lezing',e);return''}}
 </script>
 </body>
 </html>
