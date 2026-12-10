@@ -873,6 +873,21 @@ const LEX={
  grootGroen:['Grote groene kaars met veel volume','Een kaars die minstens 2× zo groot is als normaal, met hoog volume, en omhoog sluit.','Sterke kopers. Bij een trend omhoog vaak doorgaan; tegen de trend in vaak een stuiter die terugvalt.','up'],
  kruisOp:['EMA-kruising omhoog (B)','EMA7 kruist van onder door EMA14.','Korte trend draait omhoog. Betrouwbaarder als het uur ook omhoog wijst.','up'],
  kruisNeer:['EMA-kruising omlaag (S)','EMA7 kruist van boven door EMA14.','Korte trend draait omlaag. Betrouwbaarder als het uur ook omlaag wijst.','down']};
+
+const KID={
+ hamer:['Hamer 🔨','De prijs viel heel diep, maar kwam weer bijna helemaal terug. Net een bal die je in het water duwt: hij schiet weer omhoog.','Vaak gaat de prijs daarna een stukje omhoog.'],
+ ster:['Vallende ster 🌠','De prijs sprong hoog, maar viel weer terug. Net als een ster die valt.','Vaak gaat de prijs daarna een stukje omlaag.'],
+ doji:['Doji ➕','De prijs eindigt bijna waar hij begon. Net touwtrekken waarbij niemand wint.','We weten het nog niet. Kijk naar de volgende kaars!'],
+ bullEng:['Groene opeter 🟩','Een grote groene kaars eet de rode kaars ervoor helemaal op.','De kopers zijn sterker geworden. Vaak gaat het omhoog.'],
+ bearEng:['Rode opeter 🟥','Een grote rode kaars eet de groene kaars ervoor helemaal op.','De verkopers zijn sterker geworden. Vaak gaat het omlaag.'],
+ grootRood:['Grote rode val 📉','Heel veel mensen verkochten tegelijk. De prijs viel hard.','Na zo\'n val stuitert hij vaak even, net als een bal.'],
+ grootGroen:['Grote groene sprong 📈','Heel veel mensen kochten tegelijk. De prijs sprong omhoog.','Soms gaat hij door, soms zakt hij weer een beetje.'],
+ kruisOp:['Lijnen kruisen omhoog ✅','De snelle gele lijn gaat over de langzame blauwe lijn heen, naar boven.','De prijs begint omhoog te lopen.'],
+ kruisNeer:['Lijnen kruisen omlaag ❌','De snelle gele lijn gaat onder de langzame blauwe lijn door.','De prijs begint omlaag te lopen.']};
+const BASIS={
+ kind:`<div class="les"><h4>👩‍🏫 Eerst: wat is een kaars?</h4>Elke kaars is een stukje tijd (hier 15 minuten).<br>🟩 <b>Groen</b> = de prijs ging omhoog. 🟥 <b>Rood</b> = de prijs ging omlaag.<br>Het <b>dikke stuk</b> laat zien waar de prijs begon en eindigde. Het <b>dunne streepje</b> (de lont) laat zien hoe ver de prijs even ging.<br><i>Opdracht:</i> zoek in de grafiek de langste lont. Wie won daar: kopers of verkopers?</div>`,
+ volw:`<div class="les"><h4>👨‍🏫 Basis: de candlestick</h4>Elke kaars = één periode (15m). Lichaam = open → slot; lont = hoogste en laagste koers. Groen: slot &gt; open. Rood: slot &lt; open.<br>Een patroon zegt iets over <b>wie de controle had</b>, niet over de toekomst. Weeg het altijd tegen <b>de trend van het uur</b>, <b>de zones/magneet</b> en <b>het volume</b>. Een patroon tegen de trend in faalt vaker.<br><i>Opdracht:</i> beoordeel elk patroon hieronder eerst zelf, dan pas het antwoord.</div>`};
+let lesNiv='volw';try{lesNiv=localStorage.getItem('mgLesNiv')||'volw'}catch(e){}
 let LES=[],lesQ={};
 async function lesLoad(){$('lesBody').innerHTML='Laden…';try{const r=await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDC&interval=15&limit=110',{cache:'no-store'});const j=await r.json();
   const K=j.result.list.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})).reverse();lesMake(K)}catch(e){$('lesBody').textContent='Kon de kaarsen niet ophalen. Probeer het zo opnieuw.'}}
@@ -897,16 +912,16 @@ function miniSvg(L,m){const W=300,Hh=110,hi=Math.max(...L.map(k=>k.h)),lo=Math.m
    return `${i===m?`<rect x="${i*w}" y="0" width="${w}" height="${Hh}" fill="rgba(255,210,63,.18)"/>`:''}<line x1="${x}" x2="${x}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}"/><rect x="${x-w*.3}" y="${t}" width="${w*.6}" height="${Math.max(1,b-t)}" fill="${col}"/>`}).join('')}</svg>`}
 function lesShow(){if(!LES.length){$('lesBody').innerHTML='Geen duidelijke patronen gevonden in de laatste 24 uur.';return}
   const tm=t=>new Date(t).toLocaleString('nl-NL',{weekday:'short',hour:'2-digit',minute:'2-digit'});
-  $('lesBody').innerHTML=`<div style="color:var(--ink)">Uit de 15m-kaarsen van de laatste 24 uur. Bekijk het patroon (geel), kies wat jij verwacht, en zie wat er echt gebeurde.</div>`+LES.map((f,ix)=>{const L=LEX[f.typ],a=lesQ[ix];
+  const kd=lesNiv==='kind';$('lesBody').innerHTML=`<div class="qb" style="margin-bottom:6px"><button data-niv="kind" ${kd?'class="on" style="background:#ffd23f;color:#111"':''}>🧒 Voor kinderen</button><button data-niv="volw" ${!kd?'class="on" style="background:#ffd23f;color:#111"':''}>🧑 Voor volwassenen</button></div>`+BASIS[lesNiv]+`<div style="color:var(--ink);margin-top:8px">${kd?'Kijk naar de gele kaars. Wat denk jij dat de prijs daarna deed?':'Uit de 15m-kaarsen van de laatste 24 uur. Bekijk het patroon (geel), kies wat jij verwacht, en zie wat er echt gebeurde.'}</div>`+LES.map((f,ix)=>{const L0=LEX[f.typ],L=kd?[KID[f.typ][0],KID[f.typ][1],KID[f.typ][2],L0[3]]:L0,a=lesQ[ix];
    const echt=f.ch>0.15?'up':f.ch<-0.15?'down':'flat',lab={up:'Omhoog',down:'Omlaag',flat:'Zijwaarts'};
    return `<div class="les"><h4>${ix+1}. ${L[0]} <span class="mute" style="font-weight:400">· ${tm(f.k.t)} · ${fmt(f.k.c)}</span></h4>${miniSvg(f.K,f.mark)}
    <div style="margin-top:6px"><b>Wat is het:</b> ${L[1]}</div><div><b>Wat betekent het meestal:</b> ${L[2]}</div>
    ${a?`<div style="margin-top:6px"><b>Wat gebeurde er (volgende uur):</b> ${lab[echt]} ${sg(f.ch)} · hoogste ${fmt(f.hi)}, laagste ${fmt(f.lo)}</div>
    <div><b>Jij koos:</b> ${lab[a]} — ${a===echt?'<b style="color:var(--grn)">goed</b>':'<b style="color:var(--red)">niet goed</b>'}</div>
-   <div><b>Les:</b> ${L[3]==='?'?'Een doji zegt niets over de richting; de kaars erna wel.':echt===L[3]?'Het patroon deed wat het meestal doet.':'Het patroon werkte deze keer níet. Kijk naar de trend van het uur en de zones: die wonnen het van het patroon.'}</div>`
+   <div><b>Les:</b> ${kd?(L[3]==='?'?'Touwtrekken zonder winnaar: kijk altijd naar de kaars erna. 👀':echt===L[3]?'Goed gezien door de kaars! Het patroon deed wat het meestal doet. ⭐':'Deze keer niet! De grote stroom (de trend) was sterker dan dit ene kaarsje. 🌊'):(L[3]==='?'?'Een doji zegt niets over de richting; de kaars erna wel.':echt===L[3]?'Het patroon deed wat het meestal doet.':'Het patroon werkte deze keer níet. Kijk naar de trend van het uur en de zones: die wonnen het van het patroon.')}</div>`
    :`<div style="margin-top:6px"><b>Wat verwacht jij het volgende uur?</b></div><div class="qb"><button data-q="${ix}" data-a="up">⬆ Omhoog</button><button data-q="${ix}" data-a="flat">↔ Zijwaarts</button><button data-q="${ix}" data-a="down">⬇ Omlaag</button></div>`}</div>`}).join('')+
-   (()=>{const n=Object.keys(lesQ).length;if(!n)return'';let g=0;for(const k in lesQ){const f=LES[k],e=f.ch>0.15?'up':f.ch<-0.15?'down':'flat';if(lesQ[k]===e)g++}return `<div class="les"><b>Score: ${g} van ${n} goed</b></div>`})();
-  $('lesBody').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{lesQ[b.dataset.q]=b.dataset.a;lesShow()})}
+   (()=>{const n=Object.keys(lesQ).length;if(!n)return'';let g=0;for(const k in lesQ){const f=LES[k],e=f.ch>0.15?'up':f.ch<-0.15?'down':'flat';if(lesQ[k]===e)g++}return `<div class="les"><b>${kd?'⭐'.repeat(g)+' ':''}Score: ${g} van ${n} goed</b></div>`})();
+  $('lesBody').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{lesQ[b.dataset.q]=b.dataset.a;lesShow()});$('lesBody').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{lesNiv=b.dataset.niv;try{localStorage.setItem('mgLesNiv',lesNiv)}catch(e){}lesShow()})}
 $('lesBtn').addEventListener('click',()=>{lesQ={};$('lesDlg').classList.add('open');lesLoad()});
 $('lesX').addEventListener('click',()=>$('lesDlg').classList.remove('open'));
 $('lesDlg').addEventListener('click',e=>{if(e.target.id==='lesDlg')$('lesDlg').classList.remove('open')});
