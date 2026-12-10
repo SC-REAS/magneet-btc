@@ -316,7 +316,13 @@ function render(){
 async function tick(full){
   if(busy)return;busy=true;
   try{const[K,K1]=await Promise.all([klines(tf,TF[tf].lim),(full||!K1h)?klines('1h',120):Promise.resolve(K1h)]);
-    if(!K||!K1)throw 0;K1h=K1;const H=build(K),A=analyse(H,K1);data={H,A};render();
+    if(!K||!K1)throw 0;K1h=K1;const H=build(K);let bb=false;
+    try{const BI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'}[tf];const r=await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDC&interval=${BI}&limit=${Math.min(1000,TF[tf].lim)}`,{cache:'no-store'});
+      if(r.ok){const j=await r.json(),L=(j.result&&j.result.list)||[];if(L.length){const m={};L.forEach(x=>m[+x[0]]=x);const off=+L[0][4]-H.c[H.N-1];
+        for(let i=0;i<H.N;i++){const x=m[+K[i][0]];if(x){H.o[i]=+x[1];H.h[i]=+x[2];H.l[i]=+x[3];H.c[i]=+x[4]}else{H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}}
+        H.P=+L[0][4];H.lo+=off;bb=true}}}catch(e){}
+    src=bb?'Koers Bybit BTC/USDC · zones '+src:src;
+    const A=analyse(H,K1);data={H,A};render();
     $('dot').className='dot';$('st').textContent=`Live · ${src} · ${new Date().toLocaleTimeString('nl-NL')}`}
   catch(e){$('dot').className='dot err';$('st').textContent='Geen verbinding, nieuwe poging volgt'}
   busy=false}
