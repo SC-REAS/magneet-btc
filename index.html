@@ -73,6 +73,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
     <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div></div>
   </div>
 
+  <div id="alBar" hidden style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#ffd23f;color:#111;font-weight:800;font-size:18px"></div>
   <div class="chart" id="chart">
     <canvas id="cv"></canvas>
     <div class="box" id="box" hidden>
@@ -82,7 +83,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -321,6 +322,24 @@ $('vKoers').addEventListener('click',()=>{auto=false;$('vAuto').classList.remove
 $('vAuto').addEventListener('click',()=>{auto=!auto;$('vAuto').classList.toggle('on',auto);$('vAuto').textContent=auto?'Wissel 20 s (aan)':'Wissel 20 s'});
 setInterval(()=>{if(auto)setView(view==='heat'?'koers':'heat')},20000);
 if(/[?&]stream=1/.test(location.search)){auto=true;$('vAuto').classList.add('on');$('vAuto').textContent='Wissel 20 s (aan)'}
+
+/* alarm: geluid, trilling en melding bij magneet, orders en trendbreuk */
+let alarm=false,actx=null;const fired={};
+$('alm').addEventListener('click',()=>{alarm=!alarm;$('alm').textContent=alarm?'Alarm aan':'Alarm uit';$('alm').classList.toggle('on',alarm);
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  try{if(alarm&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  if(alarm)beep(1)});
+function beep(n){try{for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i%2?660:880;g.gain.value=.25;o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+i*.35);o.stop(actx.currentTime+i*.35+.25)}}catch(e){}}
+function alert2(key,txt){if(!alarm||fired[key]&&Date.now()-fired[key]<600000)return;fired[key]=Date.now();
+  $('alBar').hidden=false;$('alBar').textContent=txt+' · '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});beep(4);
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Magneet BTC',{body:txt})}catch(e){}}
+$('alBar').addEventListener('click',()=>{$('alBar').hidden=true});
+function checkAlarm(){if(!data)return;const A=data.A,P=A.P,near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],emaTop=Math.max(A.E7,A.E14,A.BM);
+  if(near){const d=pct(P,near.p);if(d<=.4&&d>.12)alert2('nadert'+Math.round(near.p),`Koers nadert magneet ${fmt(near.p)} (nog ${d.toFixed(1).replace('.',',')}%)`);if(d<=.12)alert2('raak'+Math.round(near.p),`Magneet ${fmt(near.p)} geraakt: tijd om je orders te checken`)}
+  if(P>emaTop)alert2('trend'+Math.round(emaTop/100),`Koers boven EMA's/BOLL (${fmt(emaTop)}): daling voorbij, stop checken`);
+  const ent=num($('ent').value),sd=$('side').value;if(sd!=='none'&&ent>0){if(sd==='short'?P<=ent:P>=ent)alert2('be'+ent,`Koers op je instap ${fmt(ent)}: break-even`)}}
+setInterval(checkAlarm,5000);
 }
 </script>
 </body>
