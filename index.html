@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magneet BTC Live</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#07110d);--card:light-dark(#fff,#0e1c16);--ink:light-dark(#0b1712,#e8f1ec);--mute:light-dark(#5b6b63,#8fa39a);--line:light-dark(#dbe3df,#1d2f27);--red:#e5484d;--grn:#12a874;--amb:#f2a71b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:16px max(4vw,14px);max-width:760px;margin:0 auto}
+h1{font-size:28px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:18px;margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.price{font-size:40px;font-weight:800;line-height:1}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:6px}
+.dot.err{background:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:20px;line-height:1.2}
+.r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.h b{font-size:26px;line-height:1}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--c);transition:width .5s}
+.fig{position:relative;height:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg)}
+ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band">
+  <div class="top">
+    <div><h1>Magneet BTC Live</h1><div class="mute"><span class="dot" id="dot"></span><span id="st">Laden…</span></div></div>
+    <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="mute">RSI6 1u</span><b class="num" id="kRsi">–</b></div>
+    <div class="kpi"><span class="mute">EMA7 / 14</span><b class="num" id="kEma" style="font-size:16px">–</b></div>
+    <div class="kpi"><span class="mute">Bewegelijkheid 24u</span><b class="num" id="kSig">–</b></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Raakkans komende 24 uur</h2>
+  <div id="pr"></div>
+  <ul id="why"></ul>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Liquidatie-ladder</h2>
+  <div class="fig"><svg id="lad"></svg></div>
+  <div class="mute" style="margin-top:6px">Rood: longs worden geliquideerd · Groen: shorts · Amber: koers en jouw instap</div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Instellingen</h2>
+  <div class="grid">
+    <div><label for="side">Jouw positie</label><select id="side"><option value="none">Geen</option><option value="short">Short</option><option value="long">Long</option></select></div>
+    <div><label for="ent">Instapprijs</label><input id="ent" inputmode="decimal"></div>
+    <div><label for="sym">Paar</label><select id="sym"><option>BTCUSDC</option><option>BTCUSDT</option></select></div>
+    <div><label for="iv">Verversen</label><select id="iv"><option value="15">elke 15 s</option><option value="30" selected>elke 30 s</option><option value="60">elke minuut</option></select></div>
+    <div style="grid-column:1/-1"><label for="zones">Eigen heatmap-zones (optioneel, koers en $M per regel, bv. 48436 18.5)</label><textarea id="zones" rows="3"></textarea></div>
+  </div>
+  <div style="margin-top:12px"><button type="button" id="now">Nu verversen</button></div>
+  <p class="mute">Koersdata: Binance (openbaar). De liquidatiezones zijn geschat uit volume en hefboom 10–100x, en zones die al geraakt zijn vallen weg. De raakkans komt uit de afstand en de beweeglijkheid. Schatting, geen garantie, geen financieel advies.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
+const pct=(a,b)=>(a-b)/b*100;
+const sg=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
+const num=v=>{let t=String(v).replace(/\s/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/,/g,'');else t=t.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return parseFloat(t)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+const ema=(a,n)=>{const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e};
+function rsi(c,n){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;
+  for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100}
+function boll(c){const a=c.slice(-20),m=a.reduce((x,y)=>x+y,0)/20,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/20);return{m,u:m+2*sd,l:m-2*sd}}
+const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-y};
+
+function analyse(K,zonesTxt){
+  const o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),v=K.map(k=>+k[7]);
+  const P=c[c.length-1],N=K.length,last24=K.slice(-24);
+  const hi24=Math.max(...last24.map(k=>+k[2])),lo24=Math.min(...last24.map(k=>+k[3])),open24=+last24[0][1];
+  const r=[];for(let i=N-48;i<N;i++)r.push(Math.log(c[i]/c[i-1]));
+  const mu=r.reduce((a,b)=>a+b,0)/r.length,sig=Math.max(.008,Math.sqrt(r.reduce((a,b)=>a+(b-mu)**2,0)/(r.length-1))*Math.sqrt(24));
+  const R6=rsi(c,6),E7=ema(c,7),E14=ema(c,14),B=boll(c);
+  const step=Math.max(25,Math.round(P*.0025/25)*25),lo=P*.85,n=Math.ceil(P*.3/step);
+  const L=new Array(n).fill(0),S=new Array(n).fill(0),idx=p=>Math.floor((p-lo)/step);
+  const minAfter=new Array(N),maxAfter=new Array(N);let mn=Infinity,mx=-Infinity;
+  for(let i=N-1;i>=0;i--){minAfter[i]=mn;maxAfter[i]=mx;mn=Math.min(mn,l[i]);mx=Math.max(mx,h[i])}
+  const lev=[[10,.35],[25,.35],[50,.2],[100,.1]];
+  for(let i=Math.max(0,N-72);i<N;i++){const e=(h[i]+l[i]+c[i])/3,w=v[i]*Math.pow(.97,N-1-i)/2;
+    for(const[x,lw]of lev){const lq=e*(1-1/x+.005),sq=e*(1+1/x-.005);
+      if(lq<P&&!(minAfter[i]<=lq)){const j=idx(lq);if(j>=0&&j<n)L[j]+=w*lw}
+      if(sq>P&&!(maxAfter[i]>=sq)){const j=idx(sq);if(j>=0&&j<n)S[j]+=w*lw}}}
+  const Z=String(zonesTxt||'').split(/\n+/).map(t=>{const a=t.trim().split(/[\s;:|]+/).map(num).filter(isFinite);return a.length&&a[0]>1000?{p:a[0],m:a[1]||1}:null}).filter(Boolean);
+  if(Z.length){L.fill(0);S.fill(0);Z.forEach(z=>{const j=idx(z.p);if(j>=0&&j<n)(z.p<P?L:S)[j]+=z.m})}
+  let b=0;const why=[];
+  if(R6<30){b+=.3;why.push(`RSI6 ${R6.toFixed(0)}: oververkocht, kans op stuiter omhoog`)}else if(R6>70){b-=.3;why.push(`RSI6 ${R6.toFixed(0)}: overkocht, kans op terugval`)}
+  else{const q=(R6-50)/50*.6;b+=q;why.push(`RSI6 ${R6.toFixed(0)}: momentum ${q<0?'omlaag':'omhoog'}`)}
+  if(P<E7&&P<E14){b-=.3;why.push('Koers onder EMA7 en EMA14: korte trend omlaag')}else if(P>E7&&P>E14){b+=.3;why.push('Koers boven EMA7 en EMA14: korte trend omhoog')}else why.push('Koers tussen de EMA\'s: geen duidelijke richting');
+  if(P<B.m){b-=.15;why.push('Onder het BOLL-midden')}else{b+=.15;why.push('Boven het BOLL-midden')}
+  b=Math.max(-1,Math.min(1,b));
+  const raak=p=>{let x=2*(1-Phi(Math.abs(Math.log(p/P))/sig));x*=p<P?(1-.3*b):(1+.3*b);return Math.max(2,Math.min(97,Math.round(x*100)))};
+  const clusters=(arr,below)=>{const out=[];for(let j=0;j<n;j++){let s=0;for(let k=-2;k<=2;k++)s+=arr[j+k]||0;const p=lo+(j+.5)*step;
+      if(arr[j]&&(below?p<P:p>P)&&s>=(arr[j-1]&&arr[j+1]?0:0))out.push({p,s,raw:arr[j]})}
+    out.sort((a,c)=>c.s-a.s);const pick=[];for(const z of out){if(pick.every(q=>Math.abs(pct(q.p,z.p))>1))pick.push(z);if(pick.length===3)break}
+    return pick};
+  const dn=clusters(L,true),up=clusters(S,false),mxS=Math.max(...dn.map(z=>z.s),...up.map(z=>z.s),1);
+  return{P,hi24,lo24,ch24:pct(P,open24),sig,R6,E7,E14,B,b,why,L,S,lo,step,n,dn,up,mxS,raak,Z};
+}
+
+function ladder(a,ent){
+  const s=$('lad'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const pmin=a.P*.93,pmax=a.P*1.07,y=p=>H-(p-pmin)/(pmax-pmin)*H,mx=Math.max(...a.L,...a.S)||1,lx=W<520?44:60,bw=W-lx-100;
+  let g='';
+  for(let j=0;j<a.n;j++){const p=a.lo+j*a.step;if(p<pmin||p>pmax)continue;const yy=y(p+a.step),hh=Math.max(1,y(p)-yy-1);
+    for(const[arr,col]of[[a.L,'var(--red)'],[a.S,'var(--grn)']]){const v=arr[j];if(!v)continue;g+=`<rect x="${lx}" y="${yy}" width="${Math.max(2,v/mx*bw)}" height="${hh}" rx="2" fill="${col}" opacity="${.25+.75*v/mx}"/>`}}
+  const st=W<520?1000:500;for(let p=Math.ceil(pmin/st)*st;p<pmax;p+=st){const yy=y(p);g+=`<line x1="${lx}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${lx-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--mute)">${(p/1000).toFixed(1).replace('.',',')}k</text>`}
+  const mk=(p,lab,d)=>{if(!(p>pmin&&p<pmax))return'';const yy=y(p);return`<line x1="${lx}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--amb)" stroke-width="2" ${d?'stroke-dasharray="5 4"':''}/><rect x="${W-96}" y="${yy-11}" width="90" height="20" rx="5" fill="var(--amb)"/><text x="${W-51}" y="${yy+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#111">${esc(lab)}</text>`};
+  g+=mk(a.P,fmt(a.P),false);if(ent)g+=mk(ent,'instap '+fmt(ent),true);s.innerHTML=g;
+}
+
+function render(a){
+  const side=$('side').value,ent=num($('ent').value)||0;
+  $('pNow').textContent=fmt(a.P);$('p24').textContent=`${sg(a.ch24)} · 24u ${fmt(a.lo24)}–${fmt(a.hi24)}`;
+  $('kRsi').textContent=a.R6.toFixed(1).replace('.',',');$('kEma').textContent=`${fmt(a.E7)} / ${fmt(a.E14)}`;$('kSig').textContent='±'+(a.sig*100).toFixed(1).replace('.',',')+'%';
+  const row=(z,col,lab)=>{const k=a.raak(z.p);return`<div class="r"><div class="h"><span>${lab} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,a.P))})</span></span><b class="num">${k}%</b></div><div class="bar"><i style="--c:${col};width:${k}%"></i></div><div class="mute" style="margin-top:6px">Sterkte zone ${Math.round(z.s/a.mxS*100)}%</div></div>`};
+  let html=a.dn.slice().sort((x,y)=>y.p-x.p).map((z,i)=>row(z,'var(--red)',`Omlaag ${i+1}`)).join('')+a.up.slice().sort((x,y)=>x.p-y.p).map((z,i)=>row(z,'var(--grn)',`Omhoog ${i+1}`)).join('');
+  if(side!=='none'&&ent>0){const pl=side==='short'?pct(ent,a.P):pct(a.P,ent);html=`<div class="r"><div class="h"><span>Jouw ${side==='short'?'short':'long'} op <span class="num">${fmt(ent)}</span></span><b class="num" style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}</b></div></div>`+html}
+  $('pr').innerHTML=html;$('why').innerHTML=a.why.map(w=>`<li>${esc(w)}</li>`).join('');
+  window.__a=a;ladder(a,side!=='none'?ent:0);
+}
+
+const HOSTS=['https://data-api.binance.vision','https://api.binance.com','https://api1.binance.com'];
+let busy=false,timer=null;
+async function tick(){if(busy)return;busy=true;const sym=$('sym').value;
+  for(const h of HOSTS){try{const r=await fetch(`${h}/api/v3/klines?symbol=${sym}&interval=1h&limit=120`,{cache:'no-store'});if(!r.ok)throw 0;
+      const K=await r.json();render(analyse(K,$('zones').value));$('dot').className='dot';$('st').textContent='Live · '+new Date().toLocaleTimeString('nl-NL');busy=false;return}catch(e){}}
+  $('dot').className='dot err';$('st').textContent='Geen verbinding, nieuwe poging volgt';busy=false}
+function plan(){clearInterval(timer);timer=setInterval(tick,(+$('iv').value||30)*1000)}
+
+const keep=['side','ent','sym','iv','zones'];
+try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');keep.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+const save=()=>{try{const s={};keep.forEach(k=>s[k]=$(k).value);localStorage.setItem('magneetLive',JSON.stringify(s))}catch(e){}};
+keep.forEach(k=>$(k).addEventListener('change',()=>{save();if(k==='iv')plan();if(window.__a&&(k==='side'||k==='ent'))render(window.__a);else tick()}));
+$('zones').addEventListener('input',()=>{save();clearTimeout(window.__z);window.__z=setTimeout(tick,700)});
+$('now').addEventListener('click',tick);
+new ResizeObserver(()=>{if(window.__a)ladder(window.__a,$('side').value!=='none'?num($('ent').value)||0:0)}).observe($('lad'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+tick();plan();
+}
+</script>
+</body>
+</html>
