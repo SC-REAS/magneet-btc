@@ -73,7 +73,8 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
     <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div></div>
   </div>
 
-  <div id="evBar" hidden style="margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700"></div>
+  <div id="evBar" hidden role="button" tabindex="0" style="margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer"></div>
+  <div id="evInfo" hidden style="margin-top:8px;background:var(--card);border:1px solid #ffd23f;border-radius:12px;padding:14px"></div>
   <div id="nwBar" hidden style="margin-top:8px;padding:10px 14px;border-radius:10px;background:#3a0c19;border:1px solid #ff4d6a;font-weight:600"></div>
   <div id="alBar" hidden style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#ffd23f;color:#111;font-weight:800;font-size:18px"></div>
   <div class="chart" id="chart">
@@ -381,7 +382,7 @@ const dur=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?`${h}u $
 function showFeeds(){const now=Date.now();
   const nx=EV.map(e=>({...e,ms:Date.parse(e.t)})).filter(e=>e.ms>now-3600000).sort((a,b)=>a.ms-b.ms)[0];const b=$('evBar');
   if(nx&&nx.ms-now<86400000){const live=now>=nx.ms-300000;b.hidden=false;b.style.background=live?'#ff4d6a':nx.ms-now<1800000?'#ff8a3d':'#ffd23f';b.style.color='#111';
-    b.textContent=live?`NU: ${nx.naam} · extra beweging verwacht · live tv staat aan`:`Over ${dur(nx.ms-now)}: ${nx.naam} (${new Date(nx.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}) · verwacht extra beweging, check je stop`;
+    b.textContent=(live?`NU: ${nx.naam} · extra beweging verwacht · live tv staat aan`:`Over ${dur(nx.ms-now)}: ${nx.naam} (${new Date(nx.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}) · verwacht extra beweging, check je stop`)+' · tik voor uitleg';window.__nx=nx;
     if(live&&now-tvClosed>1800000)tvOpen();if(nx.ms-now<1800000&&nx.ms-now>0)alert2('ev'+nx.t,`Over ${dur(nx.ms-now)}: ${nx.naam}`);if(live)alert2('evlive'+nx.t,`NU: ${nx.naam}`)}else b.hidden=true;
   const it=(NW.items||[]).map(n=>({...n,ms:Date.parse(n.t)})).sort((a,b)=>b.ms-a.ms),hot=it.filter(n=>n.impact==='hoog'&&now-n.ms<10800000);
   const nb=$('nwBar');if(hot.length){nb.hidden=false;nb.innerHTML=`<span style="color:#ff8a9c">BELANGRIJK NIEUWS</span> · ${esc2(hot[0].titel)} <span class="mute">(${new Date(hot[0].ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}, ${esc2(hot[0].bron||'')})</span>`;alert2('nw'+hot[0].t+hot[0].titel.length,`Nieuws: ${hot[0].titel}`)}else nb.hidden=true;
@@ -429,6 +430,35 @@ setInterval(ppTick,15000);setTimeout(ppShow,3000);
   $('btBox').innerHTML=`<div class="mute">Backtest ${esc2(B.van)} t/m ${esc2(B.tot)} · $1.000 start · 2x hefboom · 0,1% kosten per kant · markt in die periode ${sg(B.markt)}</div>`+
   B.s.map(x=>`<div class="h" style="margin-top:8px"><span>${esc2(x.naam)} <span class="mute">· ${x.trades} trades · ${x.winst}% gewonnen · kosten ${usd2(x.kosten)} · grootste daling ${x.maxdd}%</span></span><b class="num" style="font-size:18px;color:${x.netto>=0?'var(--grn)':'var(--red)'}">${usd2(x.netto)}</b></div>`).join('')+
   `<div style="margin-top:8px;font-weight:700">${B.s.every(x=>x.netto<0)?'Conclusie: nog geen enkele strategie wint na kosten. Niet koppelen aan echt geld.':'Conclusie: zie welke strategie na kosten wint; eerst bevestigen met papiergeld.'}</div>`}catch(e){}})();
+
+/* uitleg bij agendamoment: wat er normaal gebeurt + onze berekening op de markt van nu */
+let CPI=null;fetch('cpi_stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{CPI=j}).catch(()=>{});
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const p2=n=>(n>0?'+':'')+n.toFixed(2).replace('.',',')+'%';
+function evInfo(){const box=$('evInfo');if(!box.hidden){box.hidden=true;return}const nx=window.__nx;if(!nx||!data)return;const A=data.A,P=A.P;
+  let h=`<div style="font-weight:800;font-size:18px">${esc2(nx.naam)} · ${new Date(nx.ms).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`;
+  if(/CPI|Inflatie/i.test(nx.naam)&&CPI){const R=CPI.rows,S=CPI.stats,up=med(R.map(r=>r.hoog60)),dn=med(R.map(r=>r.laag60)),mxU=Math.max(...R.map(r=>r.hoog60)),mxD=Math.min(...R.map(r=>r.laag60));
+    h+=`<h2 style="margin-top:12px">Wat er normaal gebeurt (laatste ${S.n} inflatiecijfers)</h2><ul style="color:var(--ink)">
+      <li>Eerste 15 minuten: gemiddeld <b>${S.med_abs15.toString().replace('.',',')}%</b> beweging</li>
+      <li>Eerste uur: typisch bereik <b>${S.med_range60.toString().replace('.',',')}%</b> van hoog tot laag, uitschieter tot ${S.max_range60.toString().replace('.',',')}%</li>
+      <li>${S.wick_both} van de ${S.n} keer ging de koers eerst de ene kant en daarna de andere kant op (lonten aan beide kanten)</li>
+      <li>${S.reversal} van de ${S.n} keer draaide de richting na het eerste kwartier helemaal om binnen 4 uur: niet achter de eerste beweging aan rennen</li>
+      <li>Na 1 uur: ${S.up60}x hoger, ${S.n-S.up60}x lager. Er is dus geen vaste richting</li></ul>
+      <div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="mute"><td>Datum</td><td style="text-align:right">15 min</td><td style="text-align:right">1 uur</td><td style="text-align:right">4 uur</td><td style="text-align:right">Hoog/laag 1u</td></tr>${R.slice().reverse().map(r=>`<tr><td>${r.datum}</td><td class="num" style="text-align:right">${p2(r.m15)}</td><td class="num" style="text-align:right">${p2(r.m60)}</td><td class="num" style="text-align:right">${p2(r.m240)}</td><td class="num" style="text-align:right">${p2(r.hoog60)} / ${p2(r.laag60)}</td></tr>`).join('')}</table></div>`;
+    const bU=P*(1+up/100),bD=P*(1+dn/100),xU=P*(1+mxU/100),xD=P*(1+mxD/100),zs=[...A.dn,...A.up].filter(z=>z.p>=xD&&z.p<=xU).sort((a,b)=>b.p-a.p);
+    h+=`<h2 style="margin-top:12px">Onze berekening op de markt van nu (${fmt(P)})</h2><ul style="color:var(--ink)">
+      <li>Typische zone in het eerste uur: <b>${fmt(bD)} – ${fmt(bU)}</b>, uitschieters tot <b>${fmt(xD)} – ${fmt(xU)}</b></li>
+      ${zs.length?`<li>Magneten binnen dat bereik: ${zs.map(z=>`<b>${fmt(z.p)}</b> (${Math.round(A.raakV(P,z.p)*100)}%)`).join(', ')}. Juist zulke zones worden rond het cijfer vaak geraakt</li>`:'<li>Geen magneten binnen dat bereik</li>'}
+      <li>Trend nu: ${A.b<-.2?'omlaag':A.b>.2?'omhoog':'neutraal'} (RSI6 ${A.R6.toFixed(0)}). Het cijfer zelf kan dat in één klap omdraaien</li></ul>`;
+    const sd=$('side').value,ent=num($('ent').value);
+    if(sd!=='none'&&ent>0){const emaTop=Math.max(A.E7,A.E14),stop=Math.round(emaTop*1.004/10)*10,inside=sd==='short'?stop<xU:stop>xD;
+      h+=`<h2 style="margin-top:12px">Voor jouw ${sd} op ${fmt(ent)}</h2><ul style="color:var(--ink)"><li>Stop rond ${fmt(stop)} ligt ${inside?'<b style="color:var(--red)">binnen</b> de uitschieters van het cijfer: een lont kan je eruit tikken en daarna toch je kant op gaan':'buiten de uitschieters: veilig voor een lont'}</li>
+      <li>Keuze vóór het cijfer: de positie verkleinen, de winst die er is pakken, of de stop bewust buiten ${fmt(sd==='short'?xU:xD)} zetten (groter risico per BTC, dus kleinere positie)</li></ul>`}
+    h+=`<h2 style="margin-top:12px">Vaste regels rond het cijfer</h2><ul style="color:var(--ink)"><li>Geen nieuwe trade van 15 minuten ervoor tot 15 minuten erna</li><li>Niet achter de eerste kaars aan: wacht tot een 15m-kaars sluit</li><li>Gebruik de magneten als doel. Een sweep met terugkeer is na het cijfer het sterkste signaal</li></ul>`}
+  else h+=`<p>Bij dit soort momenten beweegt de koers vaak sterk. Geen nieuwe trade 15 minuten ervoor en erna, en check je stop.</p>`;
+  h+=`<div class="mute" style="margin-top:8px">Cijfers: Binance BTC/USDT 1-minuut-koersen rond elke publicatie (8:30 New Yorkse tijd). Historie, geen garantie. Tik op de balk om te sluiten.</div>`;
+  box.innerHTML=h;box.hidden=false}
+$('evBar').addEventListener('click',evInfo);$('evBar').addEventListener('keydown',e=>{if(e.key==='Enter')evInfo()});
 }
 </script>
 </body>
