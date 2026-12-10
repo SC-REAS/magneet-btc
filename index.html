@@ -27,6 +27,7 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:.01em}
 .box .bar{height:5px;background:#3a3070;border-radius:9px;margin:4px 0 6px;overflow:hidden}.box .bar i{display:block;height:100%;background:#fff}
 .tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .tabs button{font:inherit;font-weight:600;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button:disabled{opacity:.35}
 .tabs button.on{background:var(--amb);color:#111;border-color:var(--amb)}
 h2{font-size:16px;margin:18px 0 8px}
 .r{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
@@ -467,33 +468,41 @@ setInterval(ppTick,15000);setTimeout(ppShow,3000);
   B.s.map(x=>`<div class="h" style="margin-top:8px"><span>${esc2(x.naam)} <span class="mute">· ${x.trades} trades · ${x.winst}% gewonnen · kosten ${usd2(x.kosten)} · grootste daling ${x.maxdd}%</span></span><b class="num" style="font-size:18px;color:${x.netto>=0?'var(--grn)':'var(--red)'}">${usd2(x.netto)}</b></div>`).join('')+
   `<div style="margin-top:8px;font-weight:700">${B.s.every(x=>x.netto<0)?'Conclusie: nog geen enkele strategie wint na kosten. Niet koppelen aan echt geld.':'Conclusie: zie welke strategie na kosten wint; eerst bevestigen met papiergeld.'}</div>`}catch(e){}})();
 
-/* uitleg bij agendamoment: wat er normaal gebeurt + onze berekening op de markt van nu */
-let CPI=null;fetch('cpi_stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{CPI=j}).catch(()=>{});
+/* agenda om door te bladeren: historie per soort moment + berekening op de markt van nu */
+let EST=null,evIdx=0;fetch('event_stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{EST=j}).catch(()=>{});
 const med=a=>{const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 const p2=n=>(n>0?'+':'')+n.toFixed(2).replace('.',',')+'%';
-function evInfo(){const box=$('evInfo');if(!box.hidden){box.hidden=true;return}const nx=window.__nx;if(!nx||!data)return;const A=data.A,P=A.P;
-  let h=`<div style="font-weight:800;font-size:18px">${esc2(nx.naam)} · ${new Date(nx.ms).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`;
-  if(/CPI|Inflatie/i.test(nx.naam)&&CPI){const R=CPI.rows,S=CPI.stats,up=med(R.map(r=>r.hoog60)),dn=med(R.map(r=>r.laag60)),mxU=Math.max(...R.map(r=>r.hoog60)),mxD=Math.min(...R.map(r=>r.laag60));
-    h+=`<h2 style="margin-top:12px">Wat er normaal gebeurt (laatste ${S.n} inflatiecijfers)</h2><ul style="color:var(--ink)">
-      <li>Eerste 15 minuten: gemiddeld <b>${S.med_abs15.toString().replace('.',',')}%</b> beweging</li>
-      <li>Eerste uur: typisch bereik <b>${S.med_range60.toString().replace('.',',')}%</b> van hoog tot laag, uitschieter tot ${S.max_range60.toString().replace('.',',')}%</li>
-      <li>${S.wick_both} van de ${S.n} keer ging de koers eerst de ene kant en daarna de andere kant op (lonten aan beide kanten)</li>
-      <li>${S.reversal} van de ${S.n} keer draaide de richting na het eerste kwartier helemaal om binnen 4 uur: niet achter de eerste beweging aan rennen</li>
-      <li>Na 1 uur: ${S.up60}x hoger, ${S.n-S.up60}x lager. Er is dus geen vaste richting</li></ul>
-      <div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="mute"><td>Datum</td><td style="text-align:right">15 min</td><td style="text-align:right">1 uur</td><td style="text-align:right">4 uur</td><td style="text-align:right">Hoog/laag 1u</td></tr>${R.slice().reverse().map(r=>`<tr><td>${r.datum}</td><td class="num" style="text-align:right">${p2(r.m15)}</td><td class="num" style="text-align:right">${p2(r.m60)}</td><td class="num" style="text-align:right">${p2(r.m240)}</td><td class="num" style="text-align:right">${p2(r.hoog60)} / ${p2(r.laag60)}</td></tr>`).join('')}</table></div>`;
+const soort=n=>/CPI|Inflatie/i.test(n)?'cpi':/Banen/i.test(n)?'nfp':/Fed/i.test(n)?'fomc':'';
+const SNAAM={cpi:'inflatiecijfers',nfp:'banenrapporten',fomc:'Fed-besluiten'};
+const kbar=(lab,a,n,col)=>`<div style="margin:6px 0"><div class="h"><span>${lab}</span><b class="num" style="font-size:18px">${Math.round(a/n*100)}% <span class="mute" style="font-size:13px">(${a} van ${n})</span></b></div><div class="bar2"><i style="--c:${col};width:${Math.round(a/n*100)}%"></i></div></div>`;
+function evList(){const now=Date.now();return EV.map(e=>({...e,ms:Date.parse(e.t)})).filter(e=>e.ms>now-2*86400000).sort((a,b)=>a.ms-b.ms)}
+function evRender(){const L=evList(),box=$('evInfo');if(!L.length||!data)return;evIdx=Math.max(0,Math.min(evIdx,L.length-1));const nx=L[evIdx],A=data.A,P=A.P,k=soort(nx.naam),E=EST&&EST[k];
+  let h=`<div class="tabs" style="margin:0 0 8px"><button data-big="1" id="evPrev" ${evIdx?'':'disabled'}>‹ Vorige</button><span class="mute" style="align-self:center">${evIdx+1} van ${L.length}</span><button data-big="1" id="evNext" ${evIdx<L.length-1?'':'disabled'}>Volgende ›</button><button data-big="1" id="evClose" style="margin-left:auto">Sluiten</button></div>
+  <div style="font-weight:800;font-size:18px">${esc2(nx.naam)}</div><div class="mute">${new Date(nx.ms).toLocaleString('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} (Paramaribo) · ${nx.ms>Date.now()?'over '+dur(nx.ms-Date.now()):'geweest'}</div>`;
+  if(E){const R=E.rows,S=E.stats,up=med(R.map(r=>r.hoog60)),dn=med(R.map(r=>r.laag60)),mxU=Math.max(...R.map(r=>r.hoog60)),mxD=Math.min(...R.map(r=>r.laag60));
+    h+=`<h2 style="margin-top:12px">Kansen op basis van de laatste ${S.n} ${SNAAM[k]}</h2>
+      ${kbar('Beweging groter dan 1% in het eerste uur',S.gt1,S.n,'var(--amb)')}
+      ${kbar('Lonten aan beide kanten',S.wick_both,S.n,'#b48cff')}
+      ${kbar('Richting draait om binnen 4 uur',S.reversal,S.n,'#6fb8ff')}
+      ${kbar('Hoger na 1 uur',S.up60,S.n,'var(--grn)')}
+      ${kbar('Lager na 1 uur',S.n-S.up60,S.n,'var(--red)')}
+      <div class="mute">Eerste 15 min gemiddeld ${S.med_abs15.toString().replace('.',',')}% · eerste uur typisch ${S.med_range60.toString().replace('.',',')}% bereik, uitschieter ${S.max_range60.toString().replace('.',',')}%</div>
+      <details style="margin-top:8px"><summary class="mute">Per datum</summary><div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="mute"><td>Datum</td><td style="text-align:right">15 min</td><td style="text-align:right">1 uur</td><td style="text-align:right">4 uur</td><td style="text-align:right">Hoog/laag 1u</td></tr>${R.slice().reverse().map(r=>`<tr><td>${r.datum}</td><td class="num" style="text-align:right">${p2(r.m15)}</td><td class="num" style="text-align:right">${p2(r.m60)}</td><td class="num" style="text-align:right">${p2(r.m240)}</td><td class="num" style="text-align:right">${p2(r.hoog60)} / ${p2(r.laag60)}</td></tr>`).join('')}</table></div></details>`;
     const bU=P*(1+up/100),bD=P*(1+dn/100),xU=P*(1+mxU/100),xD=P*(1+mxD/100),zs=[...A.dn,...A.up].filter(z=>z.p>=xD&&z.p<=xU).sort((a,b)=>b.p-a.p);
-    h+=`<h2 style="margin-top:12px">Onze berekening op de markt van nu (${fmt(P)})</h2><ul style="color:var(--ink)">
-      <li>Typische zone in het eerste uur: <b>${fmt(bD)} – ${fmt(bU)}</b>, uitschieters tot <b>${fmt(xD)} – ${fmt(xU)}</b></li>
-      ${zs.length?`<li>Magneten binnen dat bereik: ${zs.map(z=>`<b>${fmt(z.p)}</b> (${Math.round(A.raakV(P,z.p)*100)}%)`).join(', ')}. Juist zulke zones worden rond het cijfer vaak geraakt</li>`:'<li>Geen magneten binnen dat bereik</li>'}
-      <li>Trend nu: ${A.b<-.2?'omlaag':A.b>.2?'omhoog':'neutraal'} (RSI6 ${A.R6.toFixed(0)}). Het cijfer zelf kan dat in één klap omdraaien</li></ul>`;
+    h+=`<h2 style="margin-top:12px">Berekening op de markt van nu (${fmt(P)})</h2><ul style="color:var(--ink)">
+      <li>Typische zone eerste uur: <b>${fmt(bD)} – ${fmt(bU)}</b>, uitschieters <b>${fmt(xD)} – ${fmt(xU)}</b></li>
+      ${zs.length?`<li>Magneten in dat bereik: ${zs.map(z=>`<b>${fmt(z.p)}</b> (${Math.round(A.raakV(P,z.p)*100)}%)`).join(', ')}</li>`:'<li>Geen magneten in dat bereik</li>'}
+      <li>Trend nu: ${A.b<-.2?'omlaag':A.b>.2?'omhoog':'neutraal'} (RSI6 ${A.R6.toFixed(0)}); het moment kan dat in één klap omdraaien</li>
+      ${nx.ms-Date.now()>86400000?'<li class="mute">Dit moment is meer dan een dag weg: de berekening schuift mee met de markt tot het zover is</li>':''}</ul>`;
     const sd=$('side').value,ent=num($('ent').value);
     if(sd!=='none'&&ent>0){const emaTop=Math.max(A.E7,A.E14),stop=Math.round(emaTop*1.004/10)*10,inside=sd==='short'?stop<xU:stop>xD;
-      h+=`<h2 style="margin-top:12px">Voor jouw ${sd} op ${fmt(ent)}</h2><ul style="color:var(--ink)"><li>Stop rond ${fmt(stop)} ligt ${inside?'<b style="color:var(--red)">binnen</b> de uitschieters van het cijfer: een lont kan je eruit tikken en daarna toch je kant op gaan':'buiten de uitschieters: veilig voor een lont'}</li>
-      <li>Keuze vóór het cijfer: de positie verkleinen, de winst die er is pakken, of de stop bewust buiten ${fmt(sd==='short'?xU:xD)} zetten (groter risico per BTC, dus kleinere positie)</li></ul>`}
-    h+=`<h2 style="margin-top:12px">Vaste regels rond het cijfer</h2><ul style="color:var(--ink)"><li>Geen nieuwe trade van 15 minuten ervoor tot 15 minuten erna</li><li>Niet achter de eerste kaars aan: wacht tot een 15m-kaars sluit</li><li>Gebruik de magneten als doel. Een sweep met terugkeer is na het cijfer het sterkste signaal</li></ul>`}
-  else h+=`<p>Bij dit soort momenten beweegt de koers vaak sterk. Geen nieuwe trade 15 minuten ervoor en erna, en check je stop.</p>`;
-  h+=`<div class="mute" style="margin-top:8px">Cijfers: Binance BTC/USDT 1-minuut-koersen rond elke publicatie (8:30 New Yorkse tijd). Historie, geen garantie. Tik op de balk om te sluiten.</div>`;
-  box.innerHTML=h;box.hidden=false}
+      h+=`<h2 style="margin-top:12px">Voor jouw ${sd} op ${fmt(ent)}</h2><ul style="color:var(--ink)"><li>Stop rond ${fmt(stop)} ligt ${inside?'<b style="color:var(--red)">binnen</b> de uitschieters: een lont kan je eruit tikken':'buiten de uitschieters: veilig voor een lont'}</li><li>Vóór het moment: verkleinen, winst pakken, of de stop bewust buiten ${fmt(sd==='short'?xU:xD)} met een kleinere positie</li></ul>`}
+    h+=`<h2 style="margin-top:12px">Vaste regels</h2><ul style="color:var(--ink)"><li>Geen nieuwe trade van 15 minuten ervoor tot 15 minuten erna</li><li>Niet achter de eerste kaars aan: wacht tot een 15m-kaars sluit</li><li>Een sweep van een magneet met terugkeer is daarna het sterkste signaal</li></ul>`}
+  else h+=`<p>Voor dit soort moment is nog geen historie berekend. Geen nieuwe trade 15 minuten ervoor en erna, check je stop.</p>`;
+  h+=`<div class="mute" style="margin-top:8px">Bron koersen: Binance BTC/USDT 1-minuut rond elk moment. Historie, geen garantie.</div>`;
+  box.innerHTML=h;box.hidden=false;
+  $('evPrev').onclick=()=>{evIdx--;evRender()};$('evNext').onclick=()=>{evIdx++;evRender()};$('evClose').onclick=()=>{box.hidden=true}}
+function evInfo(){const box=$('evInfo');if(!box.hidden){box.hidden=true;return}evIdx=0;evRender()}
 $('evBar').addEventListener('click',evInfo);$('evBar').addEventListener('keydown',e=>{if(e.key==='Enter')evInfo()});
 
 /* winstdoel in euro: op welke koers sluiten, plus inkomenslijst */
