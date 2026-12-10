@@ -120,7 +120,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -132,6 +132,8 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   </div>
 
   <div id="side2">
+  <div id="ytBox" hidden style="margin-bottom:8px"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Plak een YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Toon</button></div></div>
   <div id="adv"></div>
   <h2>Raakkans komende 24 uur</h2>
   <div id="pr"></div>
@@ -647,6 +649,20 @@ function agShow(){const L=evList().filter(e=>e.ms>Date.now()-3600000).slice(0,4)
   $('agList').querySelectorAll('[data-ag]').forEach(d=>d.onclick=()=>{const all=evList(),t=L[+d.dataset.ag];evIdx=all.findIndex(x=>x.t===t.t);evRender()});
   $('agKal').onclick=()=>$('kalBtn').click()}
 fxVol();coins();setInterval(fxVol,20000);setInterval(coins,30000);setTimeout(agShow,2500);setInterval(agShow,60000);
+
+/* ingebouwde YouTube rechts: eigen link of standaard Bloomberg live */
+function ytSrc(u){u=String(u||'').trim();let m;
+  if(m=u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/))return`https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1`;
+  if(m=u.match(/(UC[\w-]{22})/))return`https://www.youtube.com/embed/live_stream?channel=${m[1]}&autoplay=1&mute=1`;
+  return`https://www.youtube.com/embed/live_stream?channel=UCIALMKvObZNtJ6AmdCLP7Lg&autoplay=1&mute=1`}
+let YT={on:false,url:''};try{YT=Object.assign(YT,JSON.parse(localStorage.getItem('mgYT')||'{}'))}catch(e){}
+const ytSave=()=>{try{localStorage.setItem('mgYT',JSON.stringify(YT))}catch(e){}};
+function ytShow(){$('ytBox').hidden=!YT.on;$('ytBtn').classList.toggle('on',YT.on);$('ytUrl').value=YT.url||'';if(YT.on){const src=ytSrc(YT.url);if($('ytF').src!==src)$('ytF').src=src}else $('ytF').src=''}
+$('ytBtn').addEventListener('click',()=>{YT.on=!YT.on;ytSave();ytShow()});
+$('ytGo').addEventListener('click',()=>{YT.url=$('ytUrl').value;YT.on=true;ytSave();ytShow()});
+$('ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('ytGo').click()});
+document.addEventListener('keydown',e=>{if(e.key==='y'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))$('ytBtn').click()});
+ytShow();
 }
 </script>
 </body>
