@@ -111,6 +111,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div><label for="ppFrac">Winst pakken na</label><select id="ppFrac"><option value=".1">10% van de weg</option><option value=".2" selected>20% van de weg</option><option value=".3">30% van de weg</option><option value=".5">50% van de weg</option></select></div></div>
       <div class="mute" id="ppWarn" style="margin-top:6px"></div>
     </div>
+    <div class="r" id="btBox"></div>
     <div id="ppPos"></div>
     <div class="grid" id="ppStats" style="margin-top:6px"></div>
     <div id="ppLog"></div>
@@ -421,6 +422,12 @@ function ppShow(){const P=data?data.A.P:0;let eq=PP.bal;
   $('ppStats').innerHTML=[['Trades',T.length],['Gewonnen',T.length?Math.round(w/T.length*100)+'%':'–'],['Netto',usd2(net)],['Kosten',usd2(fees)]].map(x=>`<div class="r"><div class="mute">${x[0]}</div><b class="num" style="font-size:20px">${x[1]}</b></div>`).join('');
   $('ppLog').innerHTML=T.slice(0,10).map(t=>`<div class="r"><div class="h"><span>${t.side} ${fmt(t.entry)} → ${fmt(t.exit)} <span class="mute">· ${t.reden}</span></span><b class="num" style="font-size:18px;color:${t.net>=0?'var(--grn)':'var(--red)'}">${usd2(t.net)}</b></div><div class="mute">${new Date(t.t1).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc2(t.why)}</div></div>`).join('')}
 setInterval(ppTick,15000);setTimeout(ppShow,3000);
+
+/* backtest-vakje */
+(async()=>{try{const r=await fetch('backtest.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const B=await r.json();
+  $('btBox').innerHTML=`<div class="mute">Backtest ${esc2(B.van)} t/m ${esc2(B.tot)} · $1.000 start · 2x hefboom · 0,1% kosten per kant · markt in die periode ${sg(B.markt)}</div>`+
+  B.s.map(x=>`<div class="h" style="margin-top:8px"><span>${esc2(x.naam)} <span class="mute">· ${x.trades} trades · ${x.winst}% gewonnen · kosten ${usd2(x.kosten)} · grootste daling ${x.maxdd}%</span></span><b class="num" style="font-size:18px;color:${x.netto>=0?'var(--grn)':'var(--red)'}">${usd2(x.netto)}</b></div>`).join('')+
+  `<div style="margin-top:8px;font-weight:700">${B.s.every(x=>x.netto<0)?'Conclusie: nog geen enkele strategie wint na kosten. Niet koppelen aan echt geld.':'Conclusie: zie welke strategie na kosten wint; eerst bevestigen met papiergeld.'}</div>`}catch(e){}})();
 }
 </script>
 </body>
