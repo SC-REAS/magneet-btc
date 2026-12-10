@@ -20,12 +20,13 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `events.json` | Agenda: CPI, banenrapport, Fed-besluiten (tijd in UTC, bron bls.gov / federalreserve.gov) |
 | `news.json` | Nieuwsbanner, elk uur bijgewerkt door de geplande taak |
 | `backtest.json` | Uitslag backtest (vakje onder Oefenen) |
-| `cpi_stats.json` | BTC-beweging rond de laatste 12 inflatiecijfers (uitlegvak bij de agendabalk) |
+| `cpi_stats.json` | (oud) BTC-beweging rond 12 inflatiecijfers |
+| `event_stats.json` | BTC-beweging rond CPI, banenrapport en Fed-besluiten (agenda-uitleg) |
 | `OVERDRACHT.md` | Dit bestand |
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)
 
-- **Data:** Binance futures BTCUSDT (fapi), terugval naar Binance spot BTCUSDC (data-api.binance.vision). Elke 15 s
+- **Data:** koers en kaarsen van **Bybit spot BTC/USDC** (de markt van de eigenaar, api.bybit.com v5, CORS werkt vanuit de browser); liquidatiezones, slagveld en statistiek uit Binance futures BTCUSDT (fapi), terugval Binance spot (data-api.binance.vision). Zones worden verschoven met het prijsverschil. Elke 15 s
 - **Heatmap + kaarsen**, wissel met **Koers**-weergave (EMA7, EMA14, BOLL 20/2, volume). "Wissel 20 s" schakelt automatisch; in streamweergave staat wisselen standaard aan
 - **Tijdvakken** 1m, 3m, 5m, 15m, 30m, 1u, 4u, 12u, 1d, 1w (sneltoetsen 1–0); zoomen met + / −, muiswiel, knijpen
 - **Liquidatiezones:** geschat uit volume × hefboom 10/25/50/100x (gewicht .3/.3/.25/.15), instap = (hoog+laag+slot)/3 per kaars, zone verdwijnt zodra de koers hem raakt. Bedragen ≈ 1% van het futures-volume (schatting)
@@ -36,7 +37,10 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Statusrij**: marktconditie (1u, BULLISH/BEARISH/NEUTRAAL + sinds), transacties en BTC laatste minuut, dagbereik, 52 weken
 - **Beurstijden**: Tokio, Londen, New York (met zomertijd), waarschuwing 30 min voor opening, alarm 20 min voor New York
 - **Alarm** (knop): geluid, trilling, melding bij "magneet nadert" (0,4%), magneet geraakt, instap (break-even), koers boven EMA's, agenda, belangrijk nieuws. Werkt alleen zolang de pagina openstaat; voor de telefoon in de zak: koersalarmen in Bybit
-- **Agendabalk** met aftellen; tik = uitleg (historie CPI + berekening op de markt van nu + advies voor de eigen positie)
+- **Agendabalk** met aftellen; tik = agenda om door te bladeren (Vorige/Volgende) met kansen per soort moment uit `event_stats.json` (CPI 12x, banenrapport 10x, Fed 8x), berekening op de markt van nu en advies voor de eigen positie
+- **Redenen** (RSI, EMA, BOLL) zijn aanklikbaar met uitleg: wat het is, wat het nu zegt, wat je ermee doet
+- **95%-vak** in de statusrij: tot waar de koers met 95% kans binnen 24 u komt, omlaag en omhoog
+- Nieuws ingeklapt; in streamweergave als balk onderaan; rechterkolom scrollt vanzelf
 - **Live tv-popup** (Bloomberg Television, kanaal UCIALMKvObZNtJ6AmdCLP7Lg) rond agendamomenten of via knop "Live tv"
 - **Nieuwsbanner** uit `news.json`
 - **Winstdoel in euro** (op welke koers sluiten, met kosten en raakkans) en **puntendoel** (kans op ±X punten, benodigde BTC-grootte voor €-doel); EUR/USD live van Binance
