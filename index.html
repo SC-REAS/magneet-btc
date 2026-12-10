@@ -112,13 +112,14 @@ function analyse(K,zonesTxt){
   if(P<E7&&P<E14){b-=.3;why.push('Koers onder EMA7 en EMA14: korte trend omlaag')}else if(P>E7&&P>E14){b+=.3;why.push('Koers boven EMA7 en EMA14: korte trend omhoog')}else why.push('Koers tussen de EMA\'s: geen duidelijke richting');
   if(P<B.m){b-=.15;why.push('Onder het BOLL-midden')}else{b+=.15;why.push('Boven het BOLL-midden')}
   b=Math.max(-1,Math.min(1,b));
+  const raakV=(p0,p)=>{let x=2*(1-Phi(Math.abs(Math.log(p/p0))/sig));x*=p<p0?(1-.3*b):(1+.3*b);return Math.max(.02,Math.min(.97,x))};
   const raak=p=>{let x=2*(1-Phi(Math.abs(Math.log(p/P))/sig));x*=p<P?(1-.3*b):(1+.3*b);return Math.max(2,Math.min(97,Math.round(x*100)))};
   const clusters=(arr,below)=>{const out=[];for(let j=0;j<n;j++){let s=0;for(let k=-2;k<=2;k++)s+=arr[j+k]||0;const p=lo+(j+.5)*step;
       if(arr[j]&&(below?p<P:p>P)&&s>=(arr[j-1]&&arr[j+1]?0:0))out.push({p,s,raw:arr[j]})}
     out.sort((a,c)=>c.s-a.s);const pick=[];for(const z of out){if(pick.every(q=>Math.abs(pct(q.p,z.p))>1))pick.push(z);if(pick.length===3)break}
     return pick};
   const dn=clusters(L,true),up=clusters(S,false),mxS=Math.max(...dn.map(z=>z.s),...up.map(z=>z.s),1);
-  return{P,hi24,lo24,ch24:pct(P,open24),sig,R6,E7,E14,B,b,why,L,S,lo,step,n,dn,up,mxS,raak,Z};
+  return{raakV,P,hi24,lo24,ch24:pct(P,open24),sig,R6,E7,E14,B,b,why,L,S,lo,step,n,dn,up,mxS,raak,Z};
 }
 
 function ladder(a,ent){
@@ -139,6 +140,10 @@ function render(a){
   const row=(z,col,lab)=>{const k=a.raak(z.p);return`<div class="r"><div class="h"><span>${lab} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,a.P))})</span></span><b class="num">${k}%</b></div><div class="bar"><i style="--c:${col};width:${k}%"></i></div><div class="mute" style="margin-top:6px">Sterkte zone ${Math.round(z.s/a.mxS*100)}%</div></div>`};
   let html=a.dn.slice().sort((x,y)=>y.p-x.p).map((z,i)=>row(z,'var(--red)',`Omlaag ${i+1}`)).join('')+a.up.slice().sort((x,y)=>x.p-y.p).map((z,i)=>row(z,'var(--grn)',`Omhoog ${i+1}`)).join('');
   if(side!=='none'&&ent>0){const pl=side==='short'?pct(ent,a.P):pct(a.P,ent);html=`<div class="r"><div class="h"><span>Jouw ${side==='short'?'short':'long'} op <span class="num">${fmt(ent)}</span></span><b class="num" style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}</b></div></div>`+html}
+  const near=a.dn.slice().sort((x,y)=>y.p-x.p)[0];
+  if(near){const tgtUp=Math.max(a.E7,a.E14,a.B.m)>near.p?Math.min(Math.max(a.E7,a.E14),a.B.m>near.p?a.B.m:Infinity):a.P,nxt=a.dn.filter(z=>z.p<near.p*.99).sort((x,y)=>y.p-x.p)[0];
+    if(nxt&&isFinite(tgtUp)){let u=a.raakV(near.p,tgtUp),d=a.raakV(near.p,nxt.p);if(a.R6<35)u*=1.15;const pu=Math.round(u/(u+d)*100);
+      html+=`<div class="r"><div class="mute" style="margin-bottom:6px">Daarna, als ${fmt(near.p)} geraakt is</div><div class="h"><span>Stuiter omhoog <span class="num mute">${fmt(tgtUp)}</span></span><b class="num" style="font-size:22px;color:var(--grn)">${pu}%</b></div><div class="h" style="margin-top:4px"><span>Verder omlaag <span class="num mute">${fmt(nxt.p)}</span></span><b class="num" style="font-size:22px;color:var(--red)">${100-pu}%</b></div><div class="bar"><i style="--c:var(--grn);width:${pu}%"></i></div></div>`}}
   $('pr').innerHTML=html;$('why').innerHTML=a.why.map(w=>`<li>${esc(w)}</li>`).join('');
   window.__a=a;ladder(a,side!=='none'?ent:0);
 }
