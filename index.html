@@ -85,7 +85,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
-    <h2>Walvis-radar</h2>
+    <h2>Slagveld: kopers tegen verkopers</h2>
     <div class="wr"><canvas id="wr"></canvas></div>
     <div class="gauge"><div class="h"><span class="mute">Koopdruk laatste 15 min</span><b class="num" id="gK" style="font-size:20px">–</b></div><div class="gbar"><i id="gB" style="background:var(--grn);width:50%"></i><i id="gS" style="background:var(--red);width:50%"></i></div><div class="mute" style="margin-top:6px" id="gT"></div></div>
     <div class="gauge"><div class="h"><span class="mute">Grootste order laatste minuut</span><b class="num" id="wMax" style="font-size:20px">–</b></div><div class="mute" id="wTot"></div></div>
@@ -265,8 +265,8 @@ async function trades(){
   if(wrFut){try{const x=await fetch('https://fapi.binance.com/fapi/v1/aggTrades?symbol=BTCUSDT&limit=300',{cache:'no-store'});if(x.ok)r=await x.json();else wrFut=false}catch(e){wrFut=false}}
   if(!r){try{const x=await fetch('https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDC&limit=300',{cache:'no-store'});if(x.ok)r=await x.json()}catch(e){}}
   if(!r)return;const min=wrFut?1:.05,now=Date.now();
-  for(const t of r){if(t.a<=seen.id)continue;const q=+t.q,p=+t.p;lastMin.push({q,p,sell:t.m,T:t.T});if(seen.id&&q>=min)bub.push({q,sell:t.m,p,x:Math.random(),y:1.05,v:.0015+Math.random()*.002,born:now})}
-  seen.id=Math.max(seen.id,...r.map(t=>t.a));lastMin=lastMin.filter(t=>now-t.T<60000);if(bub.length>60)bub.splice(0,bub.length-60);
+  for(const t of r){if(t.a<=seen.id)continue;const q=+t.q,p=+t.p;lastMin.push({q,p,sell:t.m,T:t.T});if(seen.id&&q>=min)bub.push({q,sell:t.m,p,x:t.m?1.03:-.03,y:.18+Math.random()*.7,v:.0025+Math.random()*.0025,born:now,tank:q>=min*8})}
+  seen.id=Math.max(seen.id,...r.map(t=>t.a));lastMin=lastMin.filter(t=>now-t.T<60000);if(bub.length>90)bub.splice(0,bub.length-90);
   if(lastMin.length){const big=lastMin.reduce((a,b)=>b.q>a.q?b:a);$('wMax').textContent=`${big.q.toFixed(2).replace('.',',')} BTC`;$('wMax').style.color=big.sell?'var(--red)':'var(--grn)';
     const b=lastMin.filter(t=>!t.sell).reduce((a,t)=>a+t.q,0),s=lastMin.filter(t=>t.sell).reduce((a,t)=>a+t.q,0);$('wTot').textContent=`${big.sell?'verkoop':'koop'} op ${fmt(big.p)} · minuut: ${b.toFixed(1).replace('.',',')} BTC gekocht, ${s.toFixed(1).replace('.',',')} BTC verkocht`}
 }
@@ -276,16 +276,26 @@ async function druk(){
   if(!k)return;const v=k.reduce((a,x)=>a+ +x[5],0),tb=k.reduce((a,x)=>a+ +x[9],0),p=v?Math.round(tb/v*100):50;
   $('gK').textContent=p+'% koop';$('gK').style.color=p>=50?'var(--grn)':'var(--red)';$('gB').style.width=p+'%';$('gS').style.width=(100-p)+'%';
   $('gT').textContent=p>=58?'Kopers zijn agressief: druk omhoog':p<=42?'Verkopers zijn agressief: druk omlaag':'In balans: geen duidelijke kant'}
+let front=.5;const boom=[];
 function wrDraw(){
   const cv=$('wr'),W=cv.clientWidth,H=cv.clientHeight;if(!W)return requestAnimationFrame(wrDraw);const d=Math.min(2,devicePixelRatio||1);
-  if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-  g.strokeStyle='rgba(160,140,255,.12)';for(let r=40;r<Math.max(W,H);r+=40){g.beginPath();g.arc(W/2,H*1.05,r,Math.PI,2*Math.PI);g.stroke()}
-  const now=Date.now(),mxq=Math.max(1,...bub.map(b=>b.q));
-  for(let i=bub.length-1;i>=0;i--){const b=bub[i];if(!still)b.y-=b.v;const age=(now-b.born)/1000;if(b.y<-.1||age>45){bub.splice(i,1);continue}
-    const r=6+Math.sqrt(b.q/mxq)*Math.min(W,H)*.16,x=12+b.x*(W-24),y=b.y*H,a=Math.max(.15,1-age/45);
-    const gr=g.createRadialGradient(x,y,0,x,y,r);const c=b.sell?'255,77,106':'34,211,154';gr.addColorStop(0,`rgba(${c},${.9*a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
-    if(r>18){g.fillStyle=`rgba(255,255,255,${a})`;g.font='700 11px system-ui';g.textAlign='center';g.fillText(b.q.toFixed(1).replace('.',','),x,y+4)}}
-  g.textAlign='left';g.fillStyle='rgba(220,210,255,.6)';g.font='11px system-ui';g.fillText(`Groen = koop · rood = verkoop · vanaf ${wrFut?'1':'0,05'} BTC`,8,H-8);
+  if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  const b=lastMin.filter(t=>!t.sell).reduce((a,t)=>a+t.q,0),s=lastMin.filter(t=>t.sell).reduce((a,t)=>a+t.q,0),tg=(b+s)?.5+.38*(b-s)/(b+s):.5;
+  front+=(tg-front)*.02;const fx=front*W;
+  const gl=g.createLinearGradient(0,0,W,0);gl.addColorStop(0,'#08261c');gl.addColorStop(Math.max(.01,front-.02),'#0c3a29');gl.addColorStop(Math.min(.99,front+.02),'#3a0c19');gl.addColorStop(1,'#26080f');g.fillStyle=gl;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(255,255,255,.05)';for(let y=H*.15;y<H;y+=H/10){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  const t=Date.now()/300;g.beginPath();for(let y=H*.12;y<=H;y+=6){const x=fx+Math.sin(y/14+t)*3;y===H*.12?g.moveTo(x,y):g.lineTo(x,y)}g.strokeStyle='rgba(255,230,140,.9)';g.lineWidth=2.5;g.shadowColor='#ffd23f';g.shadowBlur=12;g.stroke();g.shadowBlur=0;g.lineWidth=1;
+  const now=Date.now(),mxq=Math.max(1,...bub.map(u=>u.q));
+  for(let i=bub.length-1;i>=0;i--){const u=bub[i];if(!still)u.x+=u.sell?-u.v:u.v;const ux=u.x*W,uy=u.y*H;
+    if((u.sell&&ux<=fx+4)||(!u.sell&&ux>=fx-4)||now-u.born>60000){for(let k=0;k<(u.tank?18:7);k++)boom.push({x:fx+(u.sell?4:-4),y:uy,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,l:1,c:u.sell?'255,90,110':'60,230,170'});bub.splice(i,1);continue}
+    const c=u.sell?'#ff4d6a':'#22d39a',dir=u.sell?-1:1,sz=u.tank?9+Math.sqrt(u.q/mxq)*14:4+Math.sqrt(u.q/mxq)*6;g.fillStyle=c;
+    if(u.tank){g.fillRect(ux-sz,uy-sz*.55,sz*2,sz*1.1);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(ux-sz,uy+sz*.35,sz*2,sz*.3);g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.moveTo(ux,uy);g.lineTo(ux+dir*sz*1.6,uy);g.stroke();g.lineWidth=1;
+      g.fillStyle='#fff';g.font='700 10px system-ui';g.textAlign='center';g.fillText(u.q.toFixed(1).replace('.',','),ux,uy+3.5)}
+    else{g.beginPath();g.moveTo(ux+dir*sz,uy);g.lineTo(ux-dir*sz,uy-sz*.8);g.lineTo(ux-dir*sz*.4,uy);g.lineTo(ux-dir*sz,uy+sz*.8);g.closePath();g.fill()}}
+  for(let i=boom.length-1;i>=0;i--){const p=boom[i];p.x+=p.vx;p.y+=p.vy;p.l-=.035;if(p.l<=0){boom.splice(i,1);continue}g.fillStyle=`rgba(${p.c},${p.l})`;g.beginPath();g.arc(p.x,p.y,2+2*p.l,0,7);g.fill()}
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H*.12);g.font='800 12px system-ui';g.textAlign='left';g.fillStyle='#22d39a';g.fillText(`KOPERS ${b.toFixed(1).replace('.',',')} BTC`,8,H*.08);
+  g.textAlign='right';g.fillStyle='#ff4d6a';g.fillText(`${s.toFixed(1).replace('.',',')} BTC VERKOPERS`,W-8,H*.08);
+  g.textAlign='center';g.fillStyle='rgba(255,255,255,.55)';g.font='10px system-ui';g.fillText(`laatste minuut · tank = order vanaf ${wrFut?'8':'0,4'} BTC`,W/2,H-6);
   requestAnimationFrame(wrDraw)}
 trades();druk();setInterval(trades,4000);setInterval(druk,15000);requestAnimationFrame(wrDraw);
 
