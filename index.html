@@ -329,7 +329,7 @@ function eta(A,p){const d=Math.abs(Math.log(p/A.P)),t=24*Math.pow(d/(1.15*A.sig)
 function advies(A,sd,ent){
   const P=A.P,dn=A.dn.slice().sort((x,y)=>y.p-x.p),near=dn[0],emaTop=Math.max(A.E7,A.E14),k=near?Math.round(A.raakV(P,near.p)*100):0;
   const upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0],ku=upZ?Math.round(A.raakV(P,upZ.p)*100):0;
-  const first=(near&&near.sc>=(upZ?upZ.sc:0))?{d:'omlaag',z:near,k}:{d:'omhoog',z:upZ,k:ku};
+  const first=(near&&(!upZ||k>ku||(k===ku&&near.sc>=upZ.sc)))?{d:'omlaag',z:near,k}:{d:'omhoog',z:upZ,k:ku};
   const L=[];let kop=`Eerst verwacht: ${first.d} naar ${fmt(first.z.p)} (${first.k}%)`;
   const r=x=>Math.round(x/10)*10;
   if(sd==='short'&&ent>0){const pl=pct(ent,P);
@@ -356,7 +356,7 @@ function advies(A,sd,ent){
       ['  Stop long','onder de lont',r(near.p*.994)],['  Winst 1 (50%)','verkopen · weerstand EMA',tL1],['  Winst 2 (50%)','verkopen · magneet boven',tL2],
       ['VERKOOP (short)',P<emaTop?'Bij terugtik onder EMA7/14, trend omlaag':'Niet: koers boven EMA\'s',r(emaTop*.998)],['  Stop short','boven EMA14',r(emaTop*1.006)],['  Winst short','kopen · magneet onder',r(near.p*1.002)]]}
   const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
-  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 
 function render(){
