@@ -1,6 +1,6 @@
 # Magneet BTC Live — overdracht
 
-Bijgewerkt: 10 december 2026, 00:20 (Paramaribo-tijd)
+Bijgewerkt: 10 december 2026, 01:50 (Paramaribo-tijd)
 Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de paginatekst)
 
 ## Waar alles staat
@@ -40,7 +40,12 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Agendabalk** met aftellen; tik = agenda om door te bladeren (Vorige/Volgende) met kansen per soort moment uit `event_stats.json` (CPI 12x, banenrapport 10x, Fed 8x), berekening op de markt van nu en advies voor de eigen positie
 - **Redenen** (RSI, EMA, BOLL) zijn aanklikbaar met uitleg: wat het is, wat het nu zegt, wat je ermee doet
 - **95%-vak** in de statusrij: tot waar de koers met 95% kans binnen 24 u komt, omlaag en omhoog
-- Nieuws ingeklapt; in streamweergave als balk onderaan; rechterkolom scrollt vanzelf
+- Nieuws ingeklapt; in streamweergave als balk onder de grafiek; rechterkolom scrollt vanzelf
+- **Handelskalender** (maandoverzicht, knop "Kalender" of toets K): groen = zeer gunstig (wo/do/vr, ~3,5–3,8% dagbereik), lichtgroen = gunstig, paars = rustig (za 1,6%); oranje stip = groot moment; beste uren 10:00–13:00 Paramaribo
+- **Statusrij**: marktconditie, signaal (andere chat), BTC verhandeld laatste minuut (groot), 95%-vak, dagbereik en 52 weken als groene balk met driehoek
+- **BTC per munt** (vorige minuut, Binance spot USD/EUR/JPY/TRY/BRL/MXN), **agendalijst** en **munten-ticker** onderaan (ETH, BNB, LTC, ADA, XRP, TRX, DOGE, SOL) — gebouwd in de andere chat
+- **Koop/verkoopsignalen** op de grafiek, **YouTube** ingebouwd rechts met zoeken (gaat vanzelf aan bij groot moment), **tijdkeuze bovenin**, Google-verificatie — gebouwd in de andere chat ("Magneet BTC overdracht")
+- **Tekenen**: knoppen "― Lijn" (klik = horizontale lijn), "╱ Trend" (klik twee punten), "↶" (laatste weg), "Wis"; sneltoetsen h / t / Esc. Lijnen blijven op het apparaat bewaard; alarm als de koers een lijn of trendlijn doorbreekt
 - **Live tv-popup** (Bloomberg Television, kanaal UCIALMKvObZNtJ6AmdCLP7Lg) rond agendamomenten of via knop "Live tv"
 - **Nieuwsbanner** uit `news.json`
 - **Winstdoel in euro** (op welke koers sluiten, met kosten en raakkans) en **puntendoel** (kans op ±X punten, benodigde BTC-grootte voor €-doel); EUR/USD live van Binance
@@ -67,6 +72,11 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - Eigen tradingregels van de eigenaar: stop op elke trade, max 2x hefboom, max 1 trade per dag, liever grotere swings
 - Altijd vermelden: informatie, geen financieel advies
 - Antwoorden in het Nederlands, kort, acties voor de eigenaar met 🔴, analyses als FEIT / INTERPRETATIE / HYPOTHESE, vragen als keuzeknoppen
+
+## Let op: twee chats
+
+- Er zijn twee chats aan deze pagina bezig geweest. Altijd eerst `git pull --rebase` vóór een wijziging, dan committen en pushen, zodat er niets overschreven wordt. Liefst in één chat tegelijk werken
+- KRW (Upbit) ontbreekt bij BTC per munt: Upbit staat geen opvraag vanuit andere websites toe (CORS)
 
 ## Open punten / volgende stappen
 
