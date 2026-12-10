@@ -38,6 +38,12 @@ ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .disc{display:none}
+#nwBar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;padding:8px 12px!important}
+#nwList details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
+#nwList summary{cursor:pointer;font-weight:700}
+body.stream #nwList{display:none}
+body.stream #nwBar{position:fixed;left:0;right:0;bottom:0;margin:0!important;border-radius:0!important;z-index:30}
+body.stream .disc{padding-bottom:30px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
 .stats .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .stats .c b{display:block;font-size:17px;line-height:1.2}
@@ -411,7 +417,7 @@ function showFeeds(){const now=Date.now();
     if(live&&now-tvClosed>1800000)tvOpen();if(nx.ms-now<1800000&&nx.ms-now>0)alert2('ev'+nx.t,`Over ${dur(nx.ms-now)}: ${nx.naam}`);if(live)alert2('evlive'+nx.t,`NU: ${nx.naam}`)}else b.hidden=true;
   const it=(NW.items||[]).map(n=>({...n,ms:Date.parse(n.t)})).sort((a,b)=>b.ms-a.ms),hot=it.filter(n=>n.impact==='hoog'&&now-n.ms<10800000);
   const nb=$('nwBar');if(hot.length){nb.hidden=false;nb.innerHTML=`<span style="color:#ff8a9c">BELANGRIJK NIEUWS</span> · ${esc2(hot[0].titel)} <span class="mute">(${new Date(hot[0].ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}, ${esc2(hot[0].bron||'')})</span>`;alert2('nw'+hot[0].t+hot[0].titel.length,`Nieuws: ${hot[0].titel}`)}else nb.hidden=true;
-  $('nwList').innerHTML=it.length?`<h2>Nieuws dat de koers kan bewegen</h2>${it.slice(0,8).map(n=>`<div class="r"><div class="h"><span>${esc2(n.titel)}</span><b class="num" style="font-size:13px;color:${n.impact==='hoog'?'var(--red)':'var(--amb)'}">${n.impact==='hoog'?'HOOG':'MIDDEL'}</b></div><div class="mute">${new Date(n.ms).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${/^https:\/\//.test(n.url||'')?`<a href="${esc2(n.url)}" style="color:var(--mute)">${esc2(n.bron||'bron')}</a>`:esc2(n.bron||'')}</div></div>`).join('')}<div class="mute">Nieuws bijgewerkt ${NW.updated?new Date(NW.updated).toLocaleString('nl-NL',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'–'}</div>`:''}
+  $('nwList').innerHTML=it.length?`<details${window.__nwOpen?' open':''}><summary>Nieuws dat de koers kan bewegen (${it.length})</summary>${it.slice(0,8).map(n=>`<div class="r"><div class="h"><span>${esc2(n.titel)}</span><b class="num" style="font-size:13px;color:${n.impact==='hoog'?'var(--red)':'var(--amb)'}">${n.impact==='hoog'?'HOOG':'MIDDEL'}</b></div><div class="mute">${new Date(n.ms).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${/^https:\/\//.test(n.url||'')?`<a href="${esc2(n.url)}" style="color:var(--mute)">${esc2(n.bron||'bron')}</a>`:esc2(n.bron||'')}</div></div>`).join('')}<div class="mute">Nieuws bijgewerkt ${NW.updated?new Date(NW.updated).toLocaleString('nl-NL',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'–'}</div>`:''}
 feeds();setInterval(feeds,120000);setInterval(showFeeds,30000);
 
 /* oefenen met papiergeld: volgt de regels automatisch, met echte kosten */
