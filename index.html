@@ -39,15 +39,16 @@ ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .disc{display:none}
+.onlystream{display:none}body.stream .onlystream{display:inline-block}
 #nwBar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;padding:8px 12px!important}
 #nwList details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
 #nwList summary{cursor:pointer;font-weight:700}
 body.stream #nwList{display:none}
-body.stream #nwBar{position:fixed;left:0;right:0;bottom:0;margin:0!important;border-radius:0!important;z-index:30}
+body.stream #nwBar{grid-column:2/-1;grid-row:4;margin:0!important;align-self:start}
 body.stream .disc{padding-bottom:30px}
 body.stream #evInfo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,92vw);max-height:86vh;overflow:auto;z-index:60;margin:0!important;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 body.stream #evBar,body.stream #alBar{align-self:start;grid-column:1;grid-row:4}
-body.stream .disc{grid-column:2/-1;grid-row:4}
+body.stream .disc{grid-column:1/-1;grid-row:5;padding-bottom:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
 .stats .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .stats .c b{display:block;font-size:17px;line-height:1.2}
@@ -67,7 +68,7 @@ body.stream .stats{grid-column:1/-1;grid-row:auto;margin:0}
 .plan b{font-size:20px}.plan .t{font-size:13px;color:var(--mute)}
 body.stream #adv .pers{display:none}
 body.stream{overflow:hidden}
-body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px 20px}
+body.stream .wrap{max-width:none;height:100vh;padding:16px 22px;display:grid;grid-template-columns:300px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:6px 20px}
 body.stream .top{grid-column:1/-1}
 body.stream h1{font-size:34px}body.stream .price{font-size:52px}
 body.stream .chart{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
@@ -83,6 +84,7 @@ body.stream #bigBtn{display:none}
 body.stream #tf{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:40;margin:0;padding:6px;border-radius:12px;background:rgba(10,7,22,.85);opacity:0;transition:opacity .3s}
 body.stream:hover #tf,body.stream #tf:focus-within{opacity:1}
 body.stream .tabs:not(#tf),body.stream #set,body.stream #note,body.stream #paper,body.stream #goal,body.stream #kal{display:none}
+body.stream.kalopen #kal{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,92vw);max-height:86vh;overflow:auto;z-index:61;background:var(--bg);border:1px solid #ffd23f;border-radius:14px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 body.stream .disc{display:block;grid-column:1/-1;text-align:center;font-size:15px;color:#d9cffc;padding-top:4px}
 body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -109,7 +111,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -617,6 +619,10 @@ function kDag(key,ev){const dt=new Date(key+'T12:00:00'),wd=dt.getDay(),sc=KS.wd
    ${wd===0||wd===6?'<li>Weekend: minder volume, magneten worden vaker met een lont geraakt</li>':''}</ul><div class="mute">Gebaseerd op ${KS.n} dagen BTC-koers (Binance, per uur). Gunstig = grote beweging, dus doelen halen sneller; het risico is net zo groot.</div>`}
 $('kPrev').onclick=()=>{kOff--;kal()};$('kNext').onclick=()=>{kOff++;kal()};
 kalData();setInterval(kal,600000);
+
+/* kalender openen/sluiten (in streamweergave als venster, anders naar de kalender scrollen) */
+$('kalBtn2').addEventListener('click',()=>$('kalBtn').click());$('kalBtn').addEventListener('click',()=>{if(document.body.classList.contains('stream')){document.body.classList.toggle('kalopen');kal()}else $('kal').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('keydown',e=>{if(e.key==='k'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))$('kalBtn').click();if(e.key==='Escape'){document.body.classList.remove('kalopen');$('evInfo').hidden=true}});
 }
 </script>
 </body>
