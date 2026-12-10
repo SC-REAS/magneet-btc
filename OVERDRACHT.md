@@ -1,0 +1,73 @@
+# Magneet BTC Live — overdracht
+
+Bijgewerkt: 10 december 2026, 00:20 (Paramaribo-tijd)
+Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de paginatekst)
+
+## Waar alles staat
+
+- Live pagina: https://sc-reas.github.io/magneet-btc/
+- Streamweergave (YouTube/OBS, 16:9): https://sc-reas.github.io/magneet-btc/?stream=1
+- Met positie vooraf ingevuld: `?pos=short&ent=48550&size=0.395664` (pos = short/long/none)
+- Code: GitHub-repository **SC-REAS/magneet-btc** (openbaar), branch `main`, GitHub Pages op main / root. Een push naar main staat binnen ~1 minuut live
+- Werken in een nieuwe chat: repository toevoegen met push-toegang (SC-REAS/magneet-btc), `index.html` aanpassen, controleren met `node --check` op het script, committen als "Jeffrey Pengel <noreply@sc-reas.com>", pushen naar main
+- Oude versie (claude.ai-artifact "Magneet BTC") verwijst nu met een gele balk naar de live pagina
+
+## Bestanden in de repository
+
+| Bestand | Inhoud |
+|---|---|
+| `index.html` | De hele pagina (HTML, CSS, JavaScript in één bestand) |
+| `events.json` | Agenda: CPI, banenrapport, Fed-besluiten (tijd in UTC, bron bls.gov / federalreserve.gov) |
+| `news.json` | Nieuwsbanner, elk uur bijgewerkt door de geplande taak |
+| `backtest.json` | Uitslag backtest (vakje onder Oefenen) |
+| `cpi_stats.json` | BTC-beweging rond de laatste 12 inflatiecijfers (uitlegvak bij de agendabalk) |
+| `OVERDRACHT.md` | Dit bestand |
+
+## Wat de pagina doet (geen AI in de pagina, alles live berekend)
+
+- **Data:** Binance futures BTCUSDT (fapi), terugval naar Binance spot BTCUSDC (data-api.binance.vision). Elke 15 s
+- **Heatmap + kaarsen**, wissel met **Koers**-weergave (EMA7, EMA14, BOLL 20/2, volume). "Wissel 20 s" schakelt automatisch; in streamweergave staat wisselen standaard aan
+- **Tijdvakken** 1m, 3m, 5m, 15m, 30m, 1u, 4u, 12u, 1d, 1w (sneltoetsen 1–0); zoomen met + / −, muiswiel, knijpen
+- **Liquidatiezones:** geschat uit volume × hefboom 10/25/50/100x (gewicht .3/.3/.25/.15), instap = (hoog+laag+slot)/3 per kaars, zone verdwijnt zodra de koers hem raakt. Bedragen ≈ 1% van het futures-volume (schatting)
+- **Magneet** = zone met hoogste (sterkte × raakkans). Raakkans binnen 24 u = 2·(1−Φ(afstand/σ24)), σ24 uit 48 uur 1u-rendementen; **met trend** ×(1±0,3·b), b uit RSI6, EMA7/14 en BOLL-midden. Ook **zonder trend** getoond (komt overeen met de stream van ForexEducation)
+- **Signaal "wat nu"** + **orderplan**: deel 1 op magneet 1, deel 2 doorlopen naar magneet 2 als kans ≥ 50%, stop boven/onder EMA7/14; na deel 1 de stop naar instap
+- **Blok "Daarna"**: kans op stuiter omhoog vs verder omlaag nadat magneet 1 geraakt is
+- **Slagveld**: kopers tegen verkopers (aggTrades), tanks = orders ≥ 8 BTC (futures); koopdruk 15 min; grootste order laatste minuut
+- **Statusrij**: marktconditie (1u, BULLISH/BEARISH/NEUTRAAL + sinds), transacties en BTC laatste minuut, dagbereik, 52 weken
+- **Beurstijden**: Tokio, Londen, New York (met zomertijd), waarschuwing 30 min voor opening, alarm 20 min voor New York
+- **Alarm** (knop): geluid, trilling, melding bij "magneet nadert" (0,4%), magneet geraakt, instap (break-even), koers boven EMA's, agenda, belangrijk nieuws. Werkt alleen zolang de pagina openstaat; voor de telefoon in de zak: koersalarmen in Bybit
+- **Agendabalk** met aftellen; tik = uitleg (historie CPI + berekening op de markt van nu + advies voor de eigen positie)
+- **Live tv-popup** (Bloomberg Television, kanaal UCIALMKvObZNtJ6AmdCLP7Lg) rond agendamomenten of via knop "Live tv"
+- **Nieuwsbanner** uit `news.json`
+- **Winstdoel in euro** (op welke koers sluiten, met kosten en raakkans) en **puntendoel** (kans op ±X punten, benodigde BTC-grootte voor €-doel); EUR/USD live van Binance
+- **Inkomen**: handmatig boeken, totaal per maand (opgeslagen op het eigen apparaat)
+- **Oefenen met papiergeld**: $1.000, 2x hefboom, 0,1% kosten per kant. Strategieën: "Sweep en EMA-afwijzing" en "Snelle winst bij hoge kans" (drempel 80/90/95%, winst na 10/20/30/50% van de weg). Loopt alleen zolang de pagina open is
+
+## Geplande taak
+
+- **"Magneet BTC nieuwsscan"**, elk uur (minuut 38), op Opus (gekozen, niet Fable). Zoekt nieuws (Trump, Fed, inflatie, SEC, ETF, hacks, geopolitiek), schrijft `news.json` en controleert `events.json`, pusht naar main. Nooit Facebook als bron
+
+## Uitkomsten tot nu toe (eerlijk)
+
+- Backtest 2 nov – 10 dec 2026 (spotdata, $1.000, 2x, kosten 0,1%/kant): **geen enkele strategie wint na kosten**
+  - Sweep en EMA-afwijzing: 54 trades, 63% gewonnen, −$133 (vóór kosten ongeveer +$85)
+  - Snel, kans ≥ 95%, 20% van de weg: 17 trades, 41% gewonnen, −$132
+  - Snel, kans ≥ 80%, 20%: 122 trades, 57% gewonnen, −$424
+- Kernpunt: de raakkans meet "binnen 24 uur", niet "vóór de stop". Kleine doelen verliezen door kosten en stops
+- Londen-opening (41 dagen): 13x onder de Azië-range, 14x erboven, 56% lager na 3 uur, typisch bereik 1,28%
+- CPI (12 keer): eerste 15 min gemiddeld 0,56%, eerste uur typisch 1,5% bereik (max 2,73%), 5/12 lonten beide kanten, 4/12 omkeer binnen 4 uur
+
+## Afspraken en grenzen
+
+- Er worden **geen trades** uitgevoerd en **geen API-sleutels** beheerd door de assistent; de eigenaar drukt zelf op de knoppen in Bybit. Koppelen aan echt geld pas als een strategie in backtest én papiergeld na kosten winst laat zien
+- Eigen tradingregels van de eigenaar: stop op elke trade, max 2x hefboom, max 1 trade per dag, liever grotere swings
+- Altijd vermelden: informatie, geen financieel advies
+- Antwoorden in het Nederlands, kort, acties voor de eigenaar met 🔴, analyses als FEIT / INTERPRETATIE / HYPOTHESE, vragen als keuzeknoppen
+
+## Open punten / volgende stappen
+
+1. **Raakkans "vóór de stop"** bouwen (in plaats van binnen 24 uur) en opnieuw backtesten — daar zit de echte verbetering
+2. Sweep-strategie aanscherpen: minder trades, grotere doelen (past bij "grotere swings"); daarna backtest + papiergeld
+3. **OBS** op de pc inrichten voor YouTube Live (bron: de streamweergave, 1920×1080). De eigenaar plakt zelf de streamsleutel uit YouTube Studio. OBS was gedownload maar nog niet gevonden als app
+4. Eventueel: 3D-wereldbol / eigen "world flow"-weergave
+5. Positie op 10 dec 00:20: short 0,3957 BTC op 48.550; orders margin kopen 48.550 en 48.380, stop 49.800; vóór 10:15 beslissen i.v.m. CPI 10:30
