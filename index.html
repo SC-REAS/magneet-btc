@@ -107,6 +107,9 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="h"><span>Oefenaccount <span class="mute" id="ppSt">uit</span></span><b class="num" id="ppBal">–</b></div>
       <div class="mute" id="ppSub" style="margin-top:4px"></div>
       <div class="tabs" style="margin-top:8px"><button data-big="1" id="ppOn">Start oefenen</button><button data-big="1" id="ppReset">Opnieuw ($1.000)</button></div>
+      <div class="grid" style="margin-top:8px"><div><label for="ppStrat">Strategie</label><select id="ppStrat"><option value="sweep">Sweep en EMA-afwijzing</option><option value="snel">Snelle winst bij kans ≥ 80%</option></select></div>
+      <div><label for="ppFrac">Winst pakken na</label><select id="ppFrac"><option value=".1">10% van de weg</option><option value=".2" selected>20% van de weg</option><option value=".3">30% van de weg</option><option value=".5">50% van de weg</option></select></div></div>
+      <div class="mute" id="ppWarn" style="margin-top:6px"></div>
     </div>
     <div id="ppPos"></div>
     <div class="grid" id="ppStats" style="margin-top:6px"></div>
@@ -384,12 +387,14 @@ function showFeeds(){const now=Date.now();
 feeds();setInterval(feeds,120000);setInterval(showFeeds,30000);
 
 /* oefenen met papiergeld: volgt de regels automatisch, met echte kosten */
-const FEE=.001,HEF=2;let PP={on:false,bal:1000,start:1000,pos:null,trades:[],sweep:null,day:''};
+const FEE=.001,HEF=2;let PP={on:false,bal:1000,start:1000,pos:null,trades:[],sweep:null,day:'',strat:'sweep',frac:.2};
 try{const x=JSON.parse(localStorage.getItem('mgPaper')||'null');if(x)PP=Object.assign(PP,x)}catch(e){}
 const ppSave=()=>{try{localStorage.setItem('mgPaper',JSON.stringify(PP))}catch(e){}};
 const usd2=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 $('ppOn').addEventListener('click',()=>{PP.on=!PP.on;ppSave();ppShow()});
-$('ppReset').addEventListener('click',()=>{PP={on:PP.on,bal:1000,start:1000,pos:null,trades:[],sweep:null,day:''};ppSave();ppShow()});
+$('ppStrat').value=PP.strat||'sweep';$('ppFrac').value=String(PP.frac||.2);
+$('ppStrat').addEventListener('change',()=>{PP.strat=$('ppStrat').value;ppSave();ppShow()});$('ppFrac').addEventListener('change',()=>{PP.frac=+$('ppFrac').value;ppSave();ppShow()});
+$('ppReset').addEventListener('click',()=>{PP={on:PP.on,bal:1000,start:1000,pos:null,trades:[],sweep:null,day:'',strat:PP.strat,frac:PP.frac};ppSave();ppShow()});
 function ppOpen(side,P,stop,tp,why){const notional=PP.bal*HEF,qty=notional/P,fee=notional*FEE;PP.bal-=fee;PP.pos={side,entry:P,qty,stop,tp,why,t:Date.now(),fee};ppSave();alert2('pp'+PP.pos.t,`Oefen-${side} geopend op ${fmt(P)} (stop ${fmt(stop)}, doel ${fmt(tp)})`)}
 function ppClose(P,reden){const p=PP.pos;const gross=(p.side==='long'?P-p.entry:p.entry-P)*p.qty,fee=P*p.qty*FEE;PP.bal+=gross-fee;
   PP.trades.unshift({side:p.side,entry:p.entry,exit:P,net:gross-fee-p.fee,fees:fee+p.fee,reden,why:p.why,t0:p.t,t1:Date.now()});PP.trades=PP.trades.slice(0,200);PP.pos=null;ppSave();
@@ -398,11 +403,16 @@ function ppTick(){if(!data)return;const A=data.A,P=A.P,near=A.dn.slice().sort((x
   if(PP.pos){const p=PP.pos;if(p.side==='long'?P<=p.stop:P>=p.stop)ppClose(P,'stop');else if(p.side==='long'?P>=p.tp:P<=p.tp)ppClose(P,'doel');ppShow();return}
   if(!PP.on){ppShow();return}
   const today=new Date().toDateString(),n=PP.trades.filter(t=>new Date(t.t1).toDateString()===today).length;if(n>=6){ppShow();return}
+  if(PP.strat==='snel'){const c=[...A.dn,...A.up].map(z=>({z,k:A.raakV(P,z.p)})).filter(x=>x.k>=.8).sort((a,b)=>b.z.sc-a.z.sc)[0];
+    if(c){const dist=c.z.p-P,tp=P+dist*(PP.frac||.2),stop=P-dist*(PP.frac||.2)*1.5,mv=Math.abs(tp-P)/P;if(mv>=.003)ppOpen(dist<0?'short':'long',P,stop,tp,`magneet ${fmt(c.z.p)} (${Math.round(c.k*100)}%), ${Math.round((PP.frac||.2)*100)}% van de weg`)}
+    ppSave();ppShow();return}
   if(near&&P<=near.p*1.001)PP.sweep={p:near.p,low:Math.min(P,PP.sweep&&PP.sweep.p===near.p?PP.sweep.low:P),t:Date.now()};
   if(PP.sweep&&Date.now()-PP.sweep.t<3600000&&P>=PP.sweep.p*1.004){const stop=PP.sweep.low*.997,tp=Math.min(emaTop,upZ?upZ.p:emaTop);if(tp>P*1.004){ppOpen('long',P,stop,tp,`sweep ${fmt(PP.sweep.p)} en terug erboven`);PP.sweep=null}}
   else if(A.b<-.3&&P>=emaTop*.997&&P<=emaTop*1.003&&near){const stop=emaTop*1.008,tp=near.p*1.002;if(tp<P*.996)ppOpen('short',P,stop,tp,`afwijzing bij EMA ${fmt(emaTop)}, trend omlaag`)}
   ppSave();ppShow()}
 function ppShow(){const P=data?data.A.P:0;let eq=PP.bal;
+  if(data&&PP.strat==='snel'){const A=data.A,c=[...A.dn,...A.up].map(z=>({z,k:A.raakV(P,z.p)})).filter(x=>x.k>=.8).sort((a,b)=>b.z.sc-a.z.sc)[0];
+    if(c){const mv=Math.abs(c.z.p-P)/P*(PP.frac||.2)*100,kost=FEE*2*100;$('ppWarn').textContent=`Nu: doel ${mv.toFixed(2).replace('.',',')}% beweging, kosten ${kost.toFixed(1).replace('.',',')}% heen en terug${mv<.3?' · te klein, geen trade (kosten eten de winst op)':''}`}else $('ppWarn').textContent='Nu geen magneet met kans ≥ 80%'}else $('ppWarn').textContent='';
   $('ppOn').textContent=PP.on?'Stop oefenen':'Start oefenen';$('ppOn').classList.toggle('on',PP.on);$('ppSt').textContent=PP.on?'· draait':'· uit';
   if(PP.pos&&P){const p=PP.pos,un=(p.side==='long'?P-p.entry:p.entry-P)*p.qty;eq+=un;
     $('ppPos').innerHTML=`<div class="r"><div class="h"><span>Open ${p.side} op <span class="num">${fmt(p.entry)}</span> <span class="mute">· stop ${fmt(p.stop)} · doel ${fmt(p.tp)}</span></span><b class="num" style="color:${un>=0?'var(--grn)':'var(--red)'}">${usd2(un)}</b></div><div class="mute">${esc2(p.why)}</div></div>`}else $('ppPos').innerHTML='';
