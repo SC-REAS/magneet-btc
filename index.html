@@ -82,7 +82,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button id="bigBtn" data-big="1" style="margin-left:auto">Breed scherm</button></div>
+  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Walvis-radar</h2>
@@ -124,7 +124,7 @@ function rsi(c,n){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d
 const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-y};
 const LEV=[[10,.3],[25,.3],[50,.25],[100,.15]];
 const TF={'15m':{lim:400,show:160,ms:9e5},'1h':{lim:300,show:120,ms:36e5},'4h':{lim:200,show:90,ms:144e5}};
-let tf='15m',K1h=null,data=null,src='',busy=false;
+let zoom=1,tf='15m',K1h=null,data=null,src='',busy=false;
 
 async function get(path,fut){
   const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&']:['https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&','https://api.binance.com/api/v3/klines?symbol=BTCUSDC&'];
@@ -171,9 +171,9 @@ function heat(v){v=Math.max(0,Math.min(1,v))*(pal.length-1);const i=Math.floor(v
 function draw(){
   if(!data)return;const{H,A}=data,cv=$('cv'),dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,Hh=cv.clientHeight;
   cv.width=W*dpr;cv.height=Hh*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
-  const show=Math.min(TF[tf].show,H.N),s0=H.N-show,axis=W<520?62:80,cw=W-axis;
+  const show=Math.max(20,Math.min(Math.round(TF[tf].show*zoom),H.N)),s0=H.N-show,axis=W<520?62:80,cw=W-axis;
   let pmin=Infinity,pmax=-Infinity;for(let i=s0;i<H.N;i++){pmin=Math.min(pmin,H.l[i]);pmax=Math.max(pmax,H.h[i])}
-  const pad=(pmax-pmin)*.35+H.P*.01;pmin-=pad;pmax+=pad;
+  const pad=((pmax-pmin)*.35+H.P*.01)*Math.min(1.6,Math.max(.5,zoom));pmin-=pad;pmax+=pad;
   const y=p=>Hh-(p-pmin)/(pmax-pmin)*Hh,xw=cw/show;
   g.fillStyle='#120b2b';g.fillRect(0,0,W,Hh);
   let mx=0;for(let i=s0;i<H.N;i++)for(let j=0;j<H.nb;j++)if(H.grid[i][j]>mx)mx=H.grid[i][j];
@@ -205,7 +205,7 @@ function advies(A,sd,ent){
   if(sd==='short'&&ent>0){const pl=pct(ent,P);
     if(P>emaTop&&A.R6>55){kop='Let op: koers boven de EMA\'s, je short loopt risico';L.push(`Sluit de short, of zet de stop strak op ${fmt(r(Math.max(P,emaTop)*1.004))}`)}
     else if(near&&Math.abs(pct(P,near.p))<.35){kop='Magneet geraakt: tijd om je short te sluiten';L.push(`Sluit nu (margin kopen) rond ${fmt(P)}: ${sg(pl)}`)}
-    else{L.push(`Laat de short staan. Limiet (margin kopen) op ${fmt(r(Math.max(near?near.p*1.002:P,Math.min(ent,P))))}`);L.push(`Stop op ${fmt(r(emaTop*1.004))}, net boven EMA7/14`)}
+    else{L.push('Laat de short staan en zet de orders hierboven');L.push(`Stop net boven EMA7/14 (${fmt(r(emaTop))})`)}
     L.push(`Je short staat nu ${sg(pl)}`)}
   else if(sd==='long'&&ent>0){const pl=pct(P,ent);
     if(first.d==='omlaag'&&k>=60){kop=`Kans op daling naar ${fmt(near.p)} (${k}%): bescherm je long`;L.push(`Stop onder de magneet: ${fmt(r(near.p*.994))}`)}
@@ -214,7 +214,7 @@ function advies(A,sd,ent){
   else{if(first.d==='omlaag'&&near){L.push(`Geen nieuwe positie nu. Long pas als ${fmt(near.p)} geraakt is en een 15m-kaars terug boven ${fmt(r(near.p*1.004))} sluit`);L.push(`Stop dan onder de lont, ca. ${fmt(r(near.p*.994))}`)}
     else if(upZ){L.push(`Momentum omhoog. Long alleen bij terugval naar ${fmt(r(emaTop))}, met een stop eronder`)}}
   const sz=num($('size').value)||0,h=sz?` · ${(sz/2).toFixed(4).replace('.',',')} BTC`:'',f=sz?` · ${sz.toFixed(4).replace('.',',')} BTC`:'';let plan=[];
-  if(sd==='short'&&ent>0&&near){plan=[['Deel 1 (50%)','Margin kopen · limiet'+h,r(Math.max(near.p*1.004,Math.min(ent,P*.999)))],['Deel 2 (50%)','Margin kopen · limiet'+h,r(near.p*1.001)],['Stop (100%)','Margin kopen · stop-market'+f,r(emaTop*1.004)]];if(P>emaTop&&A.R6>55)plan=[['Nu sluiten','Margin kopen · markt'+f,r(P)]]}
+  if(sd==='short'&&ent>0&&near){plan=[['Deel 1 (50%)','Margin kopen · limiet'+h,r(Math.min(ent,near.p*1.004))],['Deel 2 (50%)','Margin kopen · limiet'+h,r(near.p*1.001)],['Stop (100%)','Margin kopen · stop-market'+f,r(emaTop*1.004)]];if(P>emaTop&&A.R6>55)plan=[['Nu sluiten','Margin kopen · markt'+f,r(P)]]}
   else if(sd==='long'&&ent>0){const u2=A.up.slice().sort((x,y)=>x.p-y.p);if(u2[0])plan.push(['Deel 1 (50%)','Margin verkopen · limiet'+h,r(u2[0].p*.998)]);if(u2[1])plan.push(['Deel 2 (50%)','Margin verkopen · limiet'+h,r(u2[1].p*.998)]);plan.push(['Stop (100%)','Margin verkopen · stop-market'+f,r(near?near.p*.994:A.E14*.99)])}
   else if(near){plan=[['Instap long','Pas na sweep + 15m-slot boven',r(near.p*1.004)],['Stop','onder de lont',r(near.p*.994)]]}
   const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
@@ -288,6 +288,13 @@ function wrDraw(){
   g.textAlign='left';g.fillStyle='rgba(220,210,255,.6)';g.font='11px system-ui';g.fillText(`Groen = koop · rood = verkoop · vanaf ${wrFut?'1':'0,05'} BTC`,8,H-8);
   requestAnimationFrame(wrDraw)}
 trades();druk();setInterval(trades,4000);setInterval(druk,15000);requestAnimationFrame(wrDraw);
+
+/* in- en uitzoomen */
+const setZ=z=>{zoom=Math.max(.15,Math.min(2.5,z));draw()};
+$('zIn').addEventListener('click',()=>setZ(zoom/1.35));$('zOut').addEventListener('click',()=>setZ(zoom*1.35));
+$('chart').addEventListener('wheel',e=>{e.preventDefault();setZ(zoom*(e.deltaY>0?1.15:1/1.15))},{passive:false});
+let pd=0;$('chart').addEventListener('touchmove',e=>{if(e.touches.length!==2)return;e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)setZ(zoom*pd/d);pd=d},{passive:false});
+$('chart').addEventListener('touchend',()=>{pd=0});
 }
 </script>
 </body>
