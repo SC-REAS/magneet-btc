@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-10T06:44:46Z",
+ "updated": "2026-12-10T07:45:09Z",
  "items": [
+  {
+   "t": "2026-12-10T06:13:00Z",
+   "titel": "Spot-bitcoin-ETF's derde dag op rij in de plus: $177 mln instroom op 9 dec, Fidelity FBTC $130 mln",
+   "impact": "middel",
+   "bron": "Farside Investors",
+   "url": "https://farside.co.uk/btc/"
+  },
   {
    "t": "2026-12-10T04:04:00Z",
    "titel": "Azië fors hoger op AI-prognose Broadcom; kans op nieuwe Fed-verhoging in januari stijgt naar 75%",
@@ -30,6 +37,13 @@
    "url": "https://www.investing.com/news/economy-news/asia-markets-stage-relief-rally-as-fed-hikes-nvidia-files-10q-5077961"
   },
   {
+   "t": "2026-12-10T00:04:00Z",
+   "titel": "VS-Senaat haalt 60 stemmen niet voor financieringspakket; shutdown van de overheid dreigt later deze week",
+   "impact": "middel",
+   "bron": "Reuters via Yahoo",
+   "url": "https://www.yahoo.com/news/politics/articles/us-senate-fails-advance-own-000431925.html"
+  },
+  {
    "t": "2026-12-09T23:37:00Z",
    "titel": "Democraten in Huis: nieuwe versie cryptomarktwet Clarity Act kan nog, mits met ethiekregels voor bestuurders",
    "impact": "middel",
@@ -42,20 +56,6 @@
    "impact": "middel",
    "bron": "Yahoo Finance",
    "url": "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-fed-raises-rates-by-25-basis-points-for-the-second-time-this-year-190206747.html"
-  },
-  {
-   "t": "2026-12-09T20:08:00Z",
-   "titel": "Warsh: inflatie niet verslechterd, niet gefocust op aandelen; bitcoin na dip weer boven $50.000",
-   "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/tech/2026/12/09/live-updates-bitcoin-challenges-usd50-000-ahead-of-fed-rate-hike"
-  },
-  {
-   "t": "2026-12-09T19:00:00Z",
-   "titel": "Fed verhoogt rente met 0,25 punt naar 4–4,25% (12-0) en wijst op verdere verhogingen in 2027",
-   "impact": "hoog",
-   "bron": "Federal Reserve",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
   }
  ]
 }
