@@ -11,5 +11,7 @@
  {"t": "2027-04-02T12:30:00Z", "naam": "Banenrapport VS (maart)", "impact": "hoog", "bron": "https://www.bls.gov/schedule/news_release/empsit.htm"},
  {"t": "2027-04-13T12:30:00Z", "naam": "Inflatie VS (CPI maart)", "impact": "hoog", "bron": "https://www.bls.gov/schedule/news_release/cpi.htm"},
  {"t": "2027-04-28T18:00:00Z", "naam": "Fed-rentebesluit", "impact": "hoog", "bron": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
- {"t": "2027-05-12T12:30:00Z", "naam": "Inflatie VS (CPI april)", "impact": "hoog", "bron": "https://www.bls.gov/schedule/news_release/cpi.htm"}
+ {"t": "2027-05-12T12:30:00Z", "naam": "Inflatie VS (CPI april)", "impact": "hoog", "bron": "https://www.bls.gov/schedule/news_release/cpi.htm"},
+ {"t": "2027-06-09T18:00:00Z", "naam": "Fed-rentebesluit (met projecties)", "impact": "hoog", "bron": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+ {"t": "2027-06-10T12:30:00Z", "naam": "Inflatie VS (CPI mei)", "impact": "hoog", "bron": "https://www.bls.gov/schedule/news_release/cpi.htm"}
 ]

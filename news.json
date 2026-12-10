@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:51:03Z",
+ "updated": "2026-12-10T06:44:46Z",
  "items": [
   {
    "t": "2026-12-10T04:04:00Z",
@@ -16,18 +16,18 @@
    "url": "https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156"
   },
   {
+   "t": "2026-12-10T02:20:00Z",
+   "titel": "Nasdaq-futures −1,6% door zorgen over te snelle Fed-verkrapping en Nvidia-10-Q; bitcoin −2% naar ~$49.000",
+   "impact": "middel",
+   "bron": "Bloomberg via swissinfo.ch",
+   "url": "https://www.swissinfo.ch/eng/us-stock-futures-decline,-treasuries-extend-gains:-markets-wrap/92516573"
+  },
+  {
    "t": "2026-12-10T01:28:00Z",
    "titel": "Aziatische beurzen herstellen na Fed-verhoging; bitcoin rond $50.000, dollar en 10-jaarsrente iets hoger",
    "impact": "middel",
    "bron": "Reuters via Investing.com",
    "url": "https://www.investing.com/news/economy-news/asia-markets-stage-relief-rally-as-fed-hikes-nvidia-files-10q-5077961"
-  },
-  {
-   "t": "2026-12-10T01:03:00Z",
-   "titel": "Reuters-peiling: alle 70 economen verwachten renteverhoging Bank of Japan naar 1,5% op 18 december",
-   "impact": "middel",
-   "bron": "Reuters via FXStreet",
-   "url": "https://www.fxstreet.com/news/japanese-yen-gains-as-reuters-poll-indicates-december-boj-rate-hike-further-tightening-202612100103"
   },
   {
    "t": "2026-12-09T23:37:00Z",
