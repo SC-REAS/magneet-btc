@@ -73,6 +73,8 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
     <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div></div>
   </div>
 
+  <div id="evBar" hidden style="margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700"></div>
+  <div id="nwBar" hidden style="margin-top:8px;padding:10px 14px;border-radius:10px;background:#3a0c19;border:1px solid #ff4d6a;font-weight:600"></div>
   <div id="alBar" hidden style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#ffd23f;color:#111;font-weight:800;font-size:18px"></div>
   <div class="chart" id="chart">
     <canvas id="cv"></canvas>
@@ -83,7 +85,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf"><button data-tf="15m" class="on">15 min</button><button data-tf="1h">1 uur</button><button data-tf="4h">4 uur</button><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2>Slagveld: kopers tegen verkopers</h2>
@@ -99,6 +101,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   <ul id="why"></ul>
   </div>
 
+  <div id="nwList"></div>
   <div id="set">
   <h2>Instellingen</h2>
   <div class="grid">
@@ -109,6 +112,10 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
   </div>
   <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare Binance-data</div>
   <p class="mute" id="note">Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
+</div>
+<div id="tv" hidden style="position:fixed;right:14px;bottom:14px;width:min(420px,92vw);aspect-ratio:16/9;z-index:50;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);border:2px solid #ffd23f;background:#000">
+  <button id="tvX" style="position:absolute;right:6px;top:6px;z-index:2;min-height:32px;padding:2px 10px;border-radius:8px;border:0;background:#ffd23f;color:#111;font-weight:800">Sluiten</button>
+  <iframe id="tvF" title="Live zakelijk nieuws" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </div>
 
 <script>
@@ -340,6 +347,25 @@ function checkAlarm(){if(!data)return;const A=data.A,P=A.P,near=A.dn.slice().sor
   if(P>emaTop)alert2('trend'+Math.round(emaTop/100),`Koers boven EMA's/BOLL (${fmt(emaTop)}): daling voorbij, stop checken`);
   const ent=num($('ent').value),sd=$('side').value;if(sd!=='none'&&ent>0){if(sd==='short'?P<=ent:P>=ent)alert2('be'+ent,`Koers op je instap ${fmt(ent)}: break-even`)}}
 setInterval(checkAlarm,5000);
+
+/* agenda en nieuws: banner bovenin, live tv-popup rond grote momenten */
+const TVCH='UCIALMKvObZNtJ6AmdCLP7Lg';let EV=[],NW={items:[]},tvClosed=0;
+const esc2=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tvOpen=()=>{if(!$('tvF').src)$('tvF').src=`https://www.youtube.com/embed/live_stream?channel=${TVCH}&autoplay=1&mute=1`;$('tv').hidden=false};
+$('tvBtn').addEventListener('click',()=>{$('tv').hidden?tvOpen():($('tv').hidden=true)});
+$('tvX').addEventListener('click',()=>{$('tv').hidden=true;tvClosed=Date.now()});
+async function feeds(){try{const r=await fetch('events.json?'+Date.now(),{cache:'no-store'});if(r.ok)EV=await r.json()}catch(e){}
+  try{const r=await fetch('news.json?'+Date.now(),{cache:'no-store'});if(r.ok)NW=await r.json()}catch(e){}showFeeds()}
+const dur=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?`${h}u ${m%60}m`:`${m} min`};
+function showFeeds(){const now=Date.now();
+  const nx=EV.map(e=>({...e,ms:Date.parse(e.t)})).filter(e=>e.ms>now-3600000).sort((a,b)=>a.ms-b.ms)[0];const b=$('evBar');
+  if(nx&&nx.ms-now<86400000){const live=now>=nx.ms-300000;b.hidden=false;b.style.background=live?'#ff4d6a':nx.ms-now<1800000?'#ff8a3d':'#ffd23f';b.style.color='#111';
+    b.textContent=live?`NU: ${nx.naam} · extra beweging verwacht · live tv staat aan`:`Over ${dur(nx.ms-now)}: ${nx.naam} (${new Date(nx.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}) · verwacht extra beweging, check je stop`;
+    if(live&&now-tvClosed>1800000)tvOpen();if(nx.ms-now<1800000&&nx.ms-now>0)alert2('ev'+nx.t,`Over ${dur(nx.ms-now)}: ${nx.naam}`);if(live)alert2('evlive'+nx.t,`NU: ${nx.naam}`)}else b.hidden=true;
+  const it=(NW.items||[]).map(n=>({...n,ms:Date.parse(n.t)})).sort((a,b)=>b.ms-a.ms),hot=it.filter(n=>n.impact==='hoog'&&now-n.ms<10800000);
+  const nb=$('nwBar');if(hot.length){nb.hidden=false;nb.innerHTML=`<span style="color:#ff8a9c">BELANGRIJK NIEUWS</span> · ${esc2(hot[0].titel)} <span class="mute">(${new Date(hot[0].ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}, ${esc2(hot[0].bron||'')})</span>`;alert2('nw'+hot[0].t+hot[0].titel.length,`Nieuws: ${hot[0].titel}`)}else nb.hidden=true;
+  $('nwList').innerHTML=it.length?`<h2>Nieuws dat de koers kan bewegen</h2>${it.slice(0,8).map(n=>`<div class="r"><div class="h"><span>${esc2(n.titel)}</span><b class="num" style="font-size:13px;color:${n.impact==='hoog'?'var(--red)':'var(--amb)'}">${n.impact==='hoog'?'HOOG':'MIDDEL'}</b></div><div class="mute">${new Date(n.ms).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${/^https:\/\//.test(n.url||'')?`<a href="${esc2(n.url)}" style="color:var(--mute)">${esc2(n.bron||'bron')}</a>`:esc2(n.bron||'')}</div></div>`).join('')}<div class="mute">Nieuws bijgewerkt ${NW.updated?new Date(NW.updated).toLocaleString('nl-NL',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'–'}</div>`:''}
+feeds();setInterval(feeds,120000);setInterval(showFeeds,30000);
 }
 </script>
 </body>
