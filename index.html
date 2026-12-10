@@ -144,7 +144,7 @@ body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
 
   <div id="side2">
   <div id="ytBox" hidden style="margin-bottom:8px"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Plak een YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Zoekwoord of YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Zoek / toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div></div>
   <div id="adv"></div>
   <h2>Raakkans komende 24 uur</h2>
   <div id="pr"></div>
@@ -674,7 +674,10 @@ let YT={on:false,url:''};try{YT=Object.assign(YT,JSON.parse(localStorage.getItem
 const ytSave=()=>{try{localStorage.setItem('mgYT',JSON.stringify(YT))}catch(e){}};
 function ytShow(){$('ytBox').hidden=!YT.on;$('ytBtn').classList.toggle('on',YT.on);$('ytUrl').value=YT.url||'';if(YT.on){const src=ytSrc(YT.url);if($('ytF').src!==src)$('ytF').src=src}else $('ytF').src=''}
 $('ytBtn').addEventListener('click',()=>{YT.on=!YT.on;ytSave();ytShow()});
-$('ytGo').addEventListener('click',()=>{YT.url=$('ytUrl').value;YT.on=true;ytSave();ytShow()});
+$('ytGo').addEventListener('click',()=>{const v=$('ytUrl').value.trim();
+  if(v&&!/youtu|UC[\w-]{22}/.test(v)){const a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(v);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+    $('ytUrl').value='';$('ytUrl').placeholder='Zoeken opent YouTube in een nieuw tabblad. Kopieer daar de link en plak hem hier.';return}
+  YT.url=v;YT.on=true;ytSave();ytShow()});
 $('ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('ytGo').click()});
 document.addEventListener('keydown',e=>{if(e.key==='y'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))$('ytBtn').click()});
 ytShow();
