@@ -603,12 +603,12 @@ function kal(){if(!KS)return;const now=new Date(),base=new Date(now.getFullYear(
   const evd={};EV.forEach(e=>{const d=new Date(Date.parse(e.t)).toLocaleDateString('sv-SE',{timeZone:'America/Paramaribo'});(evd[d]=evd[d]||[]).push(e)});
   let h=WD.map(w=>`<div class="mute" style="text-align:center;font-size:12px">${w}</div>`).join('')+'<div></div>'.repeat(first);
   for(let d=1;d<=dn;d++){const dt=new Date(y,m,d),key=dt.toLocaleDateString('sv-SE'),sc=KS.wd[dt.getDay()],ev=evd[key],past=dt<new Date(now.getFullYear(),now.getMonth(),now.getDate()),
-    bg=sc>=1.15?'#22d39a':sc>=1?'#7fd8b4':'#6b6290',today=key===now.toLocaleDateString('sv-SE');
+    bg=sc>=1.15?'#22d39a':sc>=.95?'#7fd8b4':'#6b6290',today=key===now.toLocaleDateString('sv-SE');
     h+=`<button data-big="1" data-d="${key}" style="min-height:46px;border-radius:8px;border:${today?'2px solid #fff':'0'};background:${bg};color:#0a0716;font-weight:800;opacity:${past?.35:1};position:relative;padding:4px">${d}${ev?'<span style="position:absolute;top:3px;right:5px;color:#ff8a3d;font-size:14px">●</span>':''}</button>`}
   $('kGrid').innerHTML=h;$('kGrid').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>kDag(b.dataset.d,evd[b.dataset.d]))}
 function kDag(key,ev){const dt=new Date(key+'T12:00:00'),wd=dt.getDay(),sc=KS.wd[wd],top=KS.hr.slice(0,3).sort((a,b)=>a.h-b.h);
   $('kDag').innerHTML=`<div style="font-weight:800">${dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}</div><ul style="color:var(--ink)">
-   <li>Verwachte beweging op een ${dt.toLocaleDateString('nl-NL',{weekday:'long'})}: <b>${KS.wdPct[wd].toFixed(1).replace('.',',')}%</b> van laag tot hoog (gemiddelde dag ${KS.mAll.toFixed(1).replace('.',',')}%) → <b>${sc>=1.15?'zeer gunstig':sc>=1?'gunstig':'rustig'}</b></li>
+   <li>Verwachte beweging op een ${dt.toLocaleDateString('nl-NL',{weekday:'long'})}: <b>${KS.wdPct[wd].toFixed(1).replace('.',',')}%</b> van laag tot hoog (gemiddelde dag ${KS.mAll.toFixed(1).replace('.',',')}%) → <b>${sc>=1.15?'zeer gunstig':sc>=.95?'gunstig':'rustig'}</b></li>
    <li>Beste uren (Paramaribo-tijd, grootste bewegingen): ${top.map(t=>`<b>${String(t.h).padStart(2,'0')}:00</b>`).join(', ')}</li>
    ${ev?ev.map(e=>`<li style="color:#ff8a3d"><b>${esc2(e.naam)}</b> om ${new Date(Date.parse(e.t)).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}: veel beweging, wacht 15 min erna en handel de sweep</li>`).join(''):''}
    ${wd===0||wd===6?'<li>Weekend: minder volume, magneten worden vaker met een lont geraakt</li>':''}</ul><div class="mute">Gebaseerd op ${KS.n} dagen BTC-koers (Binance, per uur). Gunstig = grote beweging, dus doelen halen sneller; het risico is net zo groot.</div>`}
