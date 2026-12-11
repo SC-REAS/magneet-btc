@@ -377,7 +377,7 @@ function advies(A,sd,ent){
       ['  Stop long','onder de lont',r(near.p*.994)],['  Winst 1 (50%)','verkopen · weerstand EMA',tL1],['  Winst 2 (50%)','verkopen · magneet boven',tL2],
       ['VERKOOP (short)',P<emaTop?'Bij terugtik onder EMA7/14, trend omlaag':'Niet: koers boven EMA\'s',r(emaTop*.998)],['  Stop short','boven EMA14',r(emaTop*1.006)],['  Winst short','kopen · magneet onder',r(near.p*1.002)]]}
   const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
-  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+lezing(data&&data.H);try{$('adv').insertAdjacentHTML('afterbegin',watNu(A,sd,ent))}catch(e){}
+  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+lezing(data&&data.H);try{$('adv').insertAdjacentHTML('afterbegin',watNu(A,sd,ent)+plannen(A))}catch(e){}
 }
 
 function render(){
@@ -925,6 +925,20 @@ function lesShow(){if(!LES.length){$('lesBody').innerHTML='Geen duidelijke patro
 $('lesBtn').addEventListener('click',()=>{lesQ={};$('lesDlg').classList.add('open');lesLoad()});
 $('lesX').addEventListener('click',()=>$('lesDlg').classList.remove('open'));
 $('lesDlg').addEventListener('click',e=>{if(e.target.id==='lesDlg')$('lesDlg').classList.remove('open')});
+
+/* Twee plannen naast elkaar: met de trend en tegen de trend, met kans doel vóór stop en verwachte uitkomst na kosten */
+function plannen(A){try{const H=data&&data.H;if(!H||!A)return'';const P=A.P,i=H.N-1,hi=Math.max(...H.h.slice(i-3,i+1)),lo=Math.min(...H.l.slice(i-3,i+1));
+  const dn=A.dn.slice().sort((x,y)=>y.p-x.p),up=A.up.slice().sort((x,y)=>x.p-y.p),r=x=>Math.round(x/10)*10,down=A.E7<A.E14;
+  const mk=(sd,ent,stop,doel,naam,uitleg)=>{const K=doelVoorStop(sd,ent,doel,stop,A);if(!K||K.fout)return null;const w=Math.abs(doel-ent)/ent,l=Math.abs(stop-ent)/ent,fee=.002,ev=K.p1*(w-fee)-(1-K.p1)*(l+fee);
+    return{sd,ent,stop,doel,naam,uitleg,k:K.p1,k0:K.p0,rr:w/l,ev}};
+  const sh=down?mk('short',r(Math.max(P,A.E7)),r(Math.max(hi,A.E7)*1.004),r((dn[0]||{p:P*.99}).p*1.0005),'Short met de trend','Wacht op een terugtik naar EMA7, verkoop daar'):mk('short',r(P),r(hi*1.002),r((dn[0]||{p:P*.99}).p*1.0005),'Short tegen de trend','Verkopen nu, tegen de stijging in');
+  const lg=down?mk('long',r(P),r(lo*.998),r(Math.min((up[0]||{p:A.E14}).p,A.E14)*.9995),'Long tegen de trend (stuiter)','Kopen nu op de bodem, kleine stuiter pakken'):mk('long',r(Math.min(P,A.E7)),r(Math.min(lo,A.E7)*.996),r((up[0]||{p:P*1.01}).p*.9995),'Long met de trend','Wacht op een terugtik naar EMA7, koop daar');
+  const L=[sh,lg].filter(Boolean).sort((a,b)=>b.ev-a.ev);if(!L.length)return'';const best=L[0].ev>0.0005?L[0]:null;
+  const pc=x=>(x*100).toFixed(2).replace('.',',');
+  return `<div class="adv" style="margin-top:8px"><div class="mute">Twee plannen · per $1.000 eigen geld bij 2x = ${(2000/P).toFixed(3).replace('.',',')} BTC</div>`+L.map(q=>`<div style="border:1px solid ${q===best?'#22d39a':'var(--line)'};border-radius:8px;padding:8px;margin-top:6px"><b style="color:${q.sd==='long'?'var(--grn)':'var(--red)'}">${q.naam}</b>${q===best?' <b style="color:#22d39a">· beste</b>':''}<div class="mute">${q.uitleg}</div>
+   <div class="num">Instap ${fmt(q.ent)} · stop ${fmt(q.stop)} · doel ${fmt(q.doel)} · verhouding 1 : ${q.rr.toFixed(1).replace('.',',')}</div>
+   <div>Kans doel vóór stop <b>${Math.round(q.k*100)}%</b> (zonder trend ${Math.round(q.k0*100)}%) · verwachte uitkomst na kosten <b style="color:${q.ev>=0?'var(--grn)':'var(--red)'}">${q.ev>=0?'+':''}${pc(q.ev)}%</b> per trade (≈ ${q.ev>=0?'+':''}$${(q.ev*2000).toFixed(0)} per $1.000 bij 2x)</div></div>`).join('')+
+   `<div style="margin-top:6px">${best?`👉 Volgens de cijfers: <b>${best.naam}</b>. Stop altijd zetten.`:'👉 <b>Geen van beide plannen heeft na kosten een voordeel: geen trade is ook een keuze.</b>'}</div><div class="mute" style="font-size:11px">Rekenvoorbeeld, geen financieel advies</div></div>`}catch(e){console.warn('plannen',e);return''}}
 }
 </script>
 </body>

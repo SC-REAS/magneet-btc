@@ -40,6 +40,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Alarm** (knop): geluid, trilling, melding bij "magneet nadert" (0,4%), magneet geraakt, instap (break-even), koers boven EMA's, agenda, belangrijk nieuws. Werkt alleen zolang de pagina openstaat; voor de telefoon in de zak: koersalarmen in Bybit
 - **Agendabalk** met aftellen; tik = agenda om door te bladeren (Vorige/Volgende) met kansen per soort moment uit `event_stats.json` (CPI 12x, banenrapport 10x, Fed 8x), berekening op de markt van nu en advies voor de eigen positie
 - **📘 Lessen** (knop bovenin): zoekt kaarspatronen (hamer, vallende ster, doji, opslokkende kaars, grote kaars met volume, EMA-kruising) in de 15m-kaarsen van de laatste 24 u, met minigrafiek, uitleg, vraag "wat verwacht jij" (knoppen), wat er echt gebeurde en de les; score onderaan
+- **Twee plannen** (onder Wat nu): short en long, elk met instap/stop/doel, verhouding, kans doel vóór stop en verwachte uitkomst na kosten; beste groen omkaderd, of "geen trade"
 - **Wat nu** (geel kader bovenaan het signaalblok): FEIT / INTERPRETATIE / DOEN in gewone taal, ververst elke 5 s, rekent met Mijn positie
 - **Magneet** in de raakkanslijst goud omkaderd met 🧲
 - Pagina ververst koers en zones elke 5 s (was 15 s)
