@@ -858,9 +858,15 @@ function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=
   const D=[];
   if(sd==='short'&&ent>0){D.push(`Short: stop boven ${r(Math.max(z.opH,A.E7)*1.002)}`);if(d1)D.push(`Winst nemen (koop-order) rond ${r(d1.p*1.0005)}`);if(d1&&Math.abs(pct(P,d1.p))<.3)D.push('Zone bijna geraakt: neem (deels) winst')}
   else if(sd==='long'&&ent>0){D.push(`Long: stop onder ${r(Math.min(z.opL,d1?d1.p:z.opL)*.998)}`);if(u1)D.push(`Winst nemen (verkoop-order) rond ${r(u1.p*.9995)}`)}
-  else D.push(`Geen positie: wacht op een 15m-sluiting buiten ${fmt(Math.round(z.opL))}–${fmt(Math.round(z.opH))}`);
+  else D.push(`Geen positie: wacht op een ${typeof tf==='string'?tf:''}-sluiting buiten ${fmt(Math.round(z.opL))}–${fmt(Math.round(z.opH))}`);
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-  return `<div class="adv" style="border:2px solid #ffd23f"><div class="mute">Wat nu · ${new Date().toLocaleTimeString('nl-NL')}</div><div class="mute" style="margin-top:6px"><b>FEIT</b></div><ul class="pers">${li(F)}</ul><div class="mute"><b>INTERPRETATIE</b></div><ul class="pers">${li(I)}</ul><div class="mute"><b>DOEN</b></div><ul class="pers">${D.map(x=>`<li>🔴 ${x}</li>`).join('')}</ul><div class="mute" style="font-size:11px">Informatie, geen financieel advies</div></div>`}catch(e){console.warn('watNu',e);return''}}
+  const kort=z.sc>=2?'omhoog':z.sc<=-2?'omlaag':'twijfel',lang=kd>ku+10||cond==='BEARISH'?'omlaag':ku>kd+10||cond==='BULLISH'?'omhoog':'twijfel';
+  let zin;if(kort===lang&&kort!=='twijfel')zin=`Kort én lang wijzen ${kort}: sterk signaal ${kort}.`;
+  else if(kort!=='twijfel'&&lang!=='twijfel')zin=`Nu even ${kort}, maar vandaag ${lang}: een ${kort==='omhoog'?'stuiter binnen een daling':'terugval binnen een stijging'}. Niet ${kort==='omhoog'?'long':'short'} gaan; wacht op ${lang==='omlaag'?'een short hoger, bij de lijnen':'een long lager, bij de lijnen'}.`;
+  else zin=`Geen duidelijke richting: niets doen tot de koers boven ${fmt(Math.round(z.opH))} of onder ${fmt(Math.round(z.opL))} sluit.`;
+  const kleur=x=>x==='omhoog'?'var(--grn)':x==='omlaag'?'var(--red)':'var(--amb)';
+  const top=`<div style="font-size:15px;margin:6px 0 4px"><b>Kort (${typeof tf==='string'?tf:''}):</b> <b style="color:${kleur(kort)}">${kort.toUpperCase()}</b> · <b>Vandaag:</b> <b style="color:${kleur(lang)}">${lang.toUpperCase()}</b></div><div style="font-size:15px;margin-bottom:6px">👉 ${zin}</div>`;
+  return `<div class="adv" style="border:2px solid #ffd23f"><div class="mute">Wat nu · ${new Date().toLocaleTimeString('nl-NL')}</div>${top}<div class="mute" style="margin-top:6px"><b>FEIT</b></div><ul class="pers">${li(F)}</ul><div class="mute"><b>INTERPRETATIE</b></div><ul class="pers">${li(I)}</ul><div class="mute"><b>DOEN</b></div><ul class="pers">${D.map(x=>`<li>🔴 ${x}</li>`).join('')}</ul><div class="mute" style="font-size:11px">Informatie, geen financieel advies</div></div>`}catch(e){console.warn('watNu',e);return''}}
 
 /* Lessen: zoekt kaarspatronen in de 15m-kaarsen van de laatste 24 uur en laat zien wat er daarna gebeurde */
 const LEX={
