@@ -267,7 +267,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
 <script>
 {
 const $=id=>document.getElementById(id);
-if(/[?&]stream=1/.test(location.search))document.body.classList.add('stream');
+if(/[?&]stream=1/.test(location.search)&&window.innerWidth>900)document.body.classList.add('stream');
 const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
 const pct=(a,b)=>(a-b)/b*100;
 const sg=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
@@ -437,7 +437,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)
 tick(true);setInterval(()=>tick(false),5000);setInterval(()=>tick(true),300000);
 
 /* breed scherm */
-$('bigBtn').addEventListener('click',()=>{document.body.classList.add('stream');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}setTimeout(draw,200)});
+$('bigBtn').addEventListener('click',()=>{if(window.innerWidth>900)document.body.classList.add('stream');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}setTimeout(draw,200)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!/[?&]stream=1/.test(location.search)){document.body.classList.remove('stream');setTimeout(draw,200)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/[?&]stream=1/.test(location.search)){document.body.classList.remove('stream');setTimeout(draw,200)}});
 
