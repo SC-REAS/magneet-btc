@@ -105,6 +105,24 @@ body.stream #side2::-webkit-scrollbar{display:none}
 #lesDlg .les{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}#lesDlg .les h4{margin:0 0 6px}
 #lesDlg .qb{display:flex;gap:8px;margin-top:8px}#lesDlg .qb button{flex:1;min-height:38px;font-weight:700}
 #lesDlg svg{background:#0f0a24;border-radius:8px}
+
+.tick>span{flex:0 0 auto}
+@media (max-width:700px){
+ body:not(.stream) .wrap{padding:10px}
+ body:not(.stream) .top h1{font-size:22px}
+ body:not(.stream) .price{font-size:34px}
+ body:not(.stream) .stats{grid-template-columns:1fr 1fr}
+ body:not(.stream) .stats .c{padding:8px}
+ body:not(.stream) .tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ body:not(.stream) .tabs::-webkit-scrollbar{display:none}
+ body:not(.stream) .tabs>*{flex:0 0 auto}
+ body:not(.stream) .chart{height:62vh!important;min-height:380px}
+ body:not(.stream) .box{transform:scale(.62);transform-origin:top left;opacity:.92}
+ #mobAdv{margin-top:10px}
+ #mobAdv .adv{font-size:15px}
+ #mobAdv summary{font-size:15px}
+ body:not(.stream) .stats .c b{font-size:17px}
+}
 .pinbtn{display:none}body.stream .pinbtn{display:block;position:sticky;top:0;z-index:5;margin:0 0 6px auto;padding:4px 10px;font-size:13px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px;cursor:pointer}.pinbtn.on{background:#f5c518;color:#111;border-color:#f5c518}
 body.stream #side2 .r{padding:8px 12px;margin-bottom:5px}
 body.stream #side2 .h b{font-size:22px}
@@ -172,7 +190,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
   <div id="side2"><button id="pinBtn" class="pinbtn" title="Kolom vastzetten / laten meelopen">📌 Vastzetten</button>
   <div id="ytBox" hidden style="margin-bottom:8px"><div style="display:flex;justify-content:flex-end;margin-bottom:4px"><button id="ytX" style="min-height:30px;padding:2px 12px;font-weight:700">✕ YouTube sluiten</button></div><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)"><iframe id="ytF" title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div style="display:flex;gap:6px;margin-top:6px"><input id="ytUrl" placeholder="Zoekwoord of YouTube-link (video, live of kanaal)" style="min-height:36px;font-size:14px;padding:6px 10px"><button data-big="1" id="ytGo" style="min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:var(--amb);color:#111;font-weight:800">Zoek / toon</button><button data-big="1" id="ytS" title="Smaller" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">−</button><button data-big="1" id="ytL" title="Breder" style="min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800">+</button></div><div id="ytRes" style="max-height:320px;overflow-y:auto;margin-top:6px"></div></div>
-  <div id="adv"></div>
+  <span id="advHome" hidden></span><div id="adv"></div>
   <h2>Raakkans komende 24 uur <span class="mute" style="font-weight:400">· ≈ = verwachte tijd tot de zone (50% kans)</span></h2>
   <div id="pr"></div>
   <ul id="why"></ul>
@@ -945,6 +963,12 @@ function plannen(A){try{const H=data&&data.H;if(!H||!A)return'';const P=A.P,i=H.
    <div class="num">Instap ${fmt(q.ent)} · stop ${fmt(q.stop)} · doel ${fmt(q.doel)} · verhouding 1 : ${q.rr.toFixed(1).replace('.',',')}</div>
    <div>Kans doel vóór stop <b>${Math.round(q.k*100)}%</b> (zonder trend ${Math.round(q.k0*100)}%) · verwachte uitkomst na kosten <b style="color:${q.ev>=0?'var(--grn)':'var(--red)'}">${q.ev>=0?'+':''}${pc(q.ev)}%</b> per trade (≈ ${q.ev>=0?'+':''}$${(q.ev*2000).toFixed(0)} per $1.000 bij 2x)</div></div>`).join('')+
    `<div style="margin-top:6px">${best?`👉 Volgens de cijfers: <b>${best.naam}</b>. Stop altijd zetten.`:'👉 <b>Geen van beide plannen heeft na kosten een voordeel: geen trade is ook een keuze.</b>'}</div><div class="mute" style="font-size:11px">Rekenvoorbeeld, geen financieel advies</div></div>`}catch(e){console.warn('plannen',e);return''}}
+
+/* Telefoon: advies (Wat nu, plannen, signaal) direct onder de koers, vóór de grafiek */
+function mobLay(){try{const m=window.matchMedia('(max-width:700px)').matches&&!document.body.classList.contains('stream'),adv=$('adv');
+  let h=document.getElementById('mobAdv');if(m){if(!h){h=document.createElement('div');h.id='mobAdv';$('tick').after(h)}if(adv.parentNode!==h)h.appendChild(adv)}
+  else if(h&&adv.parentNode===h){$('advHome').after(adv)}}catch(e){}}
+mobLay();window.addEventListener('resize',mobLay);
 }
 </script>
 </body>
