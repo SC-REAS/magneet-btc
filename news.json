@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-13T21:39:00Z",
+ "updated": "2026-12-13T22:44:00Z",
  "items": [
+  {
+   "t": "2026-12-13T22:24:00Z",
+   "titel": "Bitcoin rond $47.900 vlak voor weeksluiting; slot boven ~$46.500 breekt reeks van negen verliesweken",
+   "impact": "middel",
+   "bron": "The Motley Fool via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-13-222405645.html"
+  },
+  {
+   "t": "2026-12-13T21:00:00Z",
+   "titel": "Olie op laagste stand in vijf maanden (Brent ~$84) ondanks aanvallen in Hormuz; markt prijst vrede in",
+   "impact": "middel",
+   "bron": "ABC News (Australië)",
+   "url": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
+  },
   {
    "t": "2026-12-13T19:48:00Z",
    "titel": "Saylor hint op 7e wekelijkse BTC-aankoop; Strategy kocht dit kwartaal vooral STRC terug ($2 mrd)",
@@ -17,24 +31,17 @@
   },
   {
    "t": "2026-12-13T13:10:00Z",
+   "titel": "Spot-bitcoin-ETF's netto $571 mln instroom over week 7–11 dec, na $1,8 mrd uitstroom de week ervoor",
+   "impact": "middel",
+   "bron": "The Company Chronicle (Farside-data)",
+   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-13-2026"
+  },
+  {
+   "t": "2026-12-13T13:10:00Z",
    "titel": "Bitcoin sluit week 7–13 dec 10,7% hoger op ~$47.700; dominantie 55,4%, sentiment nog extreme angst",
    "impact": "middel",
    "bron": "The Daily Coins",
    "url": "https://thedailycoins.io/2026/12/crypto-week-in-review-2026-12-13/"
-  },
-  {
-   "t": "2026-12-13T10:00:00Z",
-   "titel": "Trump zet in op economische blokkade van Iran; bondgenoten twijfelen, conflict kan langer duren",
-   "impact": "middel",
-   "bron": "Bloomberg via News Tribune",
-   "url": "https://www.newstribune.com/news/2026/dec/13/trump-bets-blockade-will-make-iran-buckle-but/"
-  },
-  {
-   "t": "2026-12-13T09:55:00Z",
-   "titel": "Iraanse IRGC: vijf tankers op zeemijnen gelopen in Straat van Hormuz; VS (CENTCOM) ontkent",
-   "impact": "middel",
-   "bron": "Reuters via Arab News",
-   "url": "https://www.arabnews.com/middle-east/iran-says-5-tankers-hit-naval-mines-in-strait-of-hormuz-3016298"
   }
  ]
 }
