@@ -1,61 +1,40 @@
 {
- "updated": "2026-12-10T08:39:25Z",
+ "updated": "2026-12-13T20:45:12Z",
  "items": [
   {
-   "t": "2026-12-10T06:13:00Z",
-   "titel": "Spot-bitcoin-ETF's derde dag op rij in de plus: $177 mln instroom op 9 dec, Fidelity FBTC $130 mln",
+   "t": "2026-12-13T19:00:00Z",
+   "titel": "Bitcoin zakt onder $48.000 na top van $48.750; weeksluiting boven $46.492 wordt eerste weekwinst sinds oktober",
    "impact": "middel",
-   "bron": "Farside Investors",
-   "url": "https://farside.co.uk/btc/"
+   "bron": "The Crypto Basic (CoinDesk-data)",
+   "url": "https://thecryptobasic.com/2026/12/13/tcb-daily-edition-what-happened-in-crypto-on-december-13-2026/"
   },
   {
-   "t": "2026-12-10T05:55:00Z",
-   "titel": "Vandaag 13:30 UTC CPI november: verwacht 3,7% j/j en −0,1% m/m, kern 2,9%; bitcoin onder $49.000",
-   "impact": "hoog",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/bitcoin-price-us-cpi-etf-inflows-price-prediction"
+   "t": "2026-12-13T19:00:00Z",
+   "titel": "Saylor plaatst weer aankoopgrafiek ('Dots don't panic'): mogelijk maandag nieuwe BTC-aankoop door Strategy",
+   "impact": "middel",
+   "bron": "The Crypto Basic",
+   "url": "https://thecryptobasic.com/2026/12/13/tcb-daily-edition-what-happened-in-crypto-on-december-13-2026/"
   },
   {
-   "t": "2026-12-10T04:04:00Z",
-   "titel": "Azië fors hoger op AI-prognose Broadcom; kans op nieuwe Fed-verhoging in januari stijgt naar 75%",
+   "t": "2026-12-13T13:10:00Z",
+   "titel": "Bitcoin sluit week 7–13 dec 10,7% hoger op ~$47.700; dominantie 55,4%, sentiment nog extreme angst",
    "impact": "middel",
-   "bron": "FXStreet",
-   "url": "https://www.fxstreet.com/news/asian-stock-markets-capitalize-on-broadcoms-upgraded-guidance-ignore-hawkish-fed-policy-202612100404"
+   "bron": "The Daily Coins",
+   "url": "https://thedailycoins.io/2026/12/crypto-week-in-review-2026-12-13/"
   },
   {
-   "t": "2026-12-10T03:29:00Z",
-   "titel": "Iraanse IRGC: opnieuw olietankers ontploft bij Straat van Hormuz, onrust rond olieaanvoer houdt aan",
+   "t": "2026-12-13T10:00:00Z",
+   "titel": "Trump zet in op economische blokkade van Iran; bondgenoten twijfelen, conflict kan langer duren",
    "impact": "middel",
-   "bron": "IANS via The Hawk",
-   "url": "https://www.thehawk.in/news/world/middle-east/irans-irgc-says-2-violating-vessels-exploded-in-hormuz-strait"
+   "bron": "Bloomberg via News Tribune",
+   "url": "https://www.newstribune.com/news/2026/dec/13/trump-bets-blockade-will-make-iran-buckle-but/"
   },
   {
-   "t": "2026-12-10T03:16:00Z",
-   "titel": "SEC-afdeling handelsmarkten maakt kader voor zelfbeheerde wallets en tokenized effecten een prioriteit",
+   "t": "2026-12-13T09:55:00Z",
+   "titel": "Iraanse IRGC: vijf tankers op zeemijnen gelopen in Straat van Hormuz; VS (CENTCOM) ontkent",
    "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156"
-  },
-  {
-   "t": "2026-12-10T02:20:00Z",
-   "titel": "Nasdaq-futures −1,6% door zorgen over te snelle Fed-verkrapping en Nvidia-10-Q; bitcoin −2% naar ~$49.000",
-   "impact": "middel",
-   "bron": "Bloomberg via swissinfo.ch",
-   "url": "https://www.swissinfo.ch/eng/us-stock-futures-decline,-treasuries-extend-gains:-markets-wrap/92516573"
-  },
-  {
-   "t": "2026-12-10T00:04:00Z",
-   "titel": "VS-Senaat haalt 60 stemmen niet voor financieringspakket; shutdown van de overheid dreigt later deze week",
-   "impact": "middel",
-   "bron": "Reuters via Yahoo",
-   "url": "https://www.yahoo.com/news/politics/articles/us-senate-fails-advance-own-000431925.html"
-  },
-  {
-   "t": "2026-12-09T21:38:00Z",
-   "titel": "Trump haalt op Truth Social uit naar renteverhoging Fed: 'LOWER INTEREST RATES!'",
-   "impact": "middel",
-   "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-fed-raises-rates-by-25-basis-points-for-the-second-time-this-year-190206747.html"
+   "bron": "Reuters via Arab News",
+   "url": "https://www.arabnews.com/middle-east/iran-says-5-tankers-hit-naval-mines-in-strait-of-hormuz-3016298"
   }
  ]
 }
