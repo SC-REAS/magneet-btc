@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:44:00Z",
+ "updated": "2026-12-13T23:45:00Z",
  "items": [
   {
    "t": "2026-12-13T22:24:00Z",
@@ -16,6 +16,20 @@
    "url": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
   },
   {
+   "t": "2026-12-13T20:53:00Z",
+   "titel": "Iran claimt dat vijf tankers op mijnen liepen in Hormuz; VS (CENTCOM) noemt dat onjuist, routes vrij",
+   "impact": "middel",
+   "bron": "Anadolu (aNews)",
+   "url": "https://www.anews.com.tr/world/2026/12/13/us-rejects-iranian-claim-that-5-ships-hit-mines-in-hormuz"
+  },
+  {
+   "t": "2026-12-13T19:50:00Z",
+   "titel": "Solana-protocol Hylo gehackt: aanvaller haalt ~$5,2 mln buit binnen 12 seconden; hyUSD verliest koppeling",
+   "impact": "middel",
+   "bron": "Crypto Reporter",
+   "url": "https://www.crypto-reporter.com/news/hacker-drains-9-86-million-from-solana-protocol-hylo-in-12-seconds-134320/"
+  },
+  {
    "t": "2026-12-13T19:48:00Z",
    "titel": "Saylor hint op 7e wekelijkse BTC-aankoop; Strategy kocht dit kwartaal vooral STRC terug ($2 mrd)",
    "impact": "middel",
@@ -23,11 +37,11 @@
    "url": "https://theblock.co/news/business/2026-12-13-saylor-hints-at-another-bitcoin-buy-as-strategys-strc-buybacks-top-2-billion-this-quarter-455068"
   },
   {
-   "t": "2026-12-13T19:00:00Z",
-   "titel": "Bitcoin zakt onder $48.000 na top $48.750; weeksluiting boven $46.492 = eerste weekwinst sinds oktober",
+   "t": "2026-12-13T19:30:00Z",
+   "titel": "Xi in Miami voor G20 (14–15 dec); Trump-Xi diner dinsdag, VS-China tariefbestand loopt tot 10 januari",
    "impact": "middel",
-   "bron": "The Crypto Basic (CoinDesk-data)",
-   "url": "https://thecryptobasic.com/2026/12/13/tcb-daily-edition-what-happened-in-crypto-on-december-13-2026/"
+   "bron": "Latin Times",
+   "url": "https://www.latintimes.com/trump-xi-miami-summit-tariff-truce-602672"
   },
   {
    "t": "2026-12-13T13:10:00Z",
