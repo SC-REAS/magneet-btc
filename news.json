@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T07:45:16Z",
+ "updated": "2026-12-14T08:40:28Z",
  "items": [
+  {
+   "t": "2026-12-14T08:18:00Z",
+   "titel": "Trump: VS kan 'in de aanval gaan' tegen Iran; dreigt met veto op defensiewet als die Iran-acties beperkt",
+   "impact": "middel",
+   "bron": "Reuters via Korea Times",
+   "url": "https://www.koreatimes.co.kr/world/20261214/trump-says-he-may-veto-defense-spending-bill-if-it-restricts-military-action-in-iran"
+  },
   {
    "t": "2026-12-14T07:16:00Z",
    "titel": "Week vol renteverhogingen: ECB (naar 2,75%) en BoE donderdag, BoJ vrijdag (naar 1,5%); Azië herstelt licht",
@@ -9,18 +16,18 @@
    "url": "https://www.fxstreet.com/analysis/relief-rally-in-asia-as-central-banks-take-centre-stage-this-week-202612140716"
   },
   {
+   "t": "2026-12-14T06:29:00Z",
+   "titel": "Bitcoin-ETF's VS: $571 mln instroom vorige week, einde van 6 weken uitstroom; 'gedwongen verkoop voorbij'",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/14/bitcoin-s-forced-selling-is-over-says-analyst-who-called-the-crash-from-usd126-000"
+  },
+  {
    "t": "2026-12-14T05:35:00Z",
    "titel": "Iran (IRGC) claimt aanval op VS-dronecentrum op Kuwaitse luchtmachtbasis Ali Al Salem; Kuwait weert drones af",
    "impact": "middel",
    "bron": "Al Jazeera",
    "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase"
-  },
-  {
-   "t": "2026-12-14T04:47:00Z",
-   "titel": "Bitcoin zakt onder $47.500 (−1,1% in 24 uur); druk door Fed-verhoging en kans op verdere krapte in 2027",
-   "impact": "middel",
-   "bron": "APA (via CoinMarketCap)",
-   "url": "https://en.apa.az/cryptocurrency/cryptocurrency-market-volatility-continues-as-bitcoin-falls-below-47500-541981"
   },
   {
    "t": "2026-12-14T01:26:00Z",
@@ -49,13 +56,6 @@
    "impact": "middel",
    "bron": "investingLive (CBS Face the Nation)",
    "url": "https://investinglive.com/central-banks/fed-s-kashkari-says-inflation-is-still-way-too-high-after-two-hikes-more-seen-in-2027/"
-  },
-  {
-   "t": "2026-12-13T22:30:00Z",
-   "titel": "Trump tekent maandag handelsdeal met Vietnam op zijn resort Doral (Miami), locatie van de G20-top",
-   "impact": "middel",
-   "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/articles/trump-sign-vietnam-trade-deal-223000496.html"
   }
  ]
 }
