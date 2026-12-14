@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T10:44:57Z",
+ "updated": "2026-12-14T11:44:37Z",
  "items": [
+  {
+   "t": "2026-12-14T10:41:00Z",
+   "titel": "Iraans leger: vierde tanker vandaag in brand na zeemijn in Hormuz; Iran noemt straat vermijnd en dicht",
+   "impact": "middel",
+   "bron": "Trend News Agency",
+   "url": "https://www.trend.az/iran/4257405.html"
+  },
   {
    "t": "2026-12-14T09:26:00Z",
    "titel": "Europese beurzen licht hoger, olie herstelt van 4-maandslaag; IEA verlaagt olieoverschot; ECB/BoE verhogen do",
@@ -49,13 +56,6 @@
    "impact": "middel",
    "bron": "Reuters via Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/currencies/articles/dollar-firms-traders-await-slew-012651797.html"
-  },
-  {
-   "t": "2026-12-14T00:54:00Z",
-   "titel": "VS-functionaris: geen grote handelsonderhandeling met China op G20; Witte Huis verwacht geen aankondigingen",
-   "impact": "middel",
-   "bron": "FXStreet",
-   "url": "https://www.fxstreet.com/news/us-official-plays-down-prospects-for-major-china-negotiations-202612140054"
   }
  ]
 }
