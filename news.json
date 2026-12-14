@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T04:44:00Z",
+ "updated": "2026-12-14T05:44:51Z",
  "items": [
+  {
+   "t": "2026-12-14T04:47:00Z",
+   "titel": "Bitcoin zakt onder $47.500 (−1,1% in 24 uur); druk door Fed-verhoging en kans op verdere krapte in 2027",
+   "impact": "middel",
+   "bron": "APA (via CoinMarketCap)",
+   "url": "https://en.apa.az/cryptocurrency/cryptocurrency-market-volatility-continues-as-bitcoin-falls-below-47500-541981"
+  },
   {
    "t": "2026-12-14T01:26:00Z",
    "titel": "Dollar nabij 21-maandshoogte (index 105,49) voor ECB, BoE en BoJ; markt rekent op haviker Fed, yen 161,4",
@@ -30,13 +37,6 @@
    "url": "https://gulfnews.com/world/mena/unknown-projectile-strikes-tanker-near-oman-as-hormuz-tensions-persist-1.500782692"
   },
   {
-   "t": "2026-12-13T23:50:00Z",
-   "titel": "Bitcoin maandagochtend (Azië) rond $47.900, nog onder $50.000; angstindex op 7, mijnwinst op dieptepunt",
-   "impact": "middel",
-   "bron": "Seoul Economic Daily",
-   "url": "https://en.sedaily.com/finance/2026/12/14/bitcoin-rebounds-over-weekend-but-stalls-below-50000"
-  },
-  {
    "t": "2026-12-13T23:49:00Z",
    "titel": "Trump landt in Miami voor G20 en spreekt Lavrov; Poetin stemt in met twee feestdagpauzes in de oorlog",
    "impact": "middel",
@@ -44,18 +44,18 @@
    "url": "https://jpost.com/international/article-918080"
   },
   {
+   "t": "2026-12-13T22:30:00Z",
+   "titel": "Trump tekent maandag handelsdeal met Vietnam op zijn resort Doral (Miami), locatie van de G20-top",
+   "impact": "middel",
+   "bron": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/trump-sign-vietnam-trade-deal-223000496.html"
+  },
+  {
    "t": "2026-12-13T21:00:00Z",
    "titel": "Olie op laagste stand in vijf maanden (Brent ~$84) ondanks aanvallen in Hormuz; markt prijst vrede in",
    "impact": "middel",
    "bron": "ABC News (Australië)",
    "url": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
-  },
-  {
-   "t": "2026-12-13T20:53:00Z",
-   "titel": "Iran claimt dat vijf tankers op mijnen liepen in Hormuz; VS (CENTCOM) noemt dat onjuist, routes vrij",
-   "impact": "middel",
-   "bron": "Anadolu (aNews)",
-   "url": "https://www.anews.com.tr/world/2026/12/13/us-rejects-iranian-claim-that-5-ships-hit-mines-in-hormuz"
   }
  ]
 }
