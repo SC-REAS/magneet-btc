@@ -149,6 +149,27 @@ body.solo-kalender #kal{display:block!important}
 body.stream #tvw{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
 body.tvon #chart{display:none!important}
 body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;margin:0}
+/* Rustig scherm: alleen het belangrijkste */
+body:not(.rustig) #rust{display:none}
+body.rustig #stats,body.rustig #tick,body.rustig #mobAdv,body.rustig #left,body.rustig #side2,body.rustig #goal,body.rustig #kal,body.rustig #paper,body.rustig #nwList,body.rustig #set,body.rustig #note,body.rustig #box,body.rustig #sess{display:none!important}
+body.rustig #tf>*:not([data-tf="15m"]):not([data-tf="1h"]):not([data-tf="4h"]){display:none!important}
+body.rustig #tf+.tabs>*:not(#vHeat):not(#vKoers){display:none!important}
+body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
+#rust{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+#rust .pos{font-size:17px;font-weight:700;margin-bottom:10px}
+#rust .lad{display:grid;gap:2px}
+#rust .lr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+#rust .lr.now{background:rgba(34,211,154,.12);border:1px solid rgba(34,211,154,.5)}
+#rust .lr i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+#rust .lr span{flex:1}
+#rust .lr b{font-size:20px;font-variant-numeric:tabular-nums}
+#rust .lr em{font-style:normal;color:var(--mute);font-size:13px;min-width:52px;text-align:right}
+#rust .zeg{font-size:17px;line-height:1.4;margin:12px 2px 4px}
+#rust .knop{display:flex;gap:8px;margin-top:12px}
+#rust .knop button{flex:1;font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1d1740;color:var(--ink)}
+#rust details{margin-top:10px}#rust summary{cursor:pointer;color:var(--amb);font-weight:700}
+#rust .adv .h b{font-size:16px}
+.adv .h b{font-size:17px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -159,6 +180,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
     <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div><div class="mute" id="sess"></div></div>
   </div>
 
+  <div id="rust"></div>
   <div id="stats" class="stats"></div>
   <div id="tick" class="tick"></div>
   <div id="evBar" hidden role="button" tabindex="0" style="margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer"></div>
@@ -175,7 +197,7 @@ body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;ma
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="rustAan" style="font-weight:700">🧘 Rustig scherm</button><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="left">
     <h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px">Slagveld: kopers tegen verkopers<a href="slagveld3d.html" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;padding:6px 12px;border-radius:8px;background:var(--amb);color:#111;text-decoration:none;white-space:nowrap">🎖️ 3D-slagveld</a></h2>
@@ -396,6 +418,37 @@ function valBlok(){
   else if(sd==='long'&&ent>0)h+=`<li>Jouw instap ${fmt(ent)} ligt binnen de val. Let goed op de bodem ${fmt(V.L)}.</li>`;
   return h+`</ul><div class="mute">Geen advies. Dit is wat er vroeger gebeurde, niet wat zeker gaat gebeuren.</div></div>`}
 
+let rustOpen=false;
+function rustKaart(A){
+  const P=A.P,sd=$('side').value,ent=num($('ent').value),sz=num($('size').value)||0,V=valZoek(),r=x=>Math.round(x/10)*10;
+  const near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0];
+  const plaf=V?V.plaf:(upZ?upZ.p:null),bod=V?V.L:(near?near.p:A.lo24);
+  let h='';
+  if((sd==='long'||sd==='short')&&ent>0){const pl=sd==='long'?pct(P,ent):pct(ent,P),usdv=sz?(sd==='long'?P-ent:ent-P)*sz:null;
+    h+=`<div class="pos">Jouw ${sd} op ${fmt(ent)}: <span style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}${usdv!==null?` · ${usdv>=0?'+':'−'}$${fmt(Math.abs(usdv))}`:''}</span></div>`}
+  const L=[];
+  if(plaf)L.push({n:'Plafond',p:plaf,c:'#ffb020'});
+  L.push({n:'Koers nu',p:P,c:'#22d39a',now:1});
+  if(bod)L.push({n:'Bodem',p:bod,c:'#ff4d6a'});
+  if(A.mag)L.push({n:`🧲 Magneet ${Math.round(A.raakV(P,A.mag.p)*100)}%`,p:A.mag.p,c:'#ffd23f'});
+  if((sd==='long'||sd==='short')&&ent>0)L.push({n:'Jouw instap',p:ent,c:'#9a92bd'});
+  L.sort((a,b)=>b.p-a.p);
+  h+=`<div class="lad">${L.map(x=>`<div class="lr${x.now?' now':''}"><i style="background:${x.c}"></i><span>${x.n}</span><b>${fmt(x.p)}</b><em>${x.now?'':sg(pct(x.p,P))}</em></div>`).join('')}</div>`;
+  let zeg;
+  if(V&&V.bezig)zeg='De koers valt nu hard. Wacht tot de val stopt. Doe nu niets overhaast.';
+  else if(V)zeg=`Na een harde val gaat de koers vaak eerst een beetje omhoog. Maar ${Math.round(VST.nieuweBodem/10)} van de 10 keer kwam er daarna toch nog een lagere bodem.`;
+  else zeg=A.b<=-.2?'De koers wijst omlaag.':A.b>=.2?'De koers wijst omhoog.':'Geen duidelijke richting.';
+  if(plaf&&bod)zeg+=` <b>Boven ${fmt(r(plaf))}</b>: meer kans omhoog. <b>Onder ${fmt(r(bod))}</b>: meer kans omlaag.`;
+  h+=`<div class="zeg">${zeg}</div><div class="mute" style="font-size:12px">Geen advies. Dit zijn cijfers uit het verleden.</div>`;
+  if(V)h+=`<details${rustOpen?' open':''}><summary>Meer uitleg over deze val</summary>${valBlok()}</details>`;
+  h+=`<div class="knop"><button data-act="pos">Mijn positie</button><button data-act="alarm">${($('alm2')||{}).textContent||'Alarm'}</button><button data-act="alles">Alles tonen</button></div>`;
+  return h}
+function rustZet(on){document.body.classList.toggle('rustig',on);try{localStorage.setItem('mgRustig',on?'1':'0')}catch(e){}if(data)render();try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+$('rust').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')rustOpen=e.target.open},true);
+$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}});
+$('rustAan').addEventListener('click',()=>{rustZet(true);scrollTo(0,0)});
+try{if(!document.body.classList.contains('stream')&&localStorage.getItem('mgRustig')!=='0')document.body.classList.add('rustig')}catch(e){if(!document.body.classList.contains('stream'))document.body.classList.add('rustig')}
+
 function eta(A,p){const d=Math.abs(Math.log(p/A.P)),t=24*Math.pow(d/(1.15*A.sig),2);return t<1?Math.max(5,Math.round(t*60/5)*5)+' min':t<48?(t<10?t.toFixed(1).replace('.',','):Math.round(t))+' uur':Math.round(t/24)+' dagen'}
 function advies(A,sd,ent){
   const P=A.P,dn=A.dn.slice().sort((x,y)=>y.p-x.p),near=dn[0],emaTop=Math.max(A.E7,A.E14),k=near?Math.round(A.raakV(P,near.p)*100):0;
@@ -445,6 +498,7 @@ function render(){
     html+=`<div class="r"><div class="mute" style="margin-bottom:4px">Daarna, als ${fmt(near.p)} geraakt is</div><div class="h"><span>Stuiter omhoog <span class="num mute">${fmt(tgt)}</span></span><b class="num" style="color:var(--grn)">${pu}%</b></div><div class="h" style="margin-top:4px"><span>Verder omlaag <span class="num mute">${fmt(nxt.p)}</span></span><b class="num" style="color:var(--red)">${100-pu}%</b></div><div class="bar2"><i style="--c:var(--grn);width:${pu}%"></i></div></div>`}
   advies(A,document.body.classList.contains('stream')&&!posStream?'none':sd,ent);
   $('pr').innerHTML=html;$('why').innerHTML=A.why.map(w=>`<li><details><summary style="cursor:pointer">${w.replace(/[<>&]/g,'')}</summary><div style="color:var(--ink);margin:4px 0 8px">${uitleg(w,A)}</div></details></li>`).join('');
+  try{if(document.body.classList.contains('rustig'))$('rust').innerHTML=rustKaart(A)}catch(e){console.warn('rust',e)}
   draw();
 }
 

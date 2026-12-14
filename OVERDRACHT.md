@@ -65,6 +65,8 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Blok "Harde val"** (bovenaan het signaalblok, alleen na een val): van/naar, plafond en bodem in gewone taal, kansen uit `val_stats.json` (stap omhoog 38/50/62% terug, begin van de val, toch nog onder de bodem), ✅ als een stap gehaald is; plafond- en bodemlijn op de grafiek
 - **Magneet buiten beeld**: geel label boven of onder in de grafiek met prijs en pijl
 
+- **Rustig scherm** (standaard aan, onthouden op het apparaat): alleen koers, eigen positie, prijsladder (instap, plafond, koers, bodem, magneet), één zin in gewone taal, grafiek met 15m/1u/4u. Knop "Alles tonen" geeft de volledige pagina, knop "🧘 Rustig scherm" terug. Niet in streamweergave
+
 ## Geplande taak
 
 - **"Magneet BTC nieuwsscan"**, elk uur (minuut 38), op Opus (gekozen, niet Fable). Zoekt nieuws (Trump, Fed, inflatie, SEC, ETF, hacks, geopolitiek), schrijft `news.json` en controleert `events.json`, pusht naar main. Nooit Facebook als bron
