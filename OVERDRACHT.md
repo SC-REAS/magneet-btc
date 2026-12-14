@@ -23,6 +23,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `cpi_stats.json` | (oud) BTC-beweging rond 12 inflatiecijfers |
 | `fed.json` | FedWatch: rente nu, laatste Fed-besluit en kansen volgende vergadering (vak onder Agenda), elk uur bijgewerkt door de nieuwsscan |
 | `event_stats.json` | BTC-beweging rond CPI, banenrapport en Fed-besluiten (agenda-uitleg) |
+| `slagveld3d.html` | 3D-slagveld (three.js r128): orderboek ±0,25–2% als legers, tanks = muren, frontlinie = koers, schoten bij agressieve koop/verkoop; woningen in verkavelingsstijl (wit, zwarte lijnen, geschakeld met carport) |
 | `OVERDRACHT.md` | Dit bestand |
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)
