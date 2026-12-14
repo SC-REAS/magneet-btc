@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:44:47Z",
+ "updated": "2026-12-14T02:40:00Z",
  "items": [
   {
    "t": "2026-12-14T00:57:00Z",
@@ -7,6 +7,13 @@
    "impact": "middel",
    "bron": "investingLive",
    "url": "https://investinglive.com/stock-market-update/nikkei-jumps-2-on-tankan-and-chip-rebound-as-oil-shrugs-off-rival-hormuz-mine-claims/"
+  },
+  {
+   "t": "2026-12-14T00:54:00Z",
+   "titel": "VS-functionaris: geen grote handelsonderhandeling met China op G20; Witte Huis verwacht geen aankondigingen",
+   "impact": "middel",
+   "bron": "FXStreet",
+   "url": "https://www.fxstreet.com/news/us-official-plays-down-prospects-for-major-china-negotiations-202612140054"
   },
   {
    "t": "2026-12-14T00:42:00Z",
@@ -49,13 +56,6 @@
    "impact": "middel",
    "bron": "Crypto Reporter",
    "url": "https://www.crypto-reporter.com/news/hacker-drains-9-86-million-from-solana-protocol-hylo-in-12-seconds-134320/"
-  },
-  {
-   "t": "2026-12-13T19:48:00Z",
-   "titel": "Saylor hint op 7e wekelijkse BTC-aankoop; Strategy kocht dit kwartaal vooral STRC terug ($2 mrd)",
-   "impact": "middel",
-   "bron": "The Block",
-   "url": "https://theblock.co/news/business/2026-12-13-saylor-hints-at-another-bitcoin-buy-as-strategys-strc-buybacks-top-2-billion-this-quarter-455068"
   }
  ]
 }
