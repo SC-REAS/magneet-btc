@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0716">
+<title>Slagveld 3D – Magneet BTC</title>
+<meta name="description" content="Live 3D-slagveld van het bitcoin-orderboek: kopers (bied-liquiditeit) tegen verkopers (laat-liquiditeit). Made by Jeffrey Pengel.">
+<meta name="author" content="Jeffrey Pengel">
+<style>
+:root{--bg:#0a0716;--card:#141029;--ink:#eee9ff;--mute:#9a92bd;--line:#2a2350;--red:#ff4d6a;--grn:#22d39a;--amb:#ffd23f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;background:rgba(10,7,22,.82);border:1px solid #3a3070;border-radius:10px;padding:8px 12px;backdrop-filter:blur(4px)}
+#leg{left:10px;top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:600}
+#leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#leg a{color:var(--mute);text-decoration:none;font-weight:400}
+#st{right:10px;top:10px;width:290px}
+#st .p{font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#st .r{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;margin-top:3px}
+#st .m{color:var(--mute);font-size:12px}
+.bar{display:flex;height:8px;border-radius:9px;overflow:hidden;margin:6px 0 2px;background:#3a3070}
+.bar i{display:block;height:100%;transition:width .6s}
+#win{font-weight:800;margin-top:6px;font-size:15px}
+#ctl{right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;padding:6px}
+#ctl button,#rng button{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:#1d1740;color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+#ctl button.on,#rng button.on{background:var(--amb);color:#111;border-color:var(--amb)}
+#rng{left:10px;bottom:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 90px)}
+#rng button{font-size:13px;padding:0 10px}
+#rng .m{color:var(--mute);font-size:12px}
+#msg{left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;max-width:320px}
+@media(max-width:600px){#st{width:auto;left:10px;top:52px;right:10px;padding:6px 10px}#st .p{font-size:22px}#st .r.m,#st>.m:last-child{display:none}#leg{right:10px;font-size:12px;gap:8px}#leg a{display:none}#rng{padding:6px}#rng .m{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><a href="./" title="Terug naar Magneet BTC Live">← Magneet BTC</a></div>
+<div class="hud" id="st">
+  <div class="m" id="src">Orderboek laden…</div>
+  <div class="p" id="px">–</div>
+  <div class="r"><span style="color:var(--grn)">Kopers</span><b id="bq">–</b></div>
+  <div class="r"><span style="color:var(--red)">Verkopers</span><b id="aq">–</b></div>
+  <div class="bar"><i id="bb" style="background:var(--grn);width:50%"></i><i id="ba" style="background:var(--red);width:50%"></i></div>
+  <div class="r m"><span>Grootste muur kopers</span><span id="wb">–</span></div>
+  <div class="r m"><span>Grootste muur verkopers</span><span id="wa">–</span></div>
+  <div class="r m"><span>Koopdruk laatste minuut</span><span id="kd">–</span></div>
+  <div id="win">–</div>
+  <div class="m" style="margin-top:4px">1 soldaat ≈ <span id="unit">–</span> BTC · tank = muur ≥ <span id="tk">–</span> BTC</div>
+</div>
+<div class="hud" id="rng"><span class="m">Bereik rond de koers</span><button data-r="0.25">±0,25%</button><button data-r="0.5" class="on">±0,5%</button><button data-r="1">±1%</button><button data-r="2">±2%</button><span class="m">Informatie, geen financieel advies</span></div>
+<div class="hud" id="ctl"><button id="bFs" title="Volledig scherm">⤢</button><button id="bIn" title="Inzoomen">+</button><button id="bOut" title="Uitzoomen">−</button><button id="bRot" title="Langzaam draaien">⟳</button><button id="bRe" title="Beginbeeld">↺</button></div>
+<div class="hud" id="msg"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null||!isFinite(n)?'–':'$'+Math.round(n).toLocaleString('nl-NL');
+const fq=n=>n>=100?Math.round(n).toLocaleString('nl-NL'):n.toLocaleString('nl-NL',{maximumFractionDigits:1});
+function msg(t){const m=$('msg');m.style.display=t?'block':'none';m.innerHTML=t||''}
+if(!window.THREE){msg('3D kon niet laden (geen verbinding met cdnjs).');throw new Error('no three')}
+
+/* ---------- wereld ---------- */
+const W=60,D=46;                 // halve breedte (prijs-as), halve diepte (front)
+const BANDS=30;                  // prijsbanden per kant
+const MAXS=1100;                 // max soldaten per kant
+const MAXT=14;                   // max tanks per kant
+const MAXF=500;                  // max gesneuvelden
+let RANGE=0.005;                 // ±0,5%
+const qs=new URLSearchParams(location.search);
+if(qs.get('r'))RANGE=Math.min(.05,Math.max(.001,+qs.get('r')/100||RANGE));
+document.querySelectorAll('#rng button').forEach(b=>b.classList.toggle('on',+b.dataset.r/100===RANGE));
+
+const cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+S.background=new THREE.Color(0x0a0716);
+S.fog=new THREE.Fog(0x0a0716,110,230);
+const cam=new THREE.PerspectiveCamera(42,1,.5,600);
+const CAM0=new THREE.Vector3(-46,52,74),TGT0=new THREE.Vector3(4,0,0);
+cam.position.copy(CAM0);
+const oc=new THREE.OrbitControls(cam,cv);
+oc.target.copy(TGT0);oc.enableDamping=true;oc.dampingFactor=.08;oc.maxPolarAngle=Math.PI*.47;oc.minDistance=18;oc.maxDistance=230;oc.autoRotateSpeed=.35;
+
+S.add(new THREE.HemisphereLight(0xfff0d8,0x1c1836,.55));
+const sun=new THREE.DirectionalLight(0xffe9c8,.8);
+sun.position.set(-40,80,30);sun.castShadow=true;sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-80,right:80,top:60,bottom:-60,near:10,far:220});
+S.add(sun);
+
+// deterministische ruis
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function hill(x,z){return 1.6*Math.sin(x*.07+1.3)*Math.cos(z*.06)+1.1*Math.sin(x*.023-z*.05+2)+.6*Math.cos(x*.11+z*.09)}
+const hgt=(x,z)=>hill(x,z)*(.35+.65*Math.min(1,Math.abs(x)/18));   // vlakker bij de frontlinie
+
+// terrein
+const STR=[-19,19];   // twee woonstraten dwars over het slagveld
+const tg=new THREE.PlaneGeometry(W*2+80,D*2+70,170,110);tg.rotateX(-Math.PI/2);
+{const p=tg.attributes.position,col=[],c=new THREE.Color(),g1=new THREE.Color(0x5b8f36),g2=new THREE.Color(0x3d6b2a),o1=new THREE.Color(0x9a7d36),o2=new THREE.Color(0x6a5a28),rd=new THREE.Color(0xcdb77c);
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=hgt(x,z);p.setY(i,y);
+  const s=.5+.5*Math.sin(x*.9+z*.15);                                 // akkerstrepen
+  if(x<0)c.copy(g2).lerp(g1,.35+.4*s*Math.min(1,-x/30));else c.copy(o2).lerp(o1,.3+.5*s);
+  const f=Math.abs(x);if(f<2.2)c.lerp(rd,.75*(1-f/2.2));               // weg op de frontlinie
+  for(const zs of STR){const dz=Math.abs(z-zs);if(dz<1.7)c.lerp(new THREE.Color(0x8d8c86),.9*(1-Math.max(0,dz-1.1)/.6))} // woonstraten
+  const e=Math.max(0,(Math.abs(x)-W)/30);c.lerp(new THREE.Color(0x2b2440),Math.min(.8,e)); // randen donker
+  col.push(c.r,c.g,c.b)}
+ tg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));tg.computeVertexNormals()}
+const ground=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true}));ground.receiveShadow=true;S.add(ground);
+
+// meer, huizen, bomen (decor)
+{const lake=new THREE.Mesh(new THREE.CircleGeometry(7,32),new THREE.MeshLambertMaterial({color:0x2f7fd0}));lake.rotation.x=-Math.PI/2;lake.scale.set(1.4,.7,1);lake.position.set(18,hgt(18,-D+6)+.15,-D+6);S.add(lake);
+ // woningen in de stijl van de verkavelingen (De Groene Corridor): wit met zwarte lijnen,
+ // twee geschakeld met carport op de gezamenlijke grens, typen A/B/C door elkaar, rooilijn wisselt
+ const wit=new THREE.MeshLambertMaterial({color:0xf4f3ef}),dak=new THREE.MeshLambertMaterial({color:0xd9d7d0}),
+       lijn=new THREE.LineBasicMaterial({color:0x14181c}),grn=new THREE.MeshLambertMaterial({color:0x3f8a5a}),grn2=new THREE.MeshLambertMaterial({color:0x7ecf9f});
+ function deel(g,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),lijn);e.position.copy(m.position);g.add(m,e);return m}
+ function zadeldak(w,d,h){const sh=new THREE.Shape();sh.moveTo(-d/2-.25,0);sh.lineTo(d/2+.25,0);sh.lineTo(0,h);sh.lineTo(-d/2-.25,0);
+   const geo=new THREE.ExtrudeGeometry(sh,{depth:w+.3,bevelEnabled:false});geo.rotateY(-Math.PI/2);geo.translate((w+.3)/2,0,0);return geo}
+ const WB=3,WD=3.8,CP=2.2,PLINT=.8;
+ const T={A:{h:2.5,dak:1.5},B:{h:3.7,dak:1.4},C:{h:3.2,dak:0}};   // A 1 laag + kap, B 2 lagen + kap, C 2 lagen plat
+ const lijf={},kap={};for(const k in T){lijf[k]=new THREE.BoxGeometry(WB,T[k].h+PLINT,WD);kap[k]=T[k].dak?zadeldak(WB,WD,T[k].dak):new THREE.BoxGeometry(WB+.3,.18,WD+.3)}
+ const cpDak=new THREE.BoxGeometry(CP,.12,WD-.6),cpPaal=new THREE.BoxGeometry(.12,2.1+PLINT,.12),kruin=new THREE.IcosahedronGeometry(1.15,1),stam=new THREE.CylinderGeometry(.12,.15,1.6,6);
+ function woning(g,k,x){const t=T[k];deel(g,lijf[k],wit,x,(t.h-PLINT)/2,WD/2);deel(g,kap[k],t.dak?dak:wit,x,t.h+(t.dak?0:.09),WD/2)}
+ const PAT=['A','B','C','B','A','C'];let n=0;
+ for(const zs of STR)for(const zij of[-1,1])for(let x=-W-2,p=0;x<=W+2;x+=9.8,p++){
+   if(Math.abs(x)<6.5)continue;if(zs<0&&x>6&&x<34&&zij<0)continue;          // vrij bij meer
+   const g=new THREE.Group(),k1=PAT[(n)%6],k2=PAT[(n+2)%6];n++;
+   woning(g,k1,-(CP/2+WB/2));woning(g,k2,CP/2+WB/2);
+   deel(g,cpDak,wit,0,2.1,WD/2-.3);deel(g,cpPaal,wit,-CP/2+.15,(2.1-PLINT)/2,.4);deel(g,cpPaal,wit,CP/2-.15,(2.1-PLINT)/2,.4);
+   if(p%2===0){deel(g,stam,dak,0,.6,-1.3);deel(g,kruin,p%4?grn2:grn,0,2,-1.3)}  // boom in de voortuin
+   const rooi=1.7+2+(p%2?.9:0);                                               // wisselende rooilijn
+   const z=zs+zij*rooi;g.position.set(x,hgt(x,z+zij*WD/2)-.15,z);g.rotation.y=zij>0?0:Math.PI;g.scale.setScalar(.85);S.add(g)}
+ const tr=new THREE.ConeGeometry(1.1,4,6),tm=new THREE.MeshLambertMaterial({color:0x1f5a36}),N=170,trees=new THREE.InstancedMesh(tr,tm,N),m=new THREE.Matrix4();
+ for(let i=0;i<N;i++){const side=i%3,x=side===0?(rnd(i+200)*2-1)*(W+30):(side===1?-1:1)*(W+8+rnd(i+300)*25),z=side===0?-D-6-rnd(i+400)*20:(rnd(i+500)*2-1)*(D+10);const s=.7+rnd(i+600)*.8;m.compose(new THREE.Vector3(x,hgt(x,z)+2*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s,s));trees.setMatrixAt(i,m)}
+ trees.castShadow=true;S.add(trees)}
+
+// spandoeken
+function banner(txt,bg,fg){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,512,128);x.fillStyle=fg;x.font='900 72px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,68);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));s.scale.set(14,3.5,1);return s}
+const bnB=banner('STIEREN','#22d39a','#0a2a1e');bnB.position.set(-W*.6,10,-D+4);S.add(bnB);
+const bnA=banner('BEREN','#ff4d6a','#2a0a10');bnA.position.set(W*.6,10,-D+4);S.add(bnA);
+
+/* ---------- eenheden ---------- */
+function soldierMeshes(color){
+  const mat=new THREE.MeshLambertMaterial({color}),dark=new THREE.MeshLambertMaterial({color:new THREE.Color(color).multiplyScalar(.55)});
+  const parts=[
+    [new THREE.BoxGeometry(.5,.75,.32),mat,0,.75,0],      // romp
+    [new THREE.BoxGeometry(.32,.32,.32),mat,0,1.32,0],     // hoofd
+    [new THREE.BoxGeometry(.18,.55,.18),dark,-.12,.27,0],  // been
+    [new THREE.BoxGeometry(.18,.55,.18),dark,.12,.27,0],   // been
+    [new THREE.BoxGeometry(.08,.08,.8),dark,.2,.95,.35],   // geweer
+  ];
+  return parts.map(([g,m,x,y,z])=>{g.translate(x,y,z);const im=new THREE.InstancedMesh(g,m,MAXS);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.count=0;S.add(im);return im})}
+function tankMeshes(color){
+  const mat=new THREE.MeshLambertMaterial({color}),dark=new THREE.MeshLambertMaterial({color:0x1b1b22});
+  const parts=[[new THREE.BoxGeometry(3.2,.8,2.3),dark,0,.4,0],[new THREE.BoxGeometry(3,.7,2.1),mat,0,1.05,0],[new THREE.BoxGeometry(1.5,.7,1.4),mat,-.1,1.75,0],[new THREE.CylinderGeometry(.13,.13,2.2,8).rotateZ(Math.PI/2),mat,1.6,1.8,0]];
+  return parts.map(([g,m,x,y,z])=>{g.translate(x,y,z);const im=new THREE.InstancedMesh(g,m,MAXT);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.count=0;S.add(im);return im})}
+const GC=0x22c08c,RC=0xe8455d;
+const army={b:{sol:soldierMeshes(GC),tank:tankMeshes(0x3ed6a5),cur:[],tgt:[],n:0,tanks:[],dir:1},
+            a:{sol:soldierMeshes(RC),tank:tankMeshes(0xff6b6b),cur:[],tgt:[],n:0,tanks:[],dir:-1}};
+const fallen={b:soldierMeshes(0x1e8f69),a:soldierMeshes(0xb83248),list:[]};
+
+// prijs-paaltjes met labels
+const poleG=new THREE.CylinderGeometry(.09,.09,2.2,6);poleG.translate(0,1.1,0);
+const poleM=new THREE.MeshLambertMaterial({color:0xf2f2f2});
+const poles=[];let poleStep=0;
+function label(t){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(10,7,22,.75)';x.fillRect(0,8,256,48);x.fillStyle='#fff';x.font='700 34px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,33);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false,transparent:true}));s.scale.set(6,1.5,1);return s}
+
+/* ---------- data ---------- */
+let BOOK=null,MID=0,SRC='',TRD={buy:0,sell:0},lastAgg=0,FIRE={b:0,a:0};
+const xOf=p=>(p-MID)/MID/RANGE*W;   // prijs -> x
+
+async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+let useFut=true;
+async function loadBook(){
+  const lim=RANGE>.01?1000:500;
+  const tries=useFut?[['fut',`https://fapi.binance.com/fapi/v1/depth?symbol=BTCUSDT&limit=${lim}`],['spot',`https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=${lim*2>5000?5000:lim*2}`]]
+                    :[['spot',`https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=${lim*2>5000?5000:lim*2}`]];
+  for(const[k,u]of tries){try{const j=await getJ(u);if(!j.bids||!j.bids.length)continue;
+    BOOK={b:j.bids.map(x=>[+x[0],+x[1]]),a:j.asks.map(x=>[+x[0],+x[1]])};MID=(BOOK.b[0][0]+BOOK.a[0][0])/2;
+    SRC=k==='fut'?'Binance futures BTCUSDT':'Binance spot BTCUSDT';if(k==='spot')useFut=false;msg('');return true}catch(e){}}
+  return false}
+async function loadTrades(){
+  const u=useFut?'https://fapi.binance.com/fapi/v1/aggTrades?symbol=BTCUSDT&limit=500':'https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDT&limit=500';
+  try{const t=await getJ(u),now=Date.now();let b=0,s=0,nb=0,ns=0;
+    for(const x of t){if(now-x.T>60000)continue;const q=+x.q;if(x.m)s+=q;else b+=q;
+      if(x.a>lastAgg&&lastAgg){if(x.m)ns+=q;else nb+=q}}
+    if(t.length)lastAgg=Math.max(lastAgg,t[t.length-1].a)||lastAgg;if(!lastAgg&&t.length)lastAgg=t[t.length-1].a;
+    TRD={buy:b,sell:s};FIRE.b+=nb;FIRE.a+=ns}catch(e){}}
+
+/* ---------- opstelling uit het orderboek ---------- */
+function layout(){
+  if(!BOOK)return;
+  const sides={b:BOOK.b.filter(x=>x[0]>=MID*(1-RANGE)),a:BOOK.a.filter(x=>x[0]<=MID*(1+RANGE))};
+  const tot={b:sides.b.reduce((s,x)=>s+x[1],0),a:sides.a.reduce((s,x)=>s+x[1],0)};
+  // eenheid: zodat de grootste kant ~MAXS*0.8 soldaten heeft, afgerond op 0,1 / 0,25 / 0,5 / 1 / 2 / 5 …
+  const raw=Math.max(tot.b,tot.a)/(MAXS*.8)||1,steps=[.05,.1,.25,.5,1,2,5,10,20,50];const unit=steps.find(s=>s>=raw)||50;
+  // tank-drempel: minstens 8 BTC, en groot t.o.v. het boek
+  const all=sides.b.concat(sides.a).map(x=>x[1]).sort((p,q)=>q-p);const thr=Math.max(8,all[Math.min(all.length-1,MAXT*2)]||8);
+  for(const k of['b','a']){
+    const A=army[k],band=new Array(BANDS).fill(0),tanks=[];
+    for(const[p,q]of sides[k]){const d=Math.abs(p-MID)/MID/RANGE;const i=Math.min(BANDS-1,Math.floor(d*BANDS));
+      if(q>=thr&&tanks.length<MAXT)tanks.push([p,q]);else band[i]+=q}
+    // soldaten per band; nabije banden staan dichter tegen de front
+    const tgt=[];let slot=0;
+    for(let i=0;i<BANDS&&slot<MAXS;i++){const n=Math.round(band[i]/unit);
+      const x0=i/BANDS*W,x1=(i+1)/BANDS*W;
+      for(let j=0;j<n&&slot<MAXS;j++,slot++){const h=slot*7.13+(k==='a'?999:0);
+        const x=(x0+(x1-x0)*rnd(h))*-A.dir;const z=(rnd(h+1)*2-1)*(D-3);tgt.push([x+(k==='b'?-1.4:1.4),z])}}
+    A.tgt=tgt;
+    while(A.cur.length<tgt.length){const t=tgt[A.cur.length];A.cur.push({x:t[0]+(k==='b'?-W*.6:W*.6)*rnd(A.cur.length+5),z:t[1],ph:rnd(A.cur.length+77)*6.28,fire:0})}
+    A.n=tgt.length;
+    A.tanks=tanks.map(([p,q])=>({x:xOf(p)+(k==='b'?-2:2),z:(rnd(Math.round(p*10)%9973)*2-1)*(D-6),p,q}));
+    A.tot=tot[k];A.wall=sides[k].reduce((m,x)=>x[1]>m[1]?x:m,[0,0])}
+  $('unit').textContent=unit.toLocaleString('nl-NL');$('tk').textContent=Math.round(thr).toLocaleString('nl-NL');
+  // paaltjes: ronde prijzen
+  const span=MID*RANGE,st=[10,25,50,100,250,500,1000,2500].find(s=>span/s<=5)||5000;
+  if(st!==poleStep){poles.forEach(p=>{S.remove(p.m);S.remove(p.l)});poles.length=0;poleStep=st}
+  const want=[];for(let p=Math.ceil(MID*(1-RANGE)/st)*st;p<=MID*(1+RANGE);p+=st)want.push(p);
+  for(const p of poles.slice())if(!want.includes(p.p)){S.remove(p.m);S.remove(p.l);poles.splice(poles.indexOf(p),1)}
+  for(const p of want)if(!poles.find(q=>q.p===p)){const m=new THREE.Mesh(poleG,poleM),l=label('$'+p.toLocaleString('nl-NL'));m.castShadow=true;S.add(m,l);poles.push({p,m,l,x:xOf(p)})}
+  hud()}
+
+function hud(){
+  const b=army.b.tot||0,a=army.a.tot||0,t=b+a||1;
+  $('src').textContent=SRC+' · orderboek ±'+(RANGE*100).toLocaleString('nl-NL')+'% · elke 2 s';
+  $('px').textContent=fmt(MID);
+  $('bq').textContent=fq(b)+' BTC';$('aq').textContent=fq(a)+' BTC';
+  $('bb').style.width=(b/t*100)+'%';$('ba').style.width=(a/t*100)+'%';
+  $('wb').textContent=army.b.wall&&army.b.wall[1]?fq(army.b.wall[1])+' BTC @ '+fmt(army.b.wall[0]):'–';
+  $('wa').textContent=army.a.wall&&army.a.wall[1]?fq(army.a.wall[1])+' BTC @ '+fmt(army.a.wall[0]):'–';
+  const tb=TRD.buy+TRD.sell;$('kd').textContent=tb?Math.round(TRD.buy/tb*100)+'% kopen ('+fq(tb)+' BTC)':'–';
+  const r=b/t,w=$('win');
+  if(r>.58){w.textContent='Stieren in de meerderheid ('+Math.round(r*100)+'%)';w.style.color='var(--grn)'}
+  else if(r<.42){w.textContent='Beren in de meerderheid ('+Math.round((1-r)*100)+'%)';w.style.color='var(--red)'}
+  else{w.textContent='Evenwicht aan het front';w.style.color='var(--amb)'}}
+
+/* ---------- gevecht: schoten en gesneuvelden ---------- */
+const trG=new THREE.BufferGeometry(),TRN=240,trP=new Float32Array(TRN*6),trC=new Float32Array(TRN*6),tracers=[];
+trG.setAttribute('position',new THREE.BufferAttribute(trP,3));trG.setAttribute('color',new THREE.BufferAttribute(trC,3));
+const trL=new THREE.LineSegments(trG,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.9}));trL.frustumCulled=false;S.add(trL);
+function shoot(k){const A=army[k],E=army[k==='b'?'a':'b'];if(!A.n)return;
+  // schutter uit de voorste rij
+  let best=null;for(let t=0;t<12;t++){const i=Math.floor(Math.random()*Math.min(A.n,160));const s=A.cur[i];if(s&&(!best||Math.abs(s.x)<Math.abs(best.x)))best=s}
+  if(!best)return;best.fire=.25;
+  const tx=(k==='b'?1:-1)*(2+Math.random()*10),tz=best.z+(Math.random()*2-1)*6;
+  tracers.push({x0:best.x,z0:best.z,x1:tx,z1:tz,t:0,k});if(tracers.length>TRN)tracers.shift();
+  // treffer: soms valt een vijand
+  if(E.n&&Math.random()<.5){let v=null,vi=-1;for(let t=0;t<10;t++){const i=Math.floor(Math.random()*Math.min(E.n,120));const s=E.cur[i];if(s&&(!v||Math.hypot(s.x-tx,s.z-tz)<Math.hypot(v.x-tx,v.z-tz))){v=s;vi=i}}
+    if(v){fallen.list.push({k:k==='b'?'a':'b',x:v.x,z:v.z,r:Math.random()*6.28,t:0});if(fallen.list.length>MAXF)fallen.list.shift();
+      v.x+=(k==='b'?1:-1)*(10+Math.random()*12)}}}   // vervanger komt van achteren aanlopen
+
+/* ---------- animatie ---------- */
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SC=new THREE.Vector3(1,1,1),EU=new THREE.Euler();
+let last=performance.now(),acc={b:0,a:0};
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  // schoten: koop-agressie laat de stieren vuren, verkoop-agressie de beren; altijd wat achtergrondvuur
+  for(const k of['b','a']){acc[k]+=dt*(1.2+Math.min(40,FIRE[k]*6));FIRE[k]*=Math.pow(.25,dt);while(acc[k]>1){acc[k]-=1;shoot(k)}}
+  for(const k of['b','a']){const A=army[k],[...ms]=A.sol;
+    for(let i=0;i<A.n;i++){const s=A.cur[i],t=A.tgt[i];const dx=t[0]-s.x,dz=t[1]-s.z,d=Math.hypot(dx,dz);
+      const sp=Math.min(d,dt*(d>4?9:3));if(d>.01){s.x+=dx/d*sp;s.z+=dz/d*sp}
+      s.ph+=dt*(d>.3?9:2);s.fire=Math.max(0,s.fire-dt);
+      const bob=d>.3?Math.abs(Math.sin(s.ph))*.15:0;
+      EU.set(s.fire>0?-.15:0,k==='b'?Math.PI/2:-Math.PI/2,0);Q.setFromEuler(EU);
+      V.set(s.x,hgt(s.x,s.z)+bob,s.z);M.compose(V,Q,SC);for(const m of ms)m.setMatrixAt(i,M)}
+    for(const m of ms){m.count=A.n;m.instanceMatrix.needsUpdate=true}
+    const tm=A.tank;A.tanks.forEach((t,i)=>{EU.set(0,k==='b'?0:Math.PI,0);Q.setFromEuler(EU);V.set(t.x,hgt(t.x,t.z),t.z);M.compose(V,Q,new THREE.Vector3(1.15,1.15,1.15));for(const m of tm)m.setMatrixAt(i,M)});
+    for(const m of tm){m.count=A.tanks.length;m.instanceMatrix.needsUpdate=true}}
+  // gesneuvelden (liggen ~25 s)
+  const fl={b:[],a:[]};fallen.list=fallen.list.filter(f=>(f.t+=dt)<25);
+  for(const f of fallen.list)fl[f.k].push(f);
+  for(const k of['b','a']){const ms=fallen[k];fl[k].forEach((f,i)=>{EU.set(-Math.PI/2,f.r,0,'YXZ');Q.setFromEuler(EU);const sink=f.t>22?(f.t-22)*.2:0;V.set(f.x,hgt(f.x,f.z)+.18-sink,f.z);M.compose(V,Q,SC);for(const m of ms)m.setMatrixAt(i,M)});for(const m of ms){m.count=fl[k].length;m.instanceMatrix.needsUpdate=true}}
+  // kogelsporen
+  let n=0;for(let i=tracers.length-1;i>=0;i--){const t=tracers[i];t.t+=dt*3.2;if(t.t>1){tracers.splice(i,1);continue}
+    const a=t.t,b=Math.min(1,a+.18),c=t.k==='b'?[.55,1,.8]:[1,.55,.6];
+    const y0=hgt(t.x0,t.z0)+1,y1=hgt(t.x1,t.z1)+.8;
+    trP.set([t.x0+(t.x1-t.x0)*a,y0+(y1-y0)*a,t.z0+(t.z1-t.z0)*a,t.x0+(t.x1-t.x0)*b,y0+(y1-y0)*b,t.z0+(t.z1-t.z0)*b],n*6);trC.set([...c,...c],n*6);n++}
+  trG.setDrawRange(0,n*2);trG.attributes.position.needsUpdate=true;trG.attributes.color.needsUpdate=true;
+  // paaltjes schuiven mee met de koers
+  for(const p of poles){const tx=xOf(p.p);p.x+=(tx-p.x)*Math.min(1,dt*3);const z=D-2;p.m.position.set(p.x,hgt(p.x,z),z);p.l.position.set(p.x,hgt(p.x,z)+3,z);p.m.visible=p.l.visible=Math.abs(p.x)<=W+1}
+  oc.update();R.render(S,cam);requestAnimationFrame(frame)}
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(w<600){cam.fov=55;cam.updateProjectionMatrix()}}
+addEventListener('resize',size);size();
+
+/* ---------- knoppen ---------- */
+document.querySelectorAll('#rng button').forEach(b=>b.addEventListener('click',()=>{RANGE=+b.dataset.r/100;document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));tick()}));
+function zoom(f){const d=cam.position.clone().sub(oc.target).multiplyScalar(f);if(d.length()>oc.minDistance&&d.length()<oc.maxDistance)cam.position.copy(oc.target).add(d)}
+$('bIn').onclick=()=>zoom(.8);$('bOut').onclick=()=>zoom(1.25);
+$('bRe').onclick=()=>{cam.position.copy(CAM0);oc.target.copy(TGT0)};
+$('bRot').onclick=e=>{oc.autoRotate=!oc.autoRotate;e.currentTarget.classList.toggle('on',oc.autoRotate)};
+$('bFs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+if(qs.get('stream')==='1'){oc.autoRotate=true;$('bRot').classList.add('on')}
+
+/* ---------- lus ---------- */
+let busy=false,fails=0;
+async function tick(){if(busy)return;busy=true;try{const ok=await loadBook();if(ok){fails=0;await loadTrades();layout()}else if(++fails>=2&&!BOOK)msg('Geen live orderboek bereikbaar. Controleer de verbinding; het slagveld probeert het elke 2 seconden opnieuw.')}finally{busy=false}}
+tick();setInterval(tick,2000);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
