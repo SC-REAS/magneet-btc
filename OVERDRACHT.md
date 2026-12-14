@@ -25,6 +25,9 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `event_stats.json` | BTC-beweging rond CPI, banenrapport en Fed-besluiten (agenda-uitleg) |
 | `slagveld3d.html` | 3D-slagveld (three.js r128): orderboek ±0,25–2% als legers, tanks = muren, frontlinie = koers, schoten bij agressieve koop/verkoop; moderne villa's in vijf stijlen; landkeuze (?land=sr|nl|jp|us|br|de|tr|mx, onthouden op het apparaat) met vlag, landschap en herkenningspunt |
 | `val_stats.json` | Wat er gebeurde na 167 harde vallen (≥2,5% in 5 uur, 2x volume, bodem hield 1 uur), Binance 1u, nov 2024 – dec 2026 |
+| `calib.json` | Zelflerend: hoe vaak voorspelde raakkansen echt uitkwamen (per 10%-vak), elk uur bijgewerkt; de pagina stelt alle raakkansen hiermee bij (functie kalib) |
+| `leer_log.json` | Open voorspellingen (nog geen 24 u oud) en nagekeken voorspellingen van de laatste 60 dagen |
+| `tools/leer.js`, `tools/kern.js` | Leerscript: rekent met dezelfde formules als index.html (kern.js leest build/analyse uit index.html), `node tools/leer.js` elk uur, `--opnieuw` bouwt alles opnieuw op uit 60 dagen; vernieuwt ook val_stats.json eens per dag |
 | `OVERDRACHT.md` | Dit bestand |
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)
@@ -66,6 +69,8 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Magneet buiten beeld**: geel label boven of onder in de grafiek met prijs en pijl
 
 - **Rustig scherm** (standaard aan, onthouden op het apparaat): alleen koers, eigen positie, prijsladder (instap, plafond, koers, bodem, magneet), één zin in gewone taal, grafiek met 15m/1u/4u. Knop "Alles tonen" geeft de volledige pagina, knop "🧘 Rustig scherm" terug. Niet in streamweergave
+
+- **Zelflerend** (14 dec 2026): eerste meting over 11.328 eigen voorspellingen (60 dagen) liet zien dat hoge kansen te optimistisch waren (95% → echt 84%, 65% → 57%) en lage te somber (5% → 10%). De pagina toont de bijgestelde kans; regel "🧠 Zelflerend" in het rustige scherm en boven de raakkanslijst
 
 ## Geplande taak
 
