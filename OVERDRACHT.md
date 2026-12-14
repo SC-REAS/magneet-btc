@@ -24,6 +24,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `fed.json` | FedWatch: rente nu, laatste Fed-besluit en kansen volgende vergadering (vak onder Agenda), elk uur bijgewerkt door de nieuwsscan |
 | `event_stats.json` | BTC-beweging rond CPI, banenrapport en Fed-besluiten (agenda-uitleg) |
 | `slagveld3d.html` | 3D-slagveld (three.js r128): orderboek ±0,25–2% als legers, tanks = muren, frontlinie = koers, schoten bij agressieve koop/verkoop; moderne villa's in vijf stijlen; landkeuze (?land=sr|nl|jp|us|br|de|tr|mx, onthouden op het apparaat) met vlag, landschap en herkenningspunt |
+| `val_stats.json` | Wat er gebeurde na 167 harde vallen (≥2,5% in 5 uur, 2x volume, bodem hield 1 uur), Binance 1u, nov 2024 – dec 2026 |
 | `OVERDRACHT.md` | Dit bestand |
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)
@@ -60,6 +61,9 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Mijn positie** (knop bovenin, ook in streamweergave): richting, aankoopprijs, grootte; toont winst/verlies in punten, % en $ na kosten; advies in het signaalblok rekent met je positie (vinkje "ook in streamweergave")
 - **Inkomen**: handmatig boeken, totaal per maand (opgeslagen op het eigen apparaat)
 - **Oefenen met papiergeld**: $1.000, 2x hefboom, 0,1% kosten per kant. Strategieën: "Sweep en EMA-afwijzing" en "Snelle winst bij hoge kans" (drempel 80/90/95%, winst na 10/20/30/50% van de weg). Loopt alleen zolang de pagina open is
+
+- **Blok "Harde val"** (bovenaan het signaalblok, alleen na een val): van/naar, plafond en bodem in gewone taal, kansen uit `val_stats.json` (stap omhoog 38/50/62% terug, begin van de val, toch nog onder de bodem), ✅ als een stap gehaald is; plafond- en bodemlijn op de grafiek
+- **Magneet buiten beeld**: geel label boven of onder in de grafiek met prijs en pijl
 
 ## Geplande taak
 

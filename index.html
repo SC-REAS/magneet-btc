@@ -359,16 +359,49 @@ function draw(){
   if(!document.body.classList.contains('stream')&&sd!=='none'&&ent>pmin&&ent<pmax){g.strokeStyle='#ffd23f';g.setLineDash([6,4]);g.beginPath();g.moveTo(0,y(ent));g.lineTo(cw,y(ent));g.stroke();g.setLineDash([]);g.fillStyle='#ffd23f';g.font='700 11px system-ui';g.fillText('instap '+fmt(ent),6,y(ent)-4)}
   g.strokeStyle='rgba(255,255,255,.7)';g.setLineDash([2,3]);g.beginPath();g.moveTo(0,y(H.P));g.lineTo(cw,y(H.P));g.stroke();g.setLineDash([]);
   tag(H.P,fmt(H.P),'','#22d39a','#06150f');
+  try{const V=valZoek();if(V)[[V.plaf,'plafond','#ffb020'],[V.L,'bodem','#ff4d6a']].forEach(([p,t,col])=>{if(p>pmin&&p<pmax){g.strokeStyle=col;g.lineWidth=1.5;g.setLineDash([8,5]);g.beginPath();g.moveTo(0,y(p));g.lineTo(cw,y(p));g.stroke();g.setLineDash([]);g.lineWidth=1;g.font='700 12px system-ui';const tx=t+' '+fmt(p),tw=g.measureText(tx).width+10;g.fillStyle='rgba(10,7,22,.85)';g.fillRect(2,y(p)-20,tw,16);g.fillStyle=col;g.fillText(tx,7,y(p)-7)}})}catch(e){}
+  if(A.mag&&!(A.mag.p>pmin&&A.mag.p<pmax)){const top=A.mag.p>=pmax,yy=top?14:Hh-14,tx=`🧲 magneet ${fmt(A.mag.p)} ${top?'↑ boven':'↓ onder'} beeld`;g.font='700 12px system-ui';const tw=g.measureText(tx).width+12;g.fillStyle='#ffd23f';g.fillRect(cw-tw-4,yy-10,tw,20);g.fillStyle='#111';g.fillText(tx,cw-tw+2,yy+4)}
   window.__map={s0,E,xw,pmin,pmax,Hh,cw,W,t:H.t,N:H.N};try{drawLines(g)}catch(e){}
 }
 
+
+/* harde val: herkennen op 1u-kaarsen en vergelijken met eerdere vallen (val_stats.json) */
+let VST=null;fetch('val_stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{VST=j;if(data)render()}).catch(()=>{});
+function valZoek(){
+  if(!K1h||!data||!VST)return null;const k=K1h,n=k.length;if(n<40)return null;
+  const h=k.map(x=>+x[2]),l=k.map(x=>+x[3]),c=k.map(x=>+x[4]),v=k.map(x=>+x[5]),off=data.H.P-c[n-1];
+  let lo=n-24;for(let i=n-24;i<n;i++)if(l[i]<l[lo])lo=i;if(lo<30)return null;
+  let H=0,hi=lo;for(let i=lo-5;i<=lo;i++)if(h[i]>H){H=h[i];hi=i}
+  const L=l[lo],drop=(H-L)/H*100;if(drop<VST.drempel)return null;
+  let avg=0;for(let i=lo-28;i<lo-4;i++)avg+=v[i]/24;if(Math.max(v[lo-1],v[lo])<2*avg)return null;
+  let since=-Infinity;for(let i=lo+1;i<n;i++)since=Math.max(since,h[i]);if(since>=H)return null;
+  const D=H-L,lv=VST.terug.map(t=>({p:L+t.f*D+off,k:t.k,ok:since>=L+t.f*D}));
+  const plaf=(lv.find(x=>!x.ok)||{p:H+off}).p;
+  return{H:H+off,L:L+off,drop,bezig:lo===n-1,t0:+k[hi][0],t1:+k[lo][0],lv,plaf,since:since+off}}
+function valBlok(){
+  const V=valZoek();if(!V)return'';const tm=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  const sd=$('side').value,ent=num($('ent').value);
+  const rij=(txt,p,k,ok)=>`<div class="h" style="margin:5px 0"><span>${ok?'✅':'⬜'} ${txt} <b class="num">${fmt(p)}</b></span><b class="num">${k} van 100</b></div>`;
+  let h=`<div class="adv" style="border:2px solid #ff4d6a;background:rgba(255,77,106,.08)"><div class="a">⚡ Harde val: van ${fmt(V.H)} naar ${fmt(V.L)} (−${V.drop.toFixed(1).replace('.',',')}%)</div>
+  <div class="mute">Tussen ${tm(V.t0)} en ${tm(V.t1+36e5)} · ${V.bezig?'de val is nog bezig':'de bodem houdt nu stand'}</div>
+  <div style="margin-top:8px"><b>Wat gebeurde er vroeger na zo'n val?</b> <span class="mute">(${VST.n} keer in 2 jaar)</span></div>`;
+  h+=rij('Kleine stap omhoog naar',V.lv[0].p,V.lv[0].k,V.lv[0].ok)+rij('Verder omhoog naar',V.lv[1].p,V.lv[1].k,V.lv[1].ok)+rij('Nog verder naar',V.lv[2].p,V.lv[2].k,V.lv[2].ok);
+  h+=rij('Helemaal terug naar het begin',V.H,VST.startval,false);
+  h+=`<div class="h" style="margin:5px 0;color:var(--red)"><span>⚠️ Toch nog <b>onder de bodem</b> <b class="num">${fmt(V.L)}</b></span><b class="num">${VST.nieuweBodem} van 100</b></div>
+  <div class="mute">Omhoog: binnen 6 uur na de bodem. Begin en onder de bodem: binnen 24 uur (meestal na ±${VST.urenTotNieuweBodem} uur).</div>
+  <div style="margin-top:8px;font-size:16px"><b>Plafond nu: ${fmt(V.plaf)}</b> · <b>Bodem: ${fmt(V.L)}</b></div>
+  <ul class="pers" style="margin-top:6px">`;
+  h+=V.bezig?`<li>De val is nog bezig. Wacht tot een uur-kaars sluit zonder nieuwe bodem.</li>`:`<li>Een kleine stap omhoog is normaal. Maar ${Math.round(VST.nieuweBodem/10)} van de 10 keer kwam er later toch nog een lagere bodem.</li><li>Breekt de koers door ${fmt(V.plaf)}? Dan is de volgende stap waarschijnlijker. Valt hij onder ${fmt(V.L)}? Dan gaat de val meestal verder.</li>`;
+  if(sd==='long'&&ent>0&&ent>V.H)h+=`<li>Jouw instap ${fmt(ent)} ligt boven het begin van de val. Daar kwam de koers maar ${VST.startval} van de 100 keer binnen 24 uur terug.</li>`;
+  else if(sd==='long'&&ent>0)h+=`<li>Jouw instap ${fmt(ent)} ligt binnen de val. Let goed op de bodem ${fmt(V.L)}.</li>`;
+  return h+`</ul><div class="mute">Geen advies. Dit is wat er vroeger gebeurde, niet wat zeker gaat gebeuren.</div></div>`}
 
 function eta(A,p){const d=Math.abs(Math.log(p/A.P)),t=24*Math.pow(d/(1.15*A.sig),2);return t<1?Math.max(5,Math.round(t*60/5)*5)+' min':t<48?(t<10?t.toFixed(1).replace('.',','):Math.round(t))+' uur':Math.round(t/24)+' dagen'}
 function advies(A,sd,ent){
   const P=A.P,dn=A.dn.slice().sort((x,y)=>y.p-x.p),near=dn[0],emaTop=Math.max(A.E7,A.E14),k=near?Math.round(A.raakV(P,near.p)*100):0;
   const upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0],ku=upZ?Math.round(A.raakV(P,upZ.p)*100):0;
   const first=(near&&(!upZ||k>ku||(k===ku&&near.sc>=upZ.sc)))?{d:'omlaag',z:near,k}:{d:'omhoog',z:upZ,k:ku};
-  const L=[];let kop=`Eerst verwacht: ${first.d} naar ${fmt(first.z.p)} (${first.k}%)`;
+  const L=[];let kop=first.z?`Eerst verwacht: ${first.d} naar ${fmt(first.z.p)} (${first.k}%)`:'Geen magneet in de buurt: de zones zijn net geraakt';
   const r=x=>Math.round(x/10)*10;
   if(sd==='short'&&ent>0){const pl=pct(ent,P);
     if(P>emaTop&&A.R6>55){kop='Let op: koers boven de EMA\'s, je short loopt risico';L.push(`Sluit de short, of zet de stop strak op ${fmt(r(Math.max(P,emaTop)*1.004))}`)}
@@ -395,7 +428,7 @@ function advies(A,sd,ent){
       ['  Stop long','onder de lont',r(near.p*.994)],['  Winst 1 (50%)','verkopen · weerstand EMA',tL1],['  Winst 2 (50%)','verkopen · magneet boven',tL2],
       ['VERKOOP (short)',P<emaTop?'Bij terugtik onder EMA7/14, trend omlaag':'Niet: koers boven EMA\'s',r(emaTop*.998)],['  Stop short','boven EMA14',r(emaTop*1.006)],['  Winst short','kopen · magneet onder',r(near.p*1.002)]]}
   const ph=plan.length?`<div class="plan pers">${plan.map(p=>`<span class="t">${p[0]}</span><span class="t">${p[1]}</span><b class="num">${fmt(p[2])}</b>`).join('')}</div>`:'';
-  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+lezing(data&&data.H);try{$('adv').insertAdjacentHTML('afterbegin',watNu(A,sd,ent)+plannen(A))}catch(e){}
+  $('adv').innerHTML=`<div class="adv"><div class="mute">Signaal volgens vaste regels · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><div class="a">${kop}</div>${ph}<ul class="pers">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+lezing(data&&data.H);try{$('adv').insertAdjacentHTML('afterbegin',watNu(A,sd,ent)+plannen(A))}catch(e){}try{$('adv').insertAdjacentHTML('afterbegin',valBlok())}catch(e){}
 }
 
 function render(){

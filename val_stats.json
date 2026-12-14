@@ -1,0 +1,25 @@
+{
+ "bron": "Binance BTCUSDT 1u-kaarsen",
+ "van": "2024-11-25",
+ "tot": "2026-12-14",
+ "regel": "val van minstens 2,5% binnen 5 uur, met minstens 2x normaal volume, en de bodem hield 1 uur stand",
+ "n": 167,
+ "terug": [
+  {
+   "f": 0.382,
+   "k": 75
+  },
+  {
+   "f": 0.5,
+   "k": 59
+  },
+  {
+   "f": 0.618,
+   "k": 45
+  }
+ ],
+ "startval": 34,
+ "nieuweBodem": 63,
+ "urenTotNieuweBodem": 5,
+ "drempel": 2.5
+}
