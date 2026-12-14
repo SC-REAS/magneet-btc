@@ -1,9 +1,16 @@
 {
- "updated": "2026-12-14T13:44:39Z",
+ "updated": "2026-12-14T14:39:36Z",
  "items": [
   {
+   "t": "2026-12-14T13:41:00Z",
+   "titel": "Fed-lid Musalem (CNBC): nog 'een paar' renteverhogingen nodig tot het voorjaar; kerninflatie ~3,5% en breed",
+   "impact": "middel",
+   "bron": "Newsquawk",
+   "url": "https://www.newsquawk.com/headlines/feds-musalem-2028-voter-hawk-says-the-economy-is-strong-and-the-labour-market-is-balanced-talking-on-cnbc"
+  },
+  {
    "t": "2026-12-14T13:12:00Z",
-   "titel": "Strategy kocht vorige week slechts 500 BTC ($23,8 mln, gem. $47.590); bezit nu 853.500 BTC, ~38% onder kostprijs",
+   "titel": "Strategy kocht vorige week maar 500 BTC ($23,8 mln, gem. $47.590); bezit 853.500 BTC, ~38% onder kostprijs",
    "impact": "middel",
    "bron": "SEC (8-K Strategy)",
    "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526495265/mstr-20261214.htm"
@@ -28,13 +35,6 @@
    "impact": "middel",
    "bron": "Oninvest",
    "url": "https://en.oninvest.com/article/morning-in-new-york-miami-seeks-consensus-the-strait-of-hormuz-seeks-safe-passage"
-  },
-  {
-   "t": "2026-12-14T09:26:00Z",
-   "titel": "Europese beurzen licht hoger, olie herstelt van 4-maandslaag; IEA verlaagt olieoverschot; ECB/BoE verhogen do",
-   "impact": "middel",
-   "bron": "Euronews",
-   "url": "https://www.euronews.com/2026/12/14/european-stocks-edge-higher-as-oil-rebounds-from-four-month-lows"
   },
   {
    "t": "2026-12-14T09:14:00Z",
