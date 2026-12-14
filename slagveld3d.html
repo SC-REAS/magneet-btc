@@ -16,6 +16,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #leg{left:10px;top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:600}
 #leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 #leg a{color:var(--mute);text-decoration:none;font-weight:400}
+#land{background:#1d1740;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:34px;padding:2px 6px;font:inherit;font-size:13px;cursor:pointer}
 #st{right:10px;top:10px;width:290px}
 #st .p{font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 #st .r{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;margin-top:3px}
@@ -35,7 +36,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><a href="./" title="Terug naar Magneet BTC Live">← Magneet BTC</a></div>
+<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><select id="land" title="Kies een land" aria-label="Land"></select><a href="./" title="Terug naar Magneet BTC Live">← Magneet BTC</a></div>
 <div class="hud" id="st">
   <div class="m" id="src">Orderboek laden…</div>
   <div class="p" id="px">–</div>
@@ -100,19 +101,21 @@ const hgt=(x,z)=>hill(x,z)*(.35+.65*Math.min(1,Math.abs(x)/18));   // vlakker bi
 // terrein
 const STR=[-19,19];   // twee woonstraten dwars over het slagveld
 const tg=new THREE.PlaneGeometry(W*2+80,D*2+70,170,110);tg.rotateX(-Math.PI/2);
-{const p=tg.attributes.position,col=[],c=new THREE.Color(),g1=new THREE.Color(0x5b8f36),g2=new THREE.Color(0x3d6b2a),o1=new THREE.Color(0x9a7d36),o2=new THREE.Color(0x6a5a28),rd=new THREE.Color(0xcdb77c);
- for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=hgt(x,z);p.setY(i,y);
+{const p=tg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hgt(p.getX(i),p.getZ(i)));tg.computeVertexNormals()}
+function paint(L){const p=tg.attributes.position,col=[],c=new THREE.Color(),g1=new THREE.Color(L.g1),g2=new THREE.Color(L.g2),o1=new THREE.Color(L.o1),o2=new THREE.Color(L.o2),rd=new THREE.Color(0xcdb77c),st=new THREE.Color(0x8d8c86),rand=new THREE.Color(0x2b2440);
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);
   const s=.5+.5*Math.sin(x*.9+z*.15);                                 // akkerstrepen
   if(x<0)c.copy(g2).lerp(g1,.35+.4*s*Math.min(1,-x/30));else c.copy(o2).lerp(o1,.3+.5*s);
   const f=Math.abs(x);if(f<2.2)c.lerp(rd,.75*(1-f/2.2));               // weg op de frontlinie
-  for(const zs of STR){const dz=Math.abs(z-zs);if(dz<1.7)c.lerp(new THREE.Color(0x8d8c86),.9*(1-Math.max(0,dz-1.1)/.6))} // woonstraten
-  const e=Math.max(0,(Math.abs(x)-W)/30);c.lerp(new THREE.Color(0x2b2440),Math.min(.8,e)); // randen donker
+  for(const zs of STR){const dz=Math.abs(z-zs);if(dz<1.7)c.lerp(st,.9*(1-Math.max(0,dz-1.1)/.6))} // woonstraten
+  const e=Math.max(0,(Math.abs(x)-W)/30);c.lerp(rand,Math.min(.8,e)); // randen donker
   col.push(c.r,c.g,c.b)}
- tg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));tg.computeVertexNormals()}
+ tg.setAttribute('color',new THREE.Float32BufferAttribute(col,3))}
+paint({g1:0x5b8f36,g2:0x3d6b2a,o1:0x9a7d36,o2:0x6a5a28});
 const ground=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true}));ground.receiveShadow=true;S.add(ground);
 
 // meer, huizen, bomen (decor)
-{const lake=new THREE.Mesh(new THREE.CircleGeometry(7,32),new THREE.MeshLambertMaterial({color:0x2f7fd0}));lake.rotation.x=-Math.PI/2;lake.scale.set(1.4,.7,1);lake.position.set(18,hgt(18,-D+6)+.15,-D+6);S.add(lake);
+{
  // moderne villa's in verkavelingsstijl: vrijstaand op eigen kavel, vijf stijlen door elkaar, wisselende rooilijn
  const MAT=(c,o={})=>new THREE.MeshPhongMaterial(Object.assign({color:c,shininess:8},o));
  const wit=MAT(0xffffff,{emissive:0x3a3a36}),wit2=MAT(0xf1ede4,{emissive:0x2e2c28}),antr=MAT(0x3a3d42),hout=MAT(0xb07a48,{emissive:0x1e1208}),
@@ -162,15 +165,113 @@ const ground=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true}
    const g=new THREE.Group();kavel(g,(n*3+(zij>0?1:0)+(zs>0?2:0))%5,p);n++;
    const rooi=1.7+2.2+(p%2?1.1:0);                                                  // wisselende rooilijn
    const z=zs+zij*rooi;g.position.set(x,hgt(x,z+zij*2.5)-.12,z);g.rotation.y=zij>0?0:Math.PI;g.scale.setScalar(.8);S.add(g)}
- const tr=new THREE.ConeGeometry(1.1,4,6),tm=new THREE.MeshLambertMaterial({color:0x1f5a36}),N=170,trees=new THREE.InstancedMesh(tr,tm,N),m=new THREE.Matrix4();
- for(let i=0;i<N;i++){const side=i%3,x=side===0?(rnd(i+200)*2-1)*(W+30):(side===1?-1:1)*(W+8+rnd(i+300)*25),z=side===0?-D-6-rnd(i+400)*20:(rnd(i+500)*2-1)*(D+10);const s=.7+rnd(i+600)*.8;m.compose(new THREE.Vector3(x,hgt(x,z)+2*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s,s));trees.setMatrixAt(i,m)}
- trees.castShadow=true;S.add(trees)}
+}
 
-// spandoeken
-function banner(txt,bg,fg){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,512,128);x.fillStyle=fg;x.font='900 72px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,68);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));s.scale.set(14,3.5,1);return s}
-const bnB=banner('STIEREN','#22d39a','#0a2a1e');bnB.position.set(-W*.6,10,-D+4);S.add(bnB);
-const bnA=banner('BEREN','#ff4d6a','#2a0a10');bnA.position.set(W*.6,10,-D+4);S.add(bnA);
+/* ---------- landen: vlag, landschap en herkenningspunt (voor de fun) ---------- */
+function ster(x,cx,cy,r,col){x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fill()}
+function hband(x,w,h,cols,parts){let y=0;const t=parts.reduce((a,b)=>a+b,0);cols.forEach((c,i)=>{const hh=h*parts[i]/t;x.fillStyle=c;x.fillRect(0,y,w,hh+1);y+=hh})}
+function vband(x,w,h,cols){cols.forEach((c,i)=>{x.fillStyle=c;x.fillRect(w*i/cols.length,0,w/cols.length+1,h)})}
+const VLAG={
+ sr:(x,w,h)=>{hband(x,w,h,['#377e3f','#fff','#b40a2d','#fff','#377e3f'],[2,1,4,1,2]);ster(x,w/2,h/2,h*.2,'#ecc81d')},
+ nl:(x,w,h)=>hband(x,w,h,['#ae1c28','#fff','#21468b'],[1,1,1]),
+ jp:(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#bc002d';x.beginPath();x.arc(w/2,h/2,h*.3,0,7);x.fill()},
+ us:(x,w,h)=>{for(let i=0;i<13;i++){x.fillStyle=i%2?'#fff':'#b22234';x.fillRect(0,h*i/13,w,h/13+1)}x.fillStyle='#3c3b6e';x.fillRect(0,0,w*.4,h*7/13);
+   x.fillStyle='#fff';for(let r=0;r<5;r++)for(let c=0;c<6;c++){x.beginPath();x.arc(w*.4*(c+.5)/6,h*7/13*(r+.5)/5,h*.022,0,7);x.fill()}},
+ br:(x,w,h)=>{x.fillStyle='#009c3b';x.fillRect(0,0,w,h);x.fillStyle='#ffdf00';x.beginPath();x.moveTo(w*.08,h/2);x.lineTo(w/2,h*.08);x.lineTo(w*.92,h/2);x.lineTo(w/2,h*.92);x.fill();
+   x.fillStyle='#002776';x.beginPath();x.arc(w/2,h/2,h*.25,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=h*.045;x.beginPath();x.arc(w/2,h*1.05,h*.6,-2.1,-1.05);x.stroke()},
+ de:(x,w,h)=>hband(x,w,h,['#000','#dd0000','#ffce00'],[1,1,1]),
+ tr:(x,w,h)=>{x.fillStyle='#e30a17';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.beginPath();x.arc(w*.38,h/2,h*.25,0,7);x.fill();x.fillStyle='#e30a17';x.beginPath();x.arc(w*.42,h/2,h*.2,0,7);x.fill();
+   x.save();x.translate(w*.56,h/2);x.rotate(-.3);ster(x,0,0,h*.12,'#fff');x.restore()},
+ mx:(x,w,h)=>{vband(x,w,h,['#006847','#fff','#ce1126']);x.fillStyle='#8c6a2f';x.beginPath();x.arc(w/2,h/2,h*.13,0,7);x.fill();x.fillStyle='#3e7a3a';x.fillRect(w/2-h*.12,h*.6,h*.24,h*.04)},
+};
+const LANDEN={
+ sr:{naam:'Suriname',em:'🇸🇷',g1:0x4f9a3a,g2:0x2f6b2a,o1:0x9a7b3a,o2:0x6a5326,meer:0x7a6a45,bomen:['palm','loof','palm']},
+ nl:{naam:'Nederland',em:'🇳🇱',g1:0x6fae48,g2:0x47803a,o1:0x8f9a48,o2:0x5f6e34,meer:0x3f7fb8,bomen:['loof','loof','den']},
+ jp:{naam:'Japan',em:'🇯🇵',g1:0x6aa84a,g2:0x3f7838,o1:0x9a8a4a,o2:0x6a6132,meer:0x3a78a8,bomen:['sakura','den','sakura']},
+ us:{naam:'Verenigde Staten',em:'🇺🇸',g1:0x6a9a3c,g2:0x4a742e,o1:0xc29a5a,o2:0x9a6e3c,meer:0x3a7ab0,bomen:['loof','den','loof']},
+ br:{naam:'Brazilië',em:'🇧🇷',g1:0x4fa23c,g2:0x2e7230,o1:0xa8843c,o2:0x7a5a28,meer:0x2e8fb0,bomen:['palm','loof','palm']},
+ de:{naam:'Duitsland',em:'🇩🇪',g1:0x5e9a40,g2:0x3c6e30,o1:0xa0904a,o2:0x6e6232,meer:0x3a6e98,bomen:['den','den','loof']},
+ tr:{naam:'Turkije',em:'🇹🇷',g1:0x8aa04a,g2:0x627a34,o1:0xc0a066,o2:0x96744a,meer:0x3a8ab0,bomen:['loof','den','loof']},
+ mx:{naam:'Mexico',em:'🇲🇽',g1:0x7a9a40,g2:0x56722e,o1:0xc8965a,o2:0x9a6a3a,meer:0x3a8aa8,bomen:['cactus','loof','cactus']},
+};
+const LM=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+const BOOM={
+ den:   [[new THREE.ConeGeometry(1.1,4,6),LM(0x1f5a36),2]],
+ loof:  [[new THREE.CylinderGeometry(.18,.25,1.8,6),LM(0x6b4a2e),.9],[new THREE.IcosahedronGeometry(1.5,1),LM(0x3f7f3a),2.7]],
+ palm:  [[new THREE.CylinderGeometry(.12,.22,4.4,6),LM(0x8a6a44),2.2],[new THREE.ConeGeometry(2,.9,7),LM(0x3a8f3a),4.45],[new THREE.ConeGeometry(1.2,.8,7).rotateX(Math.PI),LM(0x2f7a30),4.1]],
+ sakura:[[new THREE.CylinderGeometry(.16,.24,1.6,6),LM(0x5a3a2e),.8],[new THREE.IcosahedronGeometry(1.6,1),LM(0xf3a9c6),2.6]],
+ cactus:[[new THREE.BoxGeometry(.5,3.2,.5),LM(0x3f7d3a),1.6],[new THREE.BoxGeometry(1.8,.4,.4),LM(0x3f7d3a),1.7],[new THREE.BoxGeometry(.4,1,.4).translate(.75,.6,0),LM(0x3f7d3a),1.7],[new THREE.BoxGeometry(.4,1,.4).translate(-.75,.4,0),LM(0x3f7d3a),1.7]],
+};
+function vlagTex(code,w=192,h=128){const c=document.createElement('canvas');c.width=w;c.height=h;VLAG[code](c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+let LG=null,LAND='sr',bnB=null,bnA=null;
+function banner(txt,bg,fg,code){const c=document.createElement('canvas');c.width=640;c.height=128;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,640,128);
+ x.save();x.translate(14,14);VLAG[code](x,150,100);x.restore();x.strokeStyle='rgba(0,0,0,.25)';x.strokeRect(14,14,150,100);
+ x.fillStyle=fg;x.font='900 70px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,404,68);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));s.scale.set(17.5,3.5,1);return s}
+function add(g,geo,mat,x,y,z,sh=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=sh;m.receiveShadow=true;g.add(m);return m}
+function vlaggenmast(g,code,x,z,anim){const y=hgt(x,z);add(g,new THREE.CylinderGeometry(.08,.1,7,6),LM(0xdddddd),x,y+3.5,z);
+ const geo=new THREE.PlaneGeometry(3,2,12,1);geo.translate(1.5,0,0);const v=add(g,geo,new THREE.MeshLambertMaterial({map:vlagTex(code),side:THREE.DoubleSide}),x,y+6,z,false);
+ const p=geo.attributes.position,x0=Float32Array.from({length:p.count},(_,i)=>p.getX(i));
+ anim.push((dt,t)=>{for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(x0[i]*2.2-t*4+x*.1)*.18*x0[i]/3);p.needsUpdate=true})}
+function kenmerk(g,code,anim){
+ const B=-D-12;
+ if(code==='sr'){ // grote kankantri en een korjaal op de rivier
+  add(g,new THREE.CylinderGeometry(1,1.8,11,10),LM(0x7a6450),-34,hgt(-34,B-4)+5.5,B-4);const k=add(g,new THREE.SphereGeometry(8,16,10),LM(0x3d7f36),-34,hgt(-34,B-4)+13,B-4);k.scale.set(1,.45,1);
+  const kor=add(g,new THREE.BoxGeometry(5,.5,.9),LM(0x5a3a22),18,hgt(18,-D+6)+.3,-D+6);anim.push((dt,t)=>{kor.position.x=18+Math.sin(t*.25)*5;kor.rotation.z=Math.sin(t*1.3)*.05})}
+ if(code==='nl'){ // molens en een tulpenveld
+  for(const[x,z]of[[-44,B-2],[0,B-10],[44,B-2]]){const y=hgt(x,z);add(g,new THREE.CylinderGeometry(1.3,2.1,8,8),LM(0x4a3a2c),x,y+4,z);add(g,new THREE.ConeGeometry(1.7,2.2,8),LM(0x2f3b2a),x,y+9.1,z);
+   const wiek=new THREE.Group();for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.6,7.5,.1),LM(0xf2efe6));b.position.y=3.8;const a=new THREE.Group();a.rotation.z=i*Math.PI/2;a.add(b);wiek.add(a)}
+   wiek.position.set(x,y+8,z+2.1);g.add(wiek);anim.push(dt=>{wiek.rotation.z+=dt*.8})}
+  const N=900,tul=new THREE.InstancedMesh(new THREE.BoxGeometry(.35,.6,.35),LM(0xffffff),N),m=new THREE.Matrix4(),c=new THREE.Color(),kl=[0xe3262f,0xf6c11a,0xf06aa0,0xf08a1a,0xffffff];
+  for(let i=0;i<N;i++){const r=Math.floor(i/90),x=-62+(i%90)*.55,z=-D-3-r*1.2;m.makeTranslation(x,hgt(x,z)+.3,z);tul.setMatrixAt(i,m);tul.setColorAt(i,c.set(kl[r%5]))}g.add(tul)}
+ if(code==='jp'){ // Fuji en een torii
+  add(g,new THREE.ConeGeometry(48,34,40),LM(0x5d6c8c),14,15,-D-72,false);add(g,new THREE.ConeGeometry(15,10.6,40),LM(0xf4f6fa),14,26.7,-D-72,false);
+  const r=LM(0xd8352a),y=hgt(0,B);for(const x of[-3,3])add(g,new THREE.CylinderGeometry(.35,.4,7,10),r,x,y+3.5,B);add(g,new THREE.BoxGeometry(9.5,.6,.8),LM(0x222222),0,y+7.2,B);add(g,new THREE.BoxGeometry(8,.45,.6),r,0,y+5.8,B)}
+ if(code==='us'){ // rode schuur en watertoren
+  const x=-30,z=B,y=hgt(x,z);add(g,new THREE.BoxGeometry(8,5,6),LM(0xa8322a),x,y+2.5,z);const sh=new THREE.Shape();sh.moveTo(-3.3,0);sh.lineTo(3.3,0);sh.lineTo(0,3);sh.lineTo(-3.3,0);
+  const dk=new THREE.ExtrudeGeometry(sh,{depth:8.4,bevelEnabled:false});dk.rotateY(-Math.PI/2);dk.translate(4.2,0,0);add(g,dk,LM(0x5a5a5a),x,y+5,z);add(g,new THREE.BoxGeometry(2.6,3.4,.1),LM(0xffffff),x,y+1.7,z+3.05);
+  const wx=28,wz=B-6,wy=hgt(wx,wz);for(const[a,b]of[[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]])add(g,new THREE.CylinderGeometry(.15,.15,10,6),LM(0x9aa0a6),wx+a,wy+5,wz+b);
+  add(g,new THREE.CylinderGeometry(3.2,3.2,4,16),LM(0xc9d0d6),wx,wy+12,wz);add(g,new THREE.ConeGeometry(3.4,1.6,16),LM(0x9aa0a6),wx,wy+14.8,wz)}
+ if(code==='br'){ // Suikerbroodberg aan het water
+  for(const[x,z,r,h]of[[34,-D-34,9,2.6],[54,-D-26,6,1.9]]){const m=add(g,new THREE.SphereGeometry(r,20,14),LM(0x6b6a55),x,0,z,false);m.scale.set(.75,h,.8);
+   const t=add(g,new THREE.SphereGeometry(r*.78,16,10,0,6.3,0,1.2),LM(0x3f7f36),x,r*h*.72,z,false);t.scale.set(.78,.55,.8)}
+  add(g,new THREE.PlaneGeometry(90,40).rotateX(-Math.PI/2),LM(0x2e8fb0),40,.2,-D-30,false)}
+ if(code==='de'){ // burcht met torens
+  const x=-24,z=B-2,y=hgt(x,z);add(g,new THREE.BoxGeometry(14,5,1.6),LM(0x9a958a),x,y+2.5,z);
+  for(const[dx,h]of[[-7,9],[7,9],[0,13]]){add(g,new THREE.CylinderGeometry(1.6,1.8,h,12),LM(0xb0aa9c),x+dx,y+h/2,z);add(g,new THREE.ConeGeometry(2.2,3.5,12),LM(0x3a4a6a),x+dx,y+h+1.75,z)}}
+ if(code==='tr'){ // luchtballonnen
+  const kl=[0xe8452c,0xf2b02a,0x2f8fd8,0x8a3fc8,0x2fbf7a,0xf06a9a];
+  for(let i=0;i<9;i++){const b=new THREE.Group(),c=LM(kl[i%6]);const bol=new THREE.Mesh(new THREE.SphereGeometry(2.4,16,12),c);bol.scale.set(1,1.2,1);b.add(bol);
+   const k=new THREE.Mesh(new THREE.BoxGeometry(.9,.7,.9),LM(0x6b4a2e));k.position.y=-3.8;b.add(k);const x=-60+i*15+rnd(i)*6,z=-D-8-rnd(i+3)*30,y0=16+rnd(i+7)*14;b.position.set(x,y0,z);g.add(b);
+   anim.push((dt,t)=>{b.position.y=y0+Math.sin(t*.4+i)*1.5;b.position.x+=dt*.6;if(b.position.x>W+40)b.position.x=-W-40})}}
+ if(code==='mx'){ // trappiramide
+  const x=-22,z=B-4,y=hgt(x,z);for(let i=0;i<6;i++)add(g,new THREE.BoxGeometry(18-i*2.8,1.8,18-i*2.8),LM(0xb49a6a),x,y+.9+i*1.8,z);add(g,new THREE.BoxGeometry(2.6,2.4,2.6),LM(0x8a6e44),x,y+12,z);
+  add(g,new THREE.BoxGeometry(2.4,10.8,7),LM(0xa48a5a),x,y+5,z+8)}
+}
+function setLand(code){
+ if(!LANDEN[code])code='sr';LAND=code;const L=LANDEN[code];
+ try{localStorage.setItem('sv3land',code)}catch(e){}
+ const sel=document.getElementById('land');if(sel)sel.value=code;
+ paint(L);
+ if(LG){S.remove(LG);LG.traverse(o=>{if(o.geometry&&!Object.values(BOOM).some(a=>a.some(p=>p[0]===o.geometry)))o.geometry.dispose()})}
+ LG=new THREE.Group();const anim=[];LG.userData.anim=anim;S.add(LG);
+ // meer / rivier
+ const lake=new THREE.Mesh(new THREE.CircleGeometry(7,32),new THREE.MeshLambertMaterial({color:L.meer}));lake.rotation.x=-Math.PI/2;lake.scale.set(code==='sr'?2.4:1.4,.7,1);lake.position.set(18,hgt(18,-D+6)+.15,-D+6);LG.add(lake);
+ // bomen per land
+ const N=180,m=new THREE.Matrix4(),q=new THREE.Quaternion(),soort=L.bomen;
+ const per={};for(let i=0;i<N;i++){const t=soort[i%soort.length];(per[t]=per[t]||[]).push(i)}
+ for(const t in per){const idx=per[t];for(const[geo,mat,yo]of BOOM[t]){const im=new THREE.InstancedMesh(geo,mat,idx.length);im.castShadow=true;
+   idx.forEach((i,k)=>{const side=i%3,x=side===0?(rnd(i+200)*2-1)*(W+30):(side===1?-1:1)*(W+8+rnd(i+300)*25),z=side===0?-D-6-rnd(i+400)*20:(rnd(i+500)*2-1)*(D+10),sc=.7+rnd(i+600)*.8;
+     q.setFromAxisAngle(new THREE.Vector3(0,1,0),rnd(i+700)*6.28);m.compose(new THREE.Vector3(x,hgt(x,z)+yo*sc,z),q,new THREE.Vector3(sc,sc,sc));im.setMatrixAt(k,m)});LG.add(im)}}
+ kenmerk(LG,code,anim);
+ // vlaggenmasten bij de straten en het hoofdkwartier
+ for(const[x,z]of[[-8,STR[0]-3],[8,STR[0]-3],[-8,STR[1]+3],[8,STR[1]+3],[-W+4,0],[W-4,0]])vlaggenmast(LG,code,x,z,anim);
+ // spandoeken met vlag
+ if(bnB){S.remove(bnB);S.remove(bnA)}
+ bnB=banner('STIEREN','#22d39a','#0a2a1e',code);bnB.position.set(-W*.6,10,-D+4);S.add(bnB);
+ bnA=banner('BEREN','#ff4d6a','#2a0a10',code);bnA.position.set(W*.6,10,-D+4);S.add(bnA);
+ document.title='Slagveld 3D '+L.em+' '+L.naam+' – Magneet BTC'}
+{let c=qs.get('land');if(!c)try{c=localStorage.getItem('sv3land')}catch(e){}const sel=document.getElementById('land');sel.innerHTML=Object.entries(LANDEN).map(([k,L])=>`<option value="${k}">${L.em} ${L.naam}</option>`).join('');sel.addEventListener('change',()=>setLand(sel.value));setLand(c||'sr')}
 
 /* ---------- eenheden ---------- */
 function soldierMeshes(color){
@@ -312,6 +413,7 @@ function frame(now){
   trG.setDrawRange(0,n*2);trG.attributes.position.needsUpdate=true;trG.attributes.color.needsUpdate=true;
   // paaltjes schuiven mee met de koers
   for(const p of poles){const tx=xOf(p.p);p.x+=(tx-p.x)*Math.min(1,dt*3);const z=D-2;p.m.position.set(p.x,hgt(p.x,z),z);p.l.position.set(p.x,hgt(p.x,z)+3,z);p.m.visible=p.l.visible=Math.abs(p.x)<=W+1}
+  if(LG)for(const fn of LG.userData.anim)fn(dt,now/1000);
   oc.update();R.render(S,cam);requestAnimationFrame(frame)}
 
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(w<600){cam.fov=55;cam.updateProjectionMatrix()}}
