@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T06:45:07Z",
+ "updated": "2026-12-14T07:45:16Z",
  "items": [
+  {
+   "t": "2026-12-14T07:16:00Z",
+   "titel": "Week vol renteverhogingen: ECB (naar 2,75%) en BoE donderdag, BoJ vrijdag (naar 1,5%); Azië herstelt licht",
+   "impact": "middel",
+   "bron": "FXStreet",
+   "url": "https://www.fxstreet.com/analysis/relief-rally-in-asia-as-central-banks-take-centre-stage-this-week-202612140716"
+  },
   {
    "t": "2026-12-14T05:35:00Z",
    "titel": "Iran (IRGC) claimt aanval op VS-dronecentrum op Kuwaitse luchtmachtbasis Ali Al Salem; Kuwait weert drones af",
@@ -21,13 +28,6 @@
    "impact": "middel",
    "bron": "Reuters via Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/currencies/articles/dollar-firms-traders-await-slew-012651797.html"
-  },
-  {
-   "t": "2026-12-14T00:57:00Z",
-   "titel": "Japanse Tankan op hoogste stand sinds 1991; BoJ-renteverhoging naar 1,5% vrijdag verwacht, yen rond 161,4",
-   "impact": "middel",
-   "bron": "investingLive",
-   "url": "https://investinglive.com/stock-market-update/nikkei-jumps-2-on-tankan-and-chip-rebound-as-oil-shrugs-off-rival-hormuz-mine-claims/"
   },
   {
    "t": "2026-12-14T00:54:00Z",
