@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-14T00:50:00Z",
+ "updated": "2026-12-14T01:44:47Z",
  "items": [
+  {
+   "t": "2026-12-14T00:57:00Z",
+   "titel": "Japanse Tankan op hoogste stand sinds 1991; BoJ-renteverhoging naar 1,5% vrijdag verwacht, yen rond 161,4",
+   "impact": "middel",
+   "bron": "investingLive",
+   "url": "https://investinglive.com/stock-market-update/nikkei-jumps-2-on-tankan-and-chip-rebound-as-oil-shrugs-off-rival-hormuz-mine-claims/"
+  },
+  {
+   "t": "2026-12-14T00:42:00Z",
+   "titel": "Azië-beurzen veren op; ECB, BoE en BoJ deze week verwacht te verhogen, dollar nabij 21-maandshoogte",
+   "impact": "middel",
+   "bron": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-stocks-bounce-eyes-central-004224000.html"
+  },
   {
    "t": "2026-12-13T23:50:00Z",
    "titel": "Bitcoin maandagochtend (Azië) rond $47.900, nog onder $50.000; angstindex op 7, mijnwinst op dieptepunt",
@@ -14,13 +28,6 @@
    "impact": "middel",
    "bron": "The Jerusalem Post",
    "url": "https://jpost.com/international/article-918080"
-  },
-  {
-   "t": "2026-12-13T22:24:00Z",
-   "titel": "Bitcoin rond $47.900 vlak voor weeksluiting; slot boven ~$46.500 breekt reeks van negen verliesweken",
-   "impact": "middel",
-   "bron": "The Motley Fool via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-13-222405645.html"
   },
   {
    "t": "2026-12-13T21:00:00Z",
@@ -49,13 +56,6 @@
    "impact": "middel",
    "bron": "The Block",
    "url": "https://theblock.co/news/business/2026-12-13-saylor-hints-at-another-bitcoin-buy-as-strategys-strc-buybacks-top-2-billion-this-quarter-455068"
-  },
-  {
-   "t": "2026-12-13T13:10:00Z",
-   "titel": "Spot-bitcoin-ETF's netto $571 mln instroom over week 7–11 dec, na $1,8 mrd uitstroom de week ervoor",
-   "impact": "middel",
-   "bron": "The Company Chronicle (Farside-data)",
-   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-13-2026"
   }
  ]
 }
