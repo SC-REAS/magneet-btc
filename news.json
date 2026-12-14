@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-14T08:40:28Z",
+ "updated": "2026-12-14T09:44:21Z",
  "items": [
+  {
+   "t": "2026-12-14T09:14:00Z",
+   "titel": "Bitcoin zakt onder $47.000 (rond $46.500); markt ziet >80% kans op nieuwe Fed-renteverhoging in januari",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/14/ai-chip-backed-debt-climbs-to-usd232-billion-as-tech-stocks-tumble"
+  },
+  {
+   "t": "2026-12-14T08:47:00Z",
+   "titel": "Olie stijgt (Brent $85,9): Iran claimt 5 tankers op mijnen bij Hormuz, VS ontkent; Houthi's raken haven Jeddah",
+   "impact": "middel",
+   "bron": "The National",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/14/oil-prices-today-hormuz-attacks/"
+  },
   {
    "t": "2026-12-14T08:18:00Z",
    "titel": "Trump: VS kan 'in de aanval gaan' tegen Iran; dreigt met veto op defensiewet als die Iran-acties beperkt",
@@ -42,20 +56,6 @@
    "impact": "middel",
    "bron": "FXStreet",
    "url": "https://www.fxstreet.com/news/us-official-plays-down-prospects-for-major-china-negotiations-202612140054"
-  },
-  {
-   "t": "2026-12-14T00:05:00Z",
-   "titel": "Tanker in Straat van Hormuz bij Oman geraakt door onbekend projectiel; brand aan boord, geen slachtoffers",
-   "impact": "middel",
-   "bron": "Gulf News (UKMTO)",
-   "url": "https://gulfnews.com/world/mena/unknown-projectile-strikes-tanker-near-oman-as-hormuz-tensions-persist-1.500782692"
-  },
-  {
-   "t": "2026-12-13T22:37:00Z",
-   "titel": "Fed-lid Kashkari: inflatie 'nog veel te hoog', meeste beleidsmakers zien nog twee verhogingen in 2027",
-   "impact": "middel",
-   "bron": "investingLive (CBS Face the Nation)",
-   "url": "https://investinglive.com/central-banks/fed-s-kashkari-says-inflation-is-still-way-too-high-after-two-hikes-more-seen-in-2027/"
   }
  ]
 }
