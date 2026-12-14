@@ -1,12 +1,26 @@
 {
- "updated": "2026-12-14T11:44:37Z",
+ "updated": "2026-12-14T12:45:05Z",
  "items": [
+  {
+   "t": "2026-12-14T11:28:00Z",
+   "titel": "Bitcoin weer onder $47.000 (≈$46.900, -1,8%); ETF's vrijdag toch $197 mln uitstroom na sterke week",
+   "impact": "middel",
+   "bron": "Decrypt via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-back-under-47k-etfs-112837027.html"
+  },
   {
    "t": "2026-12-14T10:41:00Z",
    "titel": "Iraans leger: vierde tanker vandaag in brand na zeemijn in Hormuz; Iran noemt straat vermijnd en dicht",
    "impact": "middel",
    "bron": "Trend News Agency",
    "url": "https://www.trend.az/iran/4257405.html"
+  },
+  {
+   "t": "2026-12-14T10:39:00Z",
+   "titel": "G20 opent in Miami; Trump en Xi praten dinsdag over verlenging handelsbestand die op 10 januari afloopt",
+   "impact": "middel",
+   "bron": "Oninvest",
+   "url": "https://en.oninvest.com/article/morning-in-new-york-miami-seeks-consensus-the-strait-of-hormuz-seeks-safe-passage"
   },
   {
    "t": "2026-12-14T09:26:00Z",
@@ -37,25 +51,11 @@
    "url": "https://www.koreatimes.co.kr/world/20261214/trump-says-he-may-veto-defense-spending-bill-if-it-restricts-military-action-in-iran"
   },
   {
-   "t": "2026-12-14T06:29:00Z",
-   "titel": "Bitcoin-ETF's VS: $571 mln instroom vorige week, einde van 6 weken uitstroom; 'gedwongen verkoop voorbij'",
-   "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/markets/2026/12/14/bitcoin-s-forced-selling-is-over-says-analyst-who-called-the-crash-from-usd126-000"
-  },
-  {
    "t": "2026-12-14T05:35:00Z",
    "titel": "Iran (IRGC) claimt aanval op VS-dronecentrum op Kuwaitse luchtmachtbasis Ali Al Salem; Kuwait weert drones af",
    "impact": "middel",
    "bron": "Al Jazeera",
    "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase"
-  },
-  {
-   "t": "2026-12-14T01:26:00Z",
-   "titel": "Dollar nabij 21-maandshoogte (index 105,49) voor ECB, BoE en BoJ; markt rekent op haviker Fed, yen 161,4",
-   "impact": "middel",
-   "bron": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/currencies/articles/dollar-firms-traders-await-slew-012651797.html"
   }
  ]
 }
