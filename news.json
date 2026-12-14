@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T03:44:00Z",
+ "updated": "2026-12-14T04:44:00Z",
  "items": [
+  {
+   "t": "2026-12-14T01:26:00Z",
+   "titel": "Dollar nabij 21-maandshoogte (index 105,49) voor ECB, BoE en BoJ; markt rekent op haviker Fed, yen 161,4",
+   "impact": "middel",
+   "bron": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/currencies/articles/dollar-firms-traders-await-slew-012651797.html"
+  },
   {
    "t": "2026-12-14T00:57:00Z",
    "titel": "Japanse Tankan op hoogste stand sinds 1991; BoJ-renteverhoging naar 1,5% vrijdag verwacht, yen rond 161,4",
@@ -16,11 +23,11 @@
    "url": "https://www.fxstreet.com/news/us-official-plays-down-prospects-for-major-china-negotiations-202612140054"
   },
   {
-   "t": "2026-12-14T00:42:00Z",
-   "titel": "Azië-beurzen veren op; ECB, BoE en BoJ deze week verwacht te verhogen, dollar nabij 21-maandshoogte",
+   "t": "2026-12-14T00:05:00Z",
+   "titel": "Tanker in Straat van Hormuz bij Oman geraakt door onbekend projectiel; brand aan boord, geen slachtoffers",
    "impact": "middel",
-   "bron": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/asia-stocks-bounce-eyes-central-004224000.html"
+   "bron": "Gulf News (UKMTO)",
+   "url": "https://gulfnews.com/world/mena/unknown-projectile-strikes-tanker-near-oman-as-hormuz-tensions-persist-1.500782692"
   },
   {
    "t": "2026-12-13T23:50:00Z",
@@ -49,13 +56,6 @@
    "impact": "middel",
    "bron": "Anadolu (aNews)",
    "url": "https://www.anews.com.tr/world/2026/12/13/us-rejects-iranian-claim-that-5-ships-hit-mines-in-hormuz"
-  },
-  {
-   "t": "2026-12-13T19:50:00Z",
-   "titel": "Solana-protocol Hylo gehackt: aanvaller haalt ~$5,2 mln buit binnen 12 seconden; hyUSD verliest koppeling",
-   "impact": "middel",
-   "bron": "Crypto Reporter",
-   "url": "https://www.crypto-reporter.com/news/hacker-drains-9-86-million-from-solana-protocol-hylo-in-12-seconds-134320/"
   }
  ]
 }
