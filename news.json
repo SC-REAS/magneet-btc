@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T09:44:21Z",
+ "updated": "2026-12-14T10:44:57Z",
  "items": [
+  {
+   "t": "2026-12-14T09:26:00Z",
+   "titel": "Europese beurzen licht hoger, olie herstelt van 4-maandslaag; IEA verlaagt olieoverschot; ECB/BoE verhogen do",
+   "impact": "middel",
+   "bron": "Euronews",
+   "url": "https://www.euronews.com/2026/12/14/european-stocks-edge-higher-as-oil-rebounds-from-four-month-lows"
+  },
   {
    "t": "2026-12-14T09:14:00Z",
    "titel": "Bitcoin zakt onder $47.000 (rond $46.500); markt ziet >80% kans op nieuwe Fed-renteverhoging in januari",
@@ -21,13 +28,6 @@
    "impact": "middel",
    "bron": "Reuters via Korea Times",
    "url": "https://www.koreatimes.co.kr/world/20261214/trump-says-he-may-veto-defense-spending-bill-if-it-restricts-military-action-in-iran"
-  },
-  {
-   "t": "2026-12-14T07:16:00Z",
-   "titel": "Week vol renteverhogingen: ECB (naar 2,75%) en BoE donderdag, BoJ vrijdag (naar 1,5%); Azië herstelt licht",
-   "impact": "middel",
-   "bron": "FXStreet",
-   "url": "https://www.fxstreet.com/analysis/relief-rally-in-asia-as-central-banks-take-centre-stage-this-week-202612140716"
   },
   {
    "t": "2026-12-14T06:29:00Z",
