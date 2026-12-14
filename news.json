@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14T12:45:05Z",
+ "updated": "2026-12-14T13:44:39Z",
  "items": [
+  {
+   "t": "2026-12-14T13:12:00Z",
+   "titel": "Strategy kocht vorige week slechts 500 BTC ($23,8 mln, gem. $47.590); bezit nu 853.500 BTC, ~38% onder kostprijs",
+   "impact": "middel",
+   "bron": "SEC (8-K Strategy)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526495265/mstr-20261214.htm"
+  },
   {
    "t": "2026-12-14T11:28:00Z",
    "titel": "Bitcoin weer onder $47.000 (≈$46.900, -1,8%); ETF's vrijdag toch $197 mln uitstroom na sterke week",
@@ -49,13 +56,6 @@
    "impact": "middel",
    "bron": "Reuters via Korea Times",
    "url": "https://www.koreatimes.co.kr/world/20261214/trump-says-he-may-veto-defense-spending-bill-if-it-restricts-military-action-in-iran"
-  },
-  {
-   "t": "2026-12-14T05:35:00Z",
-   "titel": "Iran (IRGC) claimt aanval op VS-dronecentrum op Kuwaitse luchtmachtbasis Ali Al Salem; Kuwait weert drones af",
-   "impact": "middel",
-   "bron": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase"
   }
  ]
 }
