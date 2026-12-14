@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-13T23:45:00Z",
+ "updated": "2026-12-14T00:50:00Z",
  "items": [
+  {
+   "t": "2026-12-13T23:50:00Z",
+   "titel": "Bitcoin maandagochtend (Azië) rond $47.900, nog onder $50.000; angstindex op 7, mijnwinst op dieptepunt",
+   "impact": "middel",
+   "bron": "Seoul Economic Daily",
+   "url": "https://en.sedaily.com/finance/2026/12/14/bitcoin-rebounds-over-weekend-but-stalls-below-50000"
+  },
+  {
+   "t": "2026-12-13T23:49:00Z",
+   "titel": "Trump landt in Miami voor G20 en spreekt Lavrov; Poetin stemt in met twee feestdagpauzes in de oorlog",
+   "impact": "middel",
+   "bron": "The Jerusalem Post",
+   "url": "https://jpost.com/international/article-918080"
+  },
   {
    "t": "2026-12-13T22:24:00Z",
    "titel": "Bitcoin rond $47.900 vlak voor weeksluiting; slot boven ~$46.500 breekt reeks van negen verliesweken",
@@ -37,25 +51,11 @@
    "url": "https://theblock.co/news/business/2026-12-13-saylor-hints-at-another-bitcoin-buy-as-strategys-strc-buybacks-top-2-billion-this-quarter-455068"
   },
   {
-   "t": "2026-12-13T19:30:00Z",
-   "titel": "Xi in Miami voor G20 (14–15 dec); Trump-Xi diner dinsdag, VS-China tariefbestand loopt tot 10 januari",
-   "impact": "middel",
-   "bron": "Latin Times",
-   "url": "https://www.latintimes.com/trump-xi-miami-summit-tariff-truce-602672"
-  },
-  {
    "t": "2026-12-13T13:10:00Z",
    "titel": "Spot-bitcoin-ETF's netto $571 mln instroom over week 7–11 dec, na $1,8 mrd uitstroom de week ervoor",
    "impact": "middel",
    "bron": "The Company Chronicle (Farside-data)",
    "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-13-2026"
-  },
-  {
-   "t": "2026-12-13T13:10:00Z",
-   "titel": "Bitcoin sluit week 7–13 dec 10,7% hoger op ~$47.700; dominantie 55,4%, sentiment nog extreme angst",
-   "impact": "middel",
-   "bron": "The Daily Coins",
-   "url": "https://thedailycoins.io/2026/12/crypto-week-in-review-2026-12-13/"
   }
  ]
 }
