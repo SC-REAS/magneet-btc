@@ -1,19 +1,26 @@
 {
- "updated": "2026-12-14T15:45:04Z",
+ "updated": "2026-12-14T19:44:39Z",
  "items": [
   {
    "t": "2026-12-14T14:25:00Z",
-   "titel": "Witte Huis bevestigt Trump-Modi-overleg vandaag op G20 (15:30 Miami); handelsakkoord VS-India mogelijk, niet zeker",
+   "titel": "Witte Huis: Trump en Modi overleggen vandaag op G20 (15:30 Miami); handelsakkoord VS-India mogelijk",
    "impact": "middel",
    "bron": "IANS",
    "url": "https://ianslive.in/white-house-confirms-pm-modi-trump-meeting--20261214193903"
   },
   {
+   "t": "2026-12-14T14:25:00Z",
+   "titel": "TRM Labs: recordjaar cryptohacks, bijna $9 mrd gestolen in 2026; Binance-hack (>$6 mrd) grootste deel",
+   "impact": "middel",
+   "bron": "Quartz (Bloomberg/TRM Labs)",
+   "url": "https://qz.com/crypto-hacks-record-nearly-9-billion-ai-trm-121426"
+  },
+  {
    "t": "2026-12-14T13:41:00Z",
    "titel": "Fed-lid Musalem (CNBC): nog 'een paar' renteverhogingen nodig tot het voorjaar; kerninflatie ~3,5% en breed",
    "impact": "middel",
-   "bron": "Newsquawk",
-   "url": "https://www.newsquawk.com/headlines/feds-musalem-2028-voter-hawk-says-the-economy-is-strong-and-the-labour-market-is-balanced-talking-on-cnbc"
+   "bron": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html"
   },
   {
    "t": "2026-12-14T13:12:00Z",
@@ -42,13 +49,6 @@
    "impact": "middel",
    "bron": "Oninvest",
    "url": "https://en.oninvest.com/article/morning-in-new-york-miami-seeks-consensus-the-strait-of-hormuz-seeks-safe-passage"
-  },
-  {
-   "t": "2026-12-14T08:47:00Z",
-   "titel": "Olie stijgt (Brent $85,9): Iran claimt 5 tankers op mijnen bij Hormuz, VS ontkent; Houthi's raken haven Jeddah",
-   "impact": "middel",
-   "bron": "The National",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/14/oil-prices-today-hormuz-attacks/"
   },
   {
    "t": "2026-12-14T08:18:00Z",
