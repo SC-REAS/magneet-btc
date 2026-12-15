@@ -28,6 +28,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `calib.json` | Zelflerend: hoe vaak voorspelde raakkansen echt uitkwamen (per 10%-vak), elk uur bijgewerkt; de pagina stelt alle raakkansen hiermee bij (functie kalib) |
 | `leer_log.json` | Open voorspellingen (nog geen 24 u oud) en nagekeken voorspellingen van de laatste 60 dagen |
 | `tools/leer.js`, `tools/kern.js` | Leerscript: rekent met dezelfde formules als index.html (kern.js leest build/analyse uit index.html), `node tools/leer.js` elk uur, `--opnieuw` bouwt alles opnieuw op uit 60 dagen; vernieuwt ook val_stats.json eens per dag |
+| `vlucht3d.html` | 3D-vlucht (three.js r128): kaarsen als torens, liquidatiezones als gloeiende lagen, zones vooruit met kans, magneet als gouden ring; camera vliegt in 38 s door de grafiek naar de magneet; slepen = rondkijken; ?stream=1 zonder knoppen. Rekenkern is een kopie van build/analyse uit index.html (bij wijziging daar opnieuw kopiëren) |
 | `OVERDRACHT.md` | Dit bestand |
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)

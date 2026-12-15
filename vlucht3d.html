@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0716">
+<title>Vlucht 3D – Magneet BTC</title>
+<meta name="description" content="Vlieg live door de bitcoin-grafiek: kaarsen als torens, liquidatiezones als gloeiende lagen en de magneet als gouden ring. Made by Jeffrey Pengel.">
+<meta name="author" content="Jeffrey Pengel">
+<style>
+:root{--bg:#0a0716;--ink:#eee9ff;--mute:#9a92bd;--line:#2a2350;--red:#ff4d6a;--grn:#22d39a;--amb:#ffd23f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;background:rgba(10,7,22,.78);border:1px solid #3a3070;border-radius:12px;padding:10px 14px;backdrop-filter:blur(4px)}
+#top{left:12px;top:12px;max-width:calc(100% - 24px)}
+#top .p{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#top .m{color:var(--amb);font-weight:700;font-size:16px;margin-top:4px}
+#top .s{color:var(--mute);font-size:12px;margin-top:2px}
+#knop{right:12px;bottom:12px;display:flex;gap:8px;padding:8px}
+#knop button,#knop a{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:#1d1740;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+#merk{left:12px;bottom:12px;font-size:12px;color:var(--mute);padding:6px 10px}
+#laad{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mute)}
+body.stream #knop{display:none}
+@media (max-width:600px){#knop{bottom:54px}#top .p{font-size:26px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="laad">Grafiek laden…</div>
+<div class="hud" id="top"><div class="p" id="pNu">–</div><div class="m" id="mag">🧲 –</div><div class="s" id="sub">Vlieg door de bitcoin-grafiek · live</div></div>
+<div class="hud" id="knop"><button id="bP">⏸ Pauze</button><button id="bR">↻ Opnieuw</button><a href="./">← Terug</a></div>
+<div class="hud" id="merk">Magneet BTC Live · Made by Jeffrey Pengel · geen financieel advies</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+if(/[?&]stream=1/.test(location.search))document.body.classList.add('stream');
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
+/* rekenkern: gekopieerd uit index.html (build/analyse) */
+const pct=(a,b)=>(a-b)/b*100;
+const ema=(a,n)=>{const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e};
+function rsi(c,n){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100}
+const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-y};
+const LEV=[[10,.3],[25,.3],[50,.25],[100,.15]];
+function build(K){
+  const N=K.length,o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),q=K.map(k=>+k[7]),vol=K.map(k=>+k[5]);
+  const P=c[N-1],step=Math.max(10,Math.round(P*.0012/10)*10),lo=P*.86,nb=Math.ceil(P*.28/step);
+  const grid=Array.from({length:N},()=>new Float32Array(nb)),last=new Float32Array(nb),lastL=new Float32Array(nb),lastS=new Float32Array(nb);
+  const idx=p=>Math.floor((p-lo)/step);
+  for(let i=0;i<N;i++){const e=(h[i]+l[i]+c[i])/3,w=q[i]*.01;
+    for(const[x,lw]of LEV){
+      for(const side of[-1,1]){const lq=side<0?e*(1-1/x+.005):e*(1+1/x-.005),j=idx(lq);if(j<0||j>=nb)continue;
+        let t=i+1;for(;t<N;t++){if(side<0?l[t]<=lq:h[t]>=lq)break}
+        const amt=w*lw/2;for(let u=i+1;u<Math.min(t,N);u++)grid[u][j]+=amt;
+        if(t>=N){last[j]+=amt;(side<0?lastL:lastS)[j]+=amt}}}}
+  return{N,o,h,l,c,vol,P,step,lo,nb,grid,last,lastL,lastS,t:K.map(k=>+k[0])};
+}
+
+function analyse(H,K1){
+  const c1=K1.map(k=>+k[4]),N1=c1.length,P=H.P,r=[];
+  for(let i=N1-48;i<N1;i++)r.push(Math.log(c1[i]/c1[i-1]));
+  const mu=r.reduce((a,b)=>a+b,0)/r.length,sig=Math.max(.008,Math.sqrt(r.reduce((a,b)=>a+(b-mu)**2,0)/(r.length-1))*Math.sqrt(24));
+  const l24=K1.slice(-24),hi24=Math.max(...l24.map(k=>+k[2])),lo24=Math.min(...l24.map(k=>+k[3])),ch=pct(P,+l24[0][1]);
+  const R6=rsi(c1,6),E7=ema(c1,7),E14=ema(c1,14),a20=c1.slice(-20),BM=a20.reduce((a,b)=>a+b,0)/20;
+  let b=0;const why=[];
+  if(R6<30){b+=.3;why.push(`RSI6 (1u) ${R6.toFixed(0)}: oververkocht, kans op stuiter`)}else if(R6>70){b-=.3;why.push(`RSI6 (1u) ${R6.toFixed(0)}: overkocht, kans op terugval`)}else{const z=(R6-50)/50*.6;b+=z;why.push(`RSI6 (1u) ${R6.toFixed(0)}: momentum ${z<0?'omlaag':'omhoog'}`)}
+  if(P<E7&&P<E14){b-=.3;why.push(`Onder EMA7/14 (${fmt(E7)} / ${fmt(E14)}): korte trend omlaag`)}else if(P>E7&&P>E14){b+=.3;why.push(`Boven EMA7/14 (${fmt(E7)} / ${fmt(E14)}): korte trend omhoog`)}else why.push('Tussen de EMA\'s: geen duidelijke richting');
+  if(P<BM){b-=.15;why.push(`Onder BOLL-midden ${fmt(BM)}`)}else{b+=.15;why.push(`Boven BOLL-midden ${fmt(BM)}`)}
+  b=Math.max(-1,Math.min(1,b));
+  const raakB=(p0,p)=>Math.max(.02,Math.min(.97,2*(1-Phi(Math.abs(Math.log(p/p0))/sig))));
+  const raakV=(p0,p)=>{let x=2*(1-Phi(Math.abs(Math.log(p/p0))/sig));x*=p<p0?(1-.3*b):(1+.3*b);return kalib(Math.max(.02,Math.min(.97,x)))};
+  const zones=(arr,below)=>{const out=[];for(let j=0;j<H.nb;j++){if(!arr[j])continue;const p=H.lo+(j+.5)*H.step;if(below?p>=P:p<=P)continue;let s=0;for(let k=-3;k<=3;k++)s+=arr[j+k]||0;out.push({p,s,amt:s})}
+    out.forEach(z=>z.sc=z.s*raakV(P,z.p));out.sort((x,y)=>y.sc-x.sc);const pick=[];for(const z of out){if(pick.every(q=>Math.abs(pct(q.p,z.p))>.6))pick.push(z);if(pick.length===4)break}return pick};
+  const dn=zones(H.lastL,true),up=zones(H.lastS,false);
+  const mag=[...dn,...up].sort((x,y)=>y.sc-x.sc)[0];
+  return{raakB,P,hi24,lo24,ch,sig,R6,E7,E14,BM,b,why,raakV,dn,up,mag};
+}
+
+async function get(path,fut){
+  const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&']:['https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&','https://api.binance.com/api/v3/klines?symbol=BTCUSDC&'];
+  for(const h of hosts){try{const r=await fetch(h+path,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
+async function klines(iv,lim){return await get(`interval=${iv}&limit=${lim}`,true)||await get(`interval=${iv}&limit=${lim}`,false)}
+let CAL=null;fetch('calib.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.punten&&j.punten.length>=3)CAL=j}).catch(()=>{});
+function kalib(x){if(!CAL)return x;const P=CAL.punten;if(x<=P[0][0])return Math.max(.02,Math.min(.97,x*P[0][1]/P[0][0]));for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i],f=(x-a[0])/(b[0]-a[0]);return Math.max(.02,Math.min(.97,a[1]+f*(b[1]-a[1])))}return Math.max(.02,Math.min(.97,P[P.length-1][1]))}
+
+/* scène */
+const cv=$('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const S=new THREE.Scene();S.background=new THREE.Color(0x0a0716);S.fog=new THREE.FogExp2(0x0a0716,.006);
+const C=new THREE.PerspectiveCamera(60,1,.1,2000);
+S.add(new THREE.AmbientLight(0x8877cc,.55));const zon=new THREE.DirectionalLight(0xffffff,.8);zon.position.set(40,80,60);S.add(zon);
+{const g=new THREE.BufferGeometry(),n=1500,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*900;p[i*3+1]=Math.random()*400-120;p[i*3+2]=-150-Math.random()*400}
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x6a5acd,size:1.2})))}
+function maat(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?75:60;C.updateProjectionMatrix()}addEventListener('resize',maat);maat();
+
+const SHOW=160,XS=1.2,YS=7; // 1% koers = 7 eenheden
+let grp=null,pad=null,ring=null,mag=null,P0=0;
+const yOf=p=>(p-P0)/P0*100*YS;
+function tekst(t,kleur,grootte){const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`800 ${grootte||44}px system-ui`;const w=Math.ceil(g.measureText(t).width)+28;c.width=w;c.height=64;
+  g.font=`800 ${grootte||44}px system-ui`;g.fillStyle='rgba(10,7,22,.85)';g.fillRect(0,0,w,64);g.fillStyle=kleur;g.textBaseline='middle';g.fillText(t,14,34);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(w/64*3.2,3.2,1);s.renderOrder=9;return s}
+const pal=[[18,11,43],[52,22,120],[110,40,200],[200,70,210],[255,120,170],[255,200,90],[255,255,230]];
+function heat(v){v=Math.max(0,Math.min(1,v))*(pal.length-1);const i=Math.floor(v),f=v-i,a=pal[i],b=pal[Math.min(i+1,pal.length-1)];return[(a[0]+(b[0]-a[0])*f)/255,(a[1]+(b[1]-a[1])*f)/255,(a[2]+(b[2]-a[2])*f)/255]}
+
+function bouw(H,A){
+  if(grp){S.remove(grp);grp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(o.material.map&&o.material.map.dispose());o.material.dispose()}})}
+  grp=new THREE.Group();S.add(grp);P0=H.P;
+  const s0=H.N-SHOW,xOf=i=>(i-H.N+1)*XS;
+  // liquidatiewolken: per kaars de levende zones (gloeiend, additief)
+  let mx=0;for(let i=s0;i<H.N;i++)for(let j=0;j<H.nb;j++)if(H.grid[i][j]>mx)mx=H.grid[i][j];
+  const bh=Math.max(.25,H.step/P0*100*YS),cel=[];
+  for(let i=s0;i<H.N;i+=1)for(let j=0;j<H.nb;j++){const v=H.grid[i][j];if(!v)continue;const p=H.lo+(j+.5)*H.step;if(Math.abs(p-P0)/P0>.07)continue;const k=Math.pow(v/mx,.45);if(k<.18)continue;cel.push([i,p,k])}
+  const geo=new THREE.PlaneGeometry(XS*1.02,bh),mat=new THREE.MeshBasicMaterial({transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const im=new THREE.InstancedMesh(geo,mat,Math.max(1,cel.length)),m=new THREE.Matrix4(),col=new THREE.Color();
+  cel.forEach((c,n)=>{m.makeTranslation(xOf(c[0]),yOf(c[1]),-9);im.setMatrixAt(n,m);const[r,g,b]=heat(c[2]);col.setRGB(r*c[2]*.8,g*c[2]*.8,b*c[2]*.8);im.setColorAt(n,col)});
+  im.count=cel.length;grp.add(im);
+  // zones vooruit (wat er nog ligt): lange gloeiende banen naar rechts
+  for(const z of[...A.up,...A.dn]){const k=A.raakV(A.P,z.p),isM=z===A.mag;const b=new THREE.Mesh(new THREE.BoxGeometry(70,isM?.5:.3,isM?16:10),new THREE.MeshBasicMaterial({color:isM?0xffd23f:(z.p>P0?0x22d39a:0xff4d6a),transparent:true,opacity:isM?.55:.18+.3*k,blending:THREE.AdditiveBlending,depthWrite:false}));
+    b.position.set(35,yOf(z.p),-9);grp.add(b);if(!isM){const t=tekst(`${fmt(z.p)} · ${Math.round(k*100)}%`,z.p>P0?'#22d39a':'#ff4d6a',36);t.position.set(14,yOf(z.p)+1.6,-2);grp.add(t)}}
+  // kaarsen als torens
+  const gB=new THREE.BoxGeometry(XS*.7,1,XS*.7),gW=new THREE.BoxGeometry(XS*.12,1,XS*.12);
+  const mG=new THREE.MeshStandardMaterial({color:0x22d39a,emissive:0x0b4a36,roughness:.5}),mR=new THREE.MeshStandardMaterial({color:0xff4d6a,emissive:0x4a0b18,roughness:.5});
+  for(let i=s0;i<H.N;i++){const up=H.c[i]>=H.o[i],mt=up?mG:mR,top=yOf(Math.max(H.o[i],H.c[i])),bot=yOf(Math.min(H.o[i],H.c[i])),x=xOf(i);
+    const b=new THREE.Mesh(gB,mt);b.scale.y=Math.max(.15,top-bot);b.position.set(x,(top+bot)/2,0);grp.add(b);
+    const w=new THREE.Mesh(gW,mt);const ht=yOf(H.h[i]),lt=yOf(H.l[i]);w.scale.y=Math.max(.1,ht-lt);w.position.set(x,(ht+lt)/2,0);grp.add(w)}
+  // koerslijn nu + schip
+  const ln=new THREE.Mesh(new THREE.BoxGeometry(SHOW*XS+80,.08,.08),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));ln.position.set(-SHOW*XS/2+40,0,0);grp.add(ln);
+  const schip=new THREE.Mesh(new THREE.SphereGeometry(.9,24,16),new THREE.MeshBasicMaterial({color:0x22d39a}));schip.position.set(0,0,0);grp.add(schip);
+  const nu=tekst(`Nu ${fmt(H.P)}`,'#22d39a',44);nu.position.set(4,3,0);grp.add(nu);
+  // magneet: gouden ring
+  mag=A.mag;ring=null;if(mag){ring=new THREE.Mesh(new THREE.TorusGeometry(4,.45,16,64),new THREE.MeshStandardMaterial({color:0xffd23f,emissive:0x8a6a00,metalness:.6,roughness:.3}));
+    ring.position.set(22,yOf(mag.p),-2);grp.add(ring);const t=tekst(`🧲 ${fmt(mag.p)} · ${Math.round(A.raakV(A.P,mag.p)*100)}%`,'#ffd23f',48);t.position.set(22,yOf(mag.p)+6.5,-2);grp.add(t)}
+  // vliegroute: door de kaarsen, dan naar de magneet
+  const pts=[];for(let i=s0;i<H.N;i+=8){let a=0,n=0;for(let k=i;k<Math.min(H.N,i+8);k++){a+=H.c[k];n++}pts.push(new THREE.Vector3(xOf(i)-2,yOf(a/n)+9,18))}
+  pts.push(new THREE.Vector3(6,6,20));if(mag)pts.push(new THREE.Vector3(12,yOf(mag.p)+7,28),new THREE.Vector3(22,yOf(mag.p)+4,24));else pts.push(new THREE.Vector3(30,4,14));
+  pad=new THREE.CatmullRomCurve3(pts);
+  $('pNu').textContent=fmt(H.P);
+  $('mag').textContent=mag?`🧲 Magneet ${fmt(mag.p)} · kans ${Math.round(A.raakV(A.P,mag.p)*100)}% binnen 24 uur`:'Geen magneet in de buurt';
+  $('sub').textContent=`${mag?(mag.p<H.P?'Magneet ligt onder de koers':'Magneet ligt boven de koers'):''} · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`;
+  $('laad').style.display='none'}
+
+async function laad(){try{const[K,K1]=await Promise.all([klines('15m',400),klines('1h',120)]);if(!K||!K1)throw 0;const H=build(K);
+  try{const r=await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDC',{cache:'no-store'});if(r.ok){const j=await r.json(),p=+j.result.list[0].lastPrice;if(p>0){const off=p-H.c[H.N-1];for(let i=0;i<H.N;i++){H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}H.lo+=off;H.P=p}}}catch(e){}
+  bouw(H,analyse(H,K1))}catch(e){$('laad').textContent='Geen verbinding, nieuwe poging volgt';$('laad').style.display='flex'}}
+
+/* vliegen */
+let t=0,pauze=false,sleep=null,yaw=0,pitch=0;const DUUR=38;
+$('bP').onclick=()=>{pauze=!pauze;$('bP').textContent=pauze?'▶ Vlieg':'⏸ Pauze'};$('bR').onclick=()=>{t=0;yaw=pitch=0};
+cv.addEventListener('pointerdown',e=>{sleep={x:e.clientX,y:e.clientY,yaw,pitch}});addEventListener('pointerup',()=>sleep=null);
+addEventListener('pointermove',e=>{if(!sleep)return;yaw=sleep.yaw-(e.clientX-sleep.x)*.005;pitch=Math.max(-1,Math.min(1,sleep.pitch-(e.clientY-sleep.y)*.004))});
+let vorig=performance.now();
+function frame(nu){requestAnimationFrame(frame);const dt=Math.min(.05,(nu-vorig)/1000);vorig=nu;
+  if(pad){if(!pauze)t=(t+dt/DUUR)%1;const u=Math.min(1,t*1.08),p=pad.getPointAt(u),v=pad.getPointAt(Math.min(1,u+.03));
+    C.position.copy(p);const kijk=(t>.9&&ring)?ring.position.clone():v.clone().add(new THREE.Vector3(6,-4,-14));
+    const d=kijk.sub(p);const r=d.length(),a=Math.atan2(d.x,d.z)+yaw,b=Math.asin(Math.max(-1,Math.min(1,d.y/r)))+pitch;
+    C.lookAt(p.x+Math.sin(a)*Math.cos(b)*10,p.y+Math.sin(b)*10,p.z+Math.cos(a)*Math.cos(b)*10)}
+  if(ring){ring.rotation.y+=dt*1.2;ring.rotation.x=Math.sin(nu/900)*.3}
+  R.render(S,C)}
+requestAnimationFrame(frame);laad();setInterval(laad,30000);
+}
+</script>
+</body>
+</html>
