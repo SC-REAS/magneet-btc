@@ -7,6 +7,11 @@
 <title>Vlucht 3D – Magneet BTC</title>
 <meta name="description" content="Vlieg live door de bitcoin-grafiek: kaarsen als torens, liquidatiezones als gloeiende lagen en de magneet als gouden ring. Made by Jeffrey Pengel.">
 <meta name="author" content="Jeffrey Pengel">
+<meta property="og:title" content="Vlucht 3D – vlieg door de bitcoin-grafiek">
+<meta property="og:description" content="Waar gaat bitcoin naartoe? Vlieg live naar de magneet. Made by Jeffrey Pengel.">
+<meta property="og:image" content="https://sc-reas.github.io/magneet-btc/og.png">
+<meta property="og:url" content="https://sc-reas.github.io/magneet-btc/vlucht3d.html">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0a0716;--ink:#eee9ff;--mute:#9a92bd;--line:#2a2350;--red:#ff4d6a;--grn:#22d39a;--amb:#ffd23f}
 *{box-sizing:border-box}
@@ -22,6 +27,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #merk{left:12px;bottom:12px;font-size:12px;color:var(--mute);padding:6px 10px}
 #laad{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mute)}
 body.stream #knop{display:none}
+#hook,#antw,#cta{display:none;position:fixed;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .6s;text-shadow:0 2px 14px #000,0 0 30px #000}
+body.shorts #hook,body.shorts #antw,body.shorts #cta{display:block}
+body.shorts #top,body.shorts #knop,body.shorts #merk{display:none}
+#hook{top:9%;font-size:min(9vw,54px);font-weight:900;line-height:1.1;padding:0 16px}
+#hook small{display:block;font-size:.45em;font-weight:700;color:#22d39a;margin-top:10px}
+#antw{top:16%;font-size:min(10vw,60px);font-weight:900;line-height:1.15;color:#ffd23f;opacity:0;padding:0 16px}
+#antw small{display:block;font-size:.42em;color:#eee9ff;font-weight:700;margin-top:10px}
+#cta{bottom:7%;font-size:min(4.6vw,24px);font-weight:800;padding:0 16px}
+#cta small{display:block;font-size:.6em;color:#9a92bd;font-weight:500;margin-top:4px}
 @media (max-width:600px){#knop{bottom:54px}#top .p{font-size:26px}}
 </style>
 </head>
@@ -29,13 +43,17 @@ body.stream #knop{display:none}
 <canvas id="c"></canvas>
 <div id="laad">Grafiek laden…</div>
 <div class="hud" id="top"><div class="p" id="pNu">–</div><div class="m" id="mag">🧲 –</div><div class="s" id="sub">Vlieg door de bitcoin-grafiek · live</div></div>
-<div class="hud" id="knop"><button id="bP">⏸ Pauze</button><button id="bR">↻ Opnieuw</button><a href="./">← Terug</a></div>
+<div id="hook">Waar gaat bitcoin<br>vandaag naartoe?<small id="hookP"></small></div>
+<div id="antw"></div>
+<div id="cta">Elke dag de magneet 🧲 Magneet BTC Live<small>educatief · geen financieel advies</small></div>
+<div class="hud" id="knop"><button id="bP">⏸</button><button id="bR">↻</button><button id="bD">📤 Deel</button><a href="?shorts=1">🎬 Shorts</a><a href="./">←</a></div>
 <div class="hud" id="merk">Magneet BTC Live · Made by Jeffrey Pengel · geen financieel advies</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 if(/[?&]stream=1/.test(location.search))document.body.classList.add('stream');
+const SHORTS=/[?&]shorts=1/.test(location.search);if(SHORTS)document.body.classList.add('shorts');
 const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
 /* rekenkern: gekopieerd uit index.html (build/analyse) */
 const pct=(a,b)=>(a-b)/b*100;
@@ -175,6 +193,8 @@ function bouw(H,A){
   $('pNu').textContent=fmt(H.P);
   $('mag').textContent=mag?`🧲 Magneet ${fmt(mag.p)} · kans ${Math.round(A.raakV(A.P,mag.p)*100)}% binnen 24 uur`:'Geen magneet in de buurt';
   $('sub').textContent=`Elke kaars is een huisje op zijn kavel: groen dak = omhoog, rood dak = omlaag · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`;
+  $('hookP').textContent='Bitcoin nu: $'+fmt(H.P);
+  $('antw').innerHTML=mag?`🧲 Magneet: $${fmt(mag.p)}<small>${mag.p<H.P?'onder':'boven'} de koers · kans ${Math.round(A.raakV(A.P,mag.p)*100)}% binnen 24 uur</small>`:'Geen magneet in de buurt';
   $('laad').style.display='none'}
 
 async function laad(){try{const[K,K1]=await Promise.all([klines('15m',400),klines('1h',120)]);if(!K||!K1)throw 0;const H=build(K);
@@ -183,11 +203,13 @@ async function laad(){try{const[K,K1]=await Promise.all([klines('15m',400),kline
 
 /* vliegen */
 let t=0,pauze=false,sleep=null,yaw=0,pitch=0;const DUUR=38;
-$('bP').onclick=()=>{pauze=!pauze;$('bP').textContent=pauze?'▶ Vlieg':'⏸ Pauze'};$('bR').onclick=()=>{t=0;yaw=pitch=0};
+$('bP').onclick=()=>{pauze=!pauze;$('bP').textContent=pauze?'▶':'⏸'};$('bR').onclick=()=>{t=0;yaw=pitch=0};
+$('bD').onclick=()=>{const d={title:'Magneet BTC – Vlucht 3D',text:'Vlieg door de bitcoin-grafiek naar de magneet 🧲',url:'https://sc-reas.github.io/magneet-btc/vlucht3d.html'};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);$('bD').textContent='✓ Link gekopieerd'}catch(e){}}};
 cv.addEventListener('pointerdown',e=>{sleep={x:e.clientX,y:e.clientY,yaw,pitch}});addEventListener('pointerup',()=>sleep=null);
 addEventListener('pointermove',e=>{if(!sleep)return;yaw=sleep.yaw-(e.clientX-sleep.x)*.005;pitch=Math.max(-1,Math.min(1,sleep.pitch-(e.clientY-sleep.y)*.004))});
 let vorig=performance.now();
 function frame(nu){requestAnimationFrame(frame);const dt=Math.min(.05,(nu-vorig)/1000);vorig=nu;
+  if(SHORTS){$('hook').style.opacity=t<.74?1:0;$('antw').style.opacity=t>.78?1:0}
   if(pad){if(!pauze)t=(t+dt/DUUR)%1;const u=Math.min(1,t*1.08),p=pad.getPointAt(u),sp=pad.getPointAt(Math.min(1,u+.06)).add(new THREE.Vector3(3,-3.5,-9));
     if(ring&&t>.84){const f=Math.min(1,(t-.84)/.14);if(f<.6)sp.lerp(ring.position,f/.6);else sp.copy(ring.position).add(new THREE.Vector3(0,0,-(f-.6)/.4*22))}
     const dir=sp.clone().sub(vlieg.position);if(t<tVorig||!spVol){for(let i=0;i<spN;i++){spP[i*3]=sp.x;spP[i*3+1]=sp.y;spP[i*3+2]=sp.z}spVol=true}

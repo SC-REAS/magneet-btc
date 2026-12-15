@@ -15,6 +15,8 @@
 <meta property="og:title" content="Magneet BTC Live – bitcoin liquidatie-heatmap en signalen">
 <meta property="og:description" content="Live magneetzones, raakkansen en koop/verkoopsignalen voor bitcoin. Made by Jeffrey Pengel.">
 <meta property="og:url" content="https://sc-reas.github.io/magneet-btc/">
+<meta property="og:image" content="https://sc-reas.github.io/magneet-btc/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Magneet BTC Live","url":"https://sc-reas.github.io/magneet-btc/","applicationCategory":"FinanceApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Jeffrey Pengel"},"description":"Live bitcoin liquidatie-heatmap met magneetzones, raakkansen en koop/verkoopsignalen.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
@@ -448,11 +450,11 @@ function rustKaart(A){
   if(plaf&&bod)zeg+=` <b>Boven ${fmt(r(plaf))}</b>: meer kans omhoog. <b>Onder ${fmt(r(bod))}</b>: meer kans omlaag.`;
   h+=`<div class="zeg">${zeg}</div>${CAL?`<div style="font-size:13px;margin:6px 2px;color:#b9b0e0">${leerTekst(true)}</div>`:''}<div class="mute" style="font-size:12px">Geen advies. Dit zijn cijfers uit het verleden.</div>`;
   if(V)h+=`<details${rustOpen?' open':''}><summary>Meer uitleg over deze val</summary>${valBlok()}</details>`;
-  h+=`<div class="knop"><button data-act="pos">Mijn positie</button><button data-act="alarm">${($('alm2')||{}).textContent||'Alarm'}</button><button data-act="alles">Alles tonen</button></div>`;
+  h+=`<div class="knop"><button data-act="pos">Mijn positie</button><button data-act="alarm">${($('alm2')||{}).textContent||'Alarm'}</button><button data-act="alles">Alles tonen</button></div><div class="knop"><button data-act="vlucht">✈️ Vlucht 3D</button><button data-act="deel">📤 Deel</button></div>`;
   return h}
 function rustZet(on){document.body.classList.toggle('rustig',on);try{localStorage.setItem('mgRustig',on?'1':'0')}catch(e){}if(data)render();try{window.dispatchEvent(new Event('resize'))}catch(e){}}
 $('rust').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')rustOpen=e.target.open},true);
-$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}});
+$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}else if(a==='vlucht')location.href='vlucht3d.html';else if(a==='deel'){const d={title:'Magneet BTC Live',text:'Waar gaat bitcoin naartoe? Bekijk live de magneet 🧲',url:'https://sc-reas.github.io/magneet-btc/'};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);b.textContent='✓ Link gekopieerd'}catch(e){}}}});
 $('rustAan').addEventListener('click',()=>{rustZet(true);scrollTo(0,0)});
 try{if(!document.body.classList.contains('stream')&&localStorage.getItem('mgRustig')!=='0')document.body.classList.add('rustig')}catch(e){if(!document.body.classList.contains('stream'))document.body.classList.add('rustig')}
 
