@@ -94,11 +94,24 @@ S.add(new THREE.AmbientLight(0x8877cc,.55));const zon=new THREE.DirectionalLight
 function maat(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?75:60;C.updateProjectionMatrix()}addEventListener('resize',maat);maat();
 
 const SHOW=160,XS=1.2,YS=7; // 1% koers = 7 eenheden
-let grp=null,pad=null,ring=null,mag=null,P0=0;
+let grp=null,pad=null,ring=null,ringen=[],mag=null,P0=0;
 const yOf=p=>(p-P0)/P0*100*YS;
 function tekst(t,kleur,grootte){const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`800 ${grootte||44}px system-ui`;const w=Math.ceil(g.measureText(t).width)+28;c.width=w;c.height=64;
   g.font=`800 ${grootte||44}px system-ui`;g.fillStyle='rgba(10,7,22,.85)';g.fillRect(0,0,w,64);g.fillStyle=kleur;g.textBaseline='middle';g.fillText(t,14,34);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(w/64*3.2,3.2,1);s.renderOrder=9;return s}
+let gloedTex=null;function gloed(kleur,gr){if(!gloedTex){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);gloedTex=new THREE.CanvasTexture(c)}
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:gloedTex,color:kleur,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(gr,gr,1);return sp}
+/* vliegtuigje dat voor de camera uit vliegt, met lichtspoor */
+const vlieg=new THREE.Group();{const m=new THREE.MeshStandardMaterial({color:0xe8f6ff,emissive:0x2aa8ff,emissiveIntensity:.7,metalness:.4,roughness:.3});
+  const romp=new THREE.Mesh(new THREE.ConeGeometry(.45,2.6,14),m);romp.rotation.x=Math.PI/2;vlieg.add(romp);
+  const vl=new THREE.Mesh(new THREE.BoxGeometry(3,.07,.8),m);vl.position.z=-.5;vlieg.add(vl);
+  const st=new THREE.Mesh(new THREE.BoxGeometry(.07,.8,.55),m);st.position.set(0,.4,-1.1);vlieg.add(st);
+  const vuur=gloed(0x6fe8ff,4.5);vuur.position.z=-1.6;vlieg.add(vuur);vlieg.visible=false;S.add(vlieg)}
+const spN=90,spP=new Float32Array(spN*3),spG=new THREE.BufferGeometry();spG.setAttribute('position',new THREE.BufferAttribute(spP,3));
+const spoor=new THREE.Line(spG,new THREE.LineBasicMaterial({color:0x6fe8ff,transparent:true,opacity:.8}));spoor.frustumCulled=false;S.add(spoor);let spVol=false,tVorig=0;
+/* deeltjes die van de koers naar de magneet worden gezogen */
+const stN=260,stP=new Float32Array(stN*3),stF=Array.from({length:stN},()=>Math.random()),stG=new THREE.BufferGeometry();stG.setAttribute('position',new THREE.BufferAttribute(stP,3));
+const stof=new THREE.Points(stG,new THREE.PointsMaterial({color:0xffd23f,size:.45,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));stof.frustumCulled=false;stof.visible=false;S.add(stof);
 const pal=[[18,11,43],[52,22,120],[110,40,200],[200,70,210],[255,120,170],[255,200,90],[255,255,230]];
 function heat(v){v=Math.max(0,Math.min(1,v))*(pal.length-1);const i=Math.floor(v),f=v-i,a=pal[i],b=pal[Math.min(i+1,pal.length-1)];return[(a[0]+(b[0]-a[0])*f)/255,(a[1]+(b[1]-a[1])*f)/255,(a[2]+(b[2]-a[2])*f)/255]}
 
@@ -117,6 +130,28 @@ function bouw(H,A){
   // zones vooruit (wat er nog ligt): lange gloeiende banen naar rechts
   for(const z of[...A.up,...A.dn]){const k=A.raakV(A.P,z.p),isM=z===A.mag;const b=new THREE.Mesh(new THREE.BoxGeometry(70,isM?.5:.3,isM?16:10),new THREE.MeshBasicMaterial({color:isM?0xffd23f:(z.p>P0?0x22d39a:0xff4d6a),transparent:true,opacity:isM?.55:.18+.3*k,blending:THREE.AdditiveBlending,depthWrite:false}));
     b.position.set(35,yOf(z.p),-9);grp.add(b);if(!isM){const t=tekst(`${fmt(z.p)} · ${Math.round(k*100)}%`,z.p>P0?'#22d39a':'#ff4d6a',36);t.position.set(14,yOf(z.p)+1.6,-2);grp.add(t)}}
+  // verkaveling op de grond: weg, kavels met grenzen, een huisje per kaars
+  {let lowY=mag?yOf(mag.p):0;for(let i=s0;i<H.N;i++)lowY=Math.min(lowY,yOf(H.l[i]));for(const z of A.dn)lowY=Math.min(lowY,yOf(z.p));
+   const gy=lowY-5,KW=XS*2,x0=xOf(s0)-XS/2,x1=44,L=x1-x0,xm=(x0+x1)/2,rij=[[7,15],[-6,3]];
+   const vloer=new THREE.GridHelper(800,160,0x9a6dff,0x33247e);vloer.material.transparent=true;vloer.material.opacity=.7;vloer.position.set(-40,gy-.4,-60);grp.add(vloer);
+   const grond=new THREE.Mesh(new THREE.PlaneGeometry(L+16,34),new THREE.MeshStandardMaterial({color:0x123524,roughness:1}));grond.rotation.x=-Math.PI/2;grond.position.set(xm,gy-.03,4.5);grp.add(grond);
+   const weg=new THREE.Mesh(new THREE.BoxGeometry(L+16,.06,3.2),new THREE.MeshStandardMaterial({color:0x2b2b36,roughness:.9}));weg.position.set(xm,gy,5);grp.add(weg);
+   const seg=[],ms=[];for(let x=x0;x<=x1+.01;x+=KW)for(const[z0,z1]of rij)seg.push(x,gy+.03,z0,x,gy+.03,z1);
+   for(const[z0,z1]of rij)seg.push(x0,gy+.03,z0,x1,gy+.03,z0,x0,gy+.03,z1,x1,gy+.03,z1);for(let x=x0;x<x1;x+=3)ms.push(x,gy+.06,5,x+1.5,gy+.06,5);
+   const lijn=(arr,kleur,op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));grp.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:kleur,transparent:true,opacity:op})))};
+   lijn(seg,0xdfe6ff,.6);lijn(ms,0xffd23f,.9);
+   const n=H.N-s0,wG=new THREE.BoxGeometry(1,1,1),dG=new THREE.ConeGeometry(.8,1,4);dG.rotateY(Math.PI/4);
+   const W=new THREE.InstancedMesh(wG,new THREE.MeshStandardMaterial({color:0xf3ead8,emissive:0x6a5020,emissiveIntensity:.4,roughness:.8}),n),D=new THREE.InstancedMesh(dG,new THREE.MeshStandardMaterial({roughness:.6}),n);
+   let mv=0;for(let i=s0;i<H.N;i++)mv=Math.max(mv,H.vol[i]);const M=new THREE.Matrix4(),q=new THREE.Quaternion(),kc=new THREE.Color();
+   for(let i=s0;i<H.N;i++){const k=i-s0,x=x0+KW*(Math.floor(k/2)+.5),z=k%2?.6:9.6,f=.5+.5*Math.sqrt(H.vol[i]/mv),h=.9+1.8*f;
+     M.compose(new THREE.Vector3(x,gy+h/2,z),q,new THREE.Vector3(1.5,h,1.5));W.setMatrixAt(k,M);
+     M.compose(new THREE.Vector3(x,gy+h+.45,z),q,new THREE.Vector3(1.4,.9,1.4));D.setMatrixAt(k,M);D.setColorAt(k,kc.set(H.c[i]>=H.o[i]?0x22d39a:0xff4d6a))}
+   grp.add(W);grp.add(D);
+   const bN=170,B=new THREE.InstancedMesh(new THREE.ConeGeometry(.45,1.6,7),new THREE.MeshStandardMaterial({color:0x1f8a4c,roughness:1}),bN);
+   for(let k=0;k<bN;k++){const sc=.6+Math.random()*.7,zz=[13.6,-4.8,7.6,2.6][k%4]+(Math.random()-.5)*.8;M.compose(new THREE.Vector3(x0+Math.random()*L,gy+.8*sc,zz),q,new THREE.Vector3(sc,sc,sc));B.setMatrixAt(k,M)}grp.add(B);
+   if(mag){const kv=new THREE.Mesh(new THREE.PlaneGeometry(KW*2,9),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));kv.rotation.x=-Math.PI/2;kv.position.set(22,gy+.05,-1.5);grp.add(kv);
+     const hh=Math.max(1,yOf(mag.p)-gy),str=new THREE.Mesh(new THREE.CylinderGeometry(.5,.9,hh,16,1,true),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));str.position.set(22,gy+hh/2,-2);grp.add(str);
+     const kt=tekst('Kavel van de magneet','#ffd23f',34);kt.position.set(22,gy+1.6,4);grp.add(kt)}}
   // kaarsen als torens
   const gB=new THREE.BoxGeometry(XS*.7,1,XS*.7),gW=new THREE.BoxGeometry(XS*.12,1,XS*.12);
   const mG=new THREE.MeshStandardMaterial({color:0x22d39a,emissive:0x0b4a36,roughness:.5}),mR=new THREE.MeshStandardMaterial({color:0xff4d6a,emissive:0x4a0b18,roughness:.5});
@@ -126,17 +161,20 @@ function bouw(H,A){
   // koerslijn nu + schip
   const ln=new THREE.Mesh(new THREE.BoxGeometry(SHOW*XS+80,.08,.08),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));ln.position.set(-SHOW*XS/2+40,0,0);grp.add(ln);
   const schip=new THREE.Mesh(new THREE.SphereGeometry(.9,24,16),new THREE.MeshBasicMaterial({color:0x22d39a}));schip.position.set(0,0,0);grp.add(schip);
+  {const gn=gloed(0x22d39a,7);grp.add(gn)}
   const nu=tekst(`Nu ${fmt(H.P)}`,'#22d39a',44);nu.position.set(4,3,0);grp.add(nu);
   // magneet: gouden ring
-  mag=A.mag;ring=null;if(mag){ring=new THREE.Mesh(new THREE.TorusGeometry(4,.45,16,64),new THREE.MeshStandardMaterial({color:0xffd23f,emissive:0x8a6a00,metalness:.6,roughness:.3}));
-    ring.position.set(22,yOf(mag.p),-2);grp.add(ring);const t=tekst(`🧲 ${fmt(mag.p)} · ${Math.round(A.raakV(A.P,mag.p)*100)}%`,'#ffd23f',48);t.position.set(22,yOf(mag.p)+6.5,-2);grp.add(t)}
+  mag=A.mag;ring=null;ringen=[];if(mag){ring=new THREE.Mesh(new THREE.TorusGeometry(4,.45,16,64),new THREE.MeshStandardMaterial({color:0xffd23f,emissive:0x8a6a00,metalness:.6,roughness:.3}));
+    ring.position.set(22,yOf(mag.p),-2);grp.add(ring);
+    ringen=[5.4,6.8].map((r,i)=>{const q=new THREE.Mesh(new THREE.TorusGeometry(r,.12,8,64),new THREE.MeshBasicMaterial({color:i?0xff9f1a:0xffe680,transparent:true,opacity:.8}));q.position.copy(ring.position);grp.add(q);return q});
+    const gl=gloed(0xffd23f,26);gl.position.copy(ring.position);grp.add(gl);const t=tekst(`🧲 ${fmt(mag.p)} · ${Math.round(A.raakV(A.P,mag.p)*100)}%`,'#ffd23f',48);t.position.set(22,yOf(mag.p)+6.5,-2);grp.add(t)}
   // vliegroute: door de kaarsen, dan naar de magneet
-  const pts=[];for(let i=s0;i<H.N;i+=8){let a=0,n=0;for(let k=i;k<Math.min(H.N,i+8);k++){a+=H.c[k];n++}pts.push(new THREE.Vector3(xOf(i)-2,yOf(a/n)+9,18))}
+  const pts=[];for(let i=s0;i<H.N;i+=8){let a=0,n=0;for(let k=i;k<Math.min(H.N,i+8);k++){a+=H.c[k];n++}pts.push(new THREE.Vector3(xOf(i)-2,yOf(a/n)+7,22))}
   pts.push(new THREE.Vector3(6,6,20));if(mag)pts.push(new THREE.Vector3(12,yOf(mag.p)+7,28),new THREE.Vector3(22,yOf(mag.p)+4,24));else pts.push(new THREE.Vector3(30,4,14));
   pad=new THREE.CatmullRomCurve3(pts);
   $('pNu').textContent=fmt(H.P);
   $('mag').textContent=mag?`🧲 Magneet ${fmt(mag.p)} · kans ${Math.round(A.raakV(A.P,mag.p)*100)}% binnen 24 uur`:'Geen magneet in de buurt';
-  $('sub').textContent=`${mag?(mag.p<H.P?'Magneet ligt onder de koers':'Magneet ligt boven de koers'):''} · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`;
+  $('sub').textContent=`Elke kaars is een huisje op zijn kavel: groen dak = omhoog, rood dak = omlaag · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`;
   $('laad').style.display='none'}
 
 async function laad(){try{const[K,K1]=await Promise.all([klines('15m',400),klines('1h',120)]);if(!K||!K1)throw 0;const H=build(K);
@@ -150,11 +188,16 @@ cv.addEventListener('pointerdown',e=>{sleep={x:e.clientX,y:e.clientY,yaw,pitch}}
 addEventListener('pointermove',e=>{if(!sleep)return;yaw=sleep.yaw-(e.clientX-sleep.x)*.005;pitch=Math.max(-1,Math.min(1,sleep.pitch-(e.clientY-sleep.y)*.004))});
 let vorig=performance.now();
 function frame(nu){requestAnimationFrame(frame);const dt=Math.min(.05,(nu-vorig)/1000);vorig=nu;
-  if(pad){if(!pauze)t=(t+dt/DUUR)%1;const u=Math.min(1,t*1.08),p=pad.getPointAt(u),v=pad.getPointAt(Math.min(1,u+.03));
-    C.position.copy(p);const kijk=(t>.9&&ring)?ring.position.clone():v.clone().add(new THREE.Vector3(6,-4,-14));
-    const d=kijk.sub(p);const r=d.length(),a=Math.atan2(d.x,d.z)+yaw,b=Math.asin(Math.max(-1,Math.min(1,d.y/r)))+pitch;
-    C.lookAt(p.x+Math.sin(a)*Math.cos(b)*10,p.y+Math.sin(b)*10,p.z+Math.cos(a)*Math.cos(b)*10)}
-  if(ring){ring.rotation.y+=dt*1.2;ring.rotation.x=Math.sin(nu/900)*.3}
+  if(pad){if(!pauze)t=(t+dt/DUUR)%1;const u=Math.min(1,t*1.08),p=pad.getPointAt(u),sp=pad.getPointAt(Math.min(1,u+.06)).add(new THREE.Vector3(3,-3.5,-9));
+    if(ring&&t>.84){const f=Math.min(1,(t-.84)/.14);if(f<.6)sp.lerp(ring.position,f/.6);else sp.copy(ring.position).add(new THREE.Vector3(0,0,-(f-.6)/.4*22))}
+    const dir=sp.clone().sub(vlieg.position);if(t<tVorig||!spVol){for(let i=0;i<spN;i++){spP[i*3]=sp.x;spP[i*3+1]=sp.y;spP[i*3+2]=sp.z}spVol=true}
+    else if(!pauze){spP.copyWithin(3,0,(spN-1)*3);spP[0]=sp.x;spP[1]=sp.y;spP[2]=sp.z}spG.attributes.position.needsUpdate=true;tVorig=t;
+    vlieg.visible=true;vlieg.position.copy(sp);if(dir.length()>1e-4&&dir.length()<5){vlieg.lookAt(sp.clone().add(dir));vlieg.rotateZ(Math.max(-.6,Math.min(.6,-dir.x*0+Math.sin(nu/1300)*.25)))}
+    C.position.copy(p);const d=sp.clone().sub(p),r=d.length()||1,a=Math.atan2(d.x,d.z)+yaw,b=Math.asin(Math.max(-1,Math.min(1,d.y/r)))+pitch;
+    C.lookAt(p.x+Math.sin(a)*Math.cos(b)*10,p.y+Math.sin(b)*10,p.z+Math.cos(a)*Math.cos(b)*10);C.rotateZ(Math.sin(nu/2600)*.05)}
+  if(ring){ring.scale.setScalar(1+Math.sin(nu/350)*.07);ring.rotation.x=Math.sin(nu/900)*.15;if(ringen[0])ringen[0].rotation.x+=dt*1.1;if(ringen[1])ringen[1].rotation.y+=dt*1.5;
+    stof.visible=true;const R0=ring.position;for(let i=0;i<stN;i++){const f=(stF[i]+nu/5200)%1,rr=(1-f)*3.2+.2,an=stF[i]*60+nu/600;
+      stP[i*3]=R0.x*f+Math.cos(an)*rr*.5;stP[i*3+1]=R0.y*f+Math.sin(an)*rr;stP[i*3+2]=R0.z*f+Math.sin(an*1.3)*rr}stG.attributes.position.needsUpdate=true}else stof.visible=false;
   R.render(S,C)}
 requestAnimationFrame(frame);laad();setInterval(laad,30000);
 }
