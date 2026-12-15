@@ -1,19 +1,40 @@
 {
- "updated": "2026-12-15T11:41:44Z",
+ "updated": "2026-12-15T15:45:08Z",
  "items": [
+  {
+   "t": "2026-12-15T15:36:00Z",
+   "titel": "Bitcoin rond $44.800 (-5% in 24 uur); beurzen VS leveren vroege winst in, Nvidia -2,4%",
+   "impact": "hoog",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain"
+  },
+  {
+   "t": "2026-12-15T13:58:00Z",
+   "titel": "Ledger: fout in toevalsgetallen kan Taproot-sleutels blootleggen; getroffen gebruikers moeten munten verhuizen",
+   "impact": "middel",
+   "bron": "The Block",
+   "url": "https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465"
+  },
+  {
+   "t": "2026-12-15T13:30:00Z",
+   "titel": "Producentenprijzen VS (nov): -0,1% op maand, 5,7% op jaar; kern zonder voeding, energie en handel +0,4%",
+   "impact": "hoog",
+   "bron": "BLS",
+   "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+  },
+  {
+   "t": "2026-12-15T10:31:00Z",
+   "titel": "Trump en Xi spreken elkaar vandaag in Miami over handelsbestand; Witte Huis verwacht geen aankondigingen",
+   "impact": "middel",
+   "bron": "Fox News via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/trumps-biggest-miami-summit-sit-103118758.html"
+  },
   {
    "t": "2026-12-15T10:09:00Z",
    "titel": "Bitcoin zakte onder $45.000; ~$649 mln aan hefboomposities weggevaagd in 24 uur, vooral longs",
    "impact": "hoog",
    "bron": "Bloomberg via Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-45-000-050638150.html"
-  },
-  {
-   "t": "2026-12-15T09:31:00Z",
-   "titel": "Vandaag 13:30 UTC: producentenprijzen VS (PPI nov); verwacht -0,2% op maand en 5,8% op jaar",
-   "impact": "hoog",
-   "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-15-dow-sp-500-nasdaq-093033322.html"
   },
   {
    "t": "2026-12-15T08:39:00Z",
@@ -30,25 +51,11 @@
    "url": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411"
   },
   {
-   "t": "2026-12-15T07:45:00Z",
-   "titel": "Trump en Xi spreken vandaag over verlenging handelsbestand (loopt 10 januari af); botsing over tarieven",
+   "t": "2026-12-15T05:09:00Z",
+   "titel": "Nvidia stopt levering van vier toegestane AI-chips aan China, melden bronnen; reden en duur onbekend",
    "impact": "middel",
-   "bron": "Korea JoongAng Daily",
-   "url": "https://www.koreajoongangdaily.com/world/trump-xi-contrast-sharply-on-global-trade-policy-ahead-of-trade-talks-at-g20/13024005"
-  },
-  {
-   "t": "2026-12-15T04:12:00Z",
-   "titel": "VS sluit voorlopige handelsakkoorden met India en Vietnam op de G20 in Miami",
-   "impact": "middel",
-   "bron": "BBC via Yahoo News",
-   "url": "https://www.yahoo.com/news/politics/articles/us-signs-trade-deals-vietnam-040803105.html"
-  },
-  {
-   "t": "2026-12-14T23:58:00Z",
-   "titel": "Trump wil akkoord met Iran; Iran meldt vijf tankers op mijnen in Hormuz, VS sprak eerdere claims tegen",
-   "impact": "middel",
-   "bron": "The Media Line via SRN News",
-   "url": "https://srnnews.com/the-media-line-president-trump-seeks-iran-deal-as-tehran-reports-5-tankers-ablaze-in-strait-of-hormuz/"
+   "bron": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html"
   }
  ]
 }
