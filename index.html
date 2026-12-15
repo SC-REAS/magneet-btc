@@ -153,6 +153,7 @@ body.tvon #chart{display:none!important}
 body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;margin:0}
 /* Rustig scherm: alleen het belangrijkste */
 body:not(.rustig) #rust{display:none}
+body.stream #liqk{display:none}
 body.rustig #stats,body.rustig #tick,body.rustig #mobAdv,body.rustig #left,body.rustig #side2,body.rustig #goal,body.rustig #kal,body.rustig #paper,body.rustig #nwList,body.rustig #set,body.rustig #note,body.rustig #box,body.rustig #sess{display:none!important}
 body.rustig #tf>*:not([data-tf="15m"]):not([data-tf="1h"]):not([data-tf="4h"]){display:none!important}
 body.rustig #tf+.tabs>*:not(#vHeat):not(#vKoers){display:none!important}
@@ -200,6 +201,24 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
     </div>
   </div>
   <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="rustAan" style="font-weight:700">🧘 Rustig scherm</button><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="vlucht3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:#6fb8ff;color:#111;font-weight:800;text-decoration:none">✈️ Vlucht 3D</a><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+
+  <div id="liqk">
+    <h2>Liquidatiekaart <span class="mute" style="font-weight:400">· laatste 7 dagen</span></h2>
+    <div class="r">
+      <canvas id="lqCv" role="img" aria-label="Liquidatiekaart: geschatte longs onder de koers en shorts boven de koers" style="display:block;width:100%;height:240px"></canvas>
+      <div id="lqT" style="margin-top:8px">Laden…</div>
+      <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--amb);font-weight:700">Hoe lees ik dit?</summary>
+        <ul style="font-size:14px;color:var(--ink)">
+          <li><b>Witte lijn:</b> de koers nu.</li>
+          <li><b>Rood, links:</b> longs. Zakt de koers daarheen, dan worden ze gedwongen verkocht. Dat duwt de koers verder omlaag.</li>
+          <li><b>Groen, rechts:</b> shorts. Stijgt de koers daarheen, dan moeten ze gedwongen terugkopen. Dat duwt de koers verder omhoog.</li>
+          <li><b>Hoge balk:</b> veel posities bij die koers. Zo'n plek kan de koers aantrekken, als een magneet.</li>
+          <li><b>Lijn die oploopt:</b> alles bij elkaar opgeteld, vanaf de koers nu.</li>
+        </ul>
+        <p class="mute" style="margin:8px 0 0">Dit is een schatting uit koers en volume van Binance, geen echte lijst met posities. De kaart gaat uit van evenveel nieuwe longs als shorts en zegt dus niet welke kant sterker is. Een hoge balk zegt waar veel ligt, niet dat de koers er zeker heen gaat.</p>
+      </details>
+    </div>
+  </div>
 
   <div id="left">
     <h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px">Slagveld: kopers tegen verkopers<a href="slagveld3d.html" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;padding:6px 12px;border-radius:8px;background:var(--amb);color:#111;text-decoration:none;white-space:nowrap">🎖️ 3D-slagveld</a></h2>
@@ -1064,6 +1083,24 @@ function plannen(A){try{const H=data&&data.H;if(!H||!A)return'';const P=A.P,i=H.
    <div class="num">Instap ${fmt(q.ent)} · stop ${fmt(q.stop)} · doel ${fmt(q.doel)} · verhouding 1 : ${q.rr.toFixed(1).replace('.',',')}</div>
    <div>Kans doel vóór stop <b>${Math.round(q.k*100)}%</b> (zonder trend ${Math.round(q.k0*100)}%) · verwachte uitkomst na kosten <b style="color:${q.ev>=0?'var(--grn)':'var(--red)'}">${q.ev>=0?'+':''}${pc(q.ev)}%</b> per trade (≈ ${q.ev>=0?'+':''}$${(q.ev*2000).toFixed(0)} per $1.000 bij 2x)</div></div>`).join('')+
    `<div style="margin-top:6px">${best?`👉 Volgens de cijfers: <b>${best.naam}</b>. Stop altijd zetten.`:'👉 <b>Geen van beide plannen heeft na kosten een voordeel: geen trade is ook een keuze.</b>'}</div><div class="mute" style="font-size:11px">Rekenvoorbeeld, geen financieel advies</div></div>`}catch(e){console.warn('plannen',e);return''}}
+
+/* liquidatiekaart: geschatte longs onder en shorts boven de koers, uit 7 dagen uur-kaarsen */
+let LQ=null;
+async function lqLaad(){try{const r=await fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=168',{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw 0;
+  const H=build(await r.json()),lang=[],kort=[];
+  for(let j=0;j<H.nb;j++){const d=H.lo+(j+.5)*H.step-H.P;if(Math.abs(d)>H.P*.08)continue;if(d<0&&H.lastL[j])lang.push([d,H.lastL[j]]);if(d>0&&H.lastS[j])kort.push([d,H.lastS[j]])}
+  LQ={lang,kort,step:H.step,P:H.P};lqTeken()}catch(e){if(!LQ)$('lqT').textContent='Kaart kon niet laden, nieuwe poging volgt.'}}
+function lqTeken(){if(!LQ)return;const cv=$('lqCv'),W=cv.clientWidth,Hh=cv.clientHeight;if(!W)return;const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=Hh*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);const P=data?data.H.P:LQ.P,R=P*.08,ond=Hh-22,top=22,x=d=>(d+R)/(2*R)*W,bw=Math.max(1,LQ.step/(2*R)*W-.6);
+  const som=a=>a.reduce((t,z)=>t+z[1],0),sL=som(LQ.lang),sK=som(LQ.kort),mx=Math.max(1,...LQ.lang.map(z=>z[1]),...LQ.kort.map(z=>z[1])),mc=Math.max(1,sL,sK),hg=ond-top;
+  for(const[a,col]of[[LQ.lang,'#ff4d6a'],[LQ.kort,'#22d39a']]){g.fillStyle=col;for(const[d,v]of a){const hh=v/mx*hg;g.fillRect(x(d)-bw/2,ond-hh,bw,hh)}
+    const r=a.slice().sort((p,q)=>Math.abs(p[0])-Math.abs(q[0]));if(!r.length)continue;let t=0;g.beginPath();g.moveTo(x(0),ond);for(const[d,v]of r){t+=v;g.lineTo(x(d),ond-t/mc*hg)}const e=r[0][0]<0?0:W;g.lineTo(e,ond-t/mc*hg);g.strokeStyle=col;g.lineWidth=2;g.stroke();g.lineTo(e,ond);g.closePath();g.globalAlpha=.13;g.fill();g.globalAlpha=1}
+  g.fillStyle='#3a3070';g.fillRect(0,ond,W,1);g.strokeStyle='#fff';g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(x(0),top-4);g.lineTo(x(0),ond);g.stroke();g.setLineDash([]);
+  g.font='700 12px system-ui';g.textAlign='center';g.fillStyle='#fff';g.fillText('nu '+fmt(P),x(0),12);g.textAlign='left';g.fillStyle='#ff8a9d';g.fillText('Longs',2,12);g.textAlign='right';g.fillStyle='#22d39a';g.fillText('Shorts',W-2,12);
+  g.font='11px system-ui';g.fillStyle='#b9b0e0';g.textAlign='center';const st=W<520?2000:1000;for(let p=Math.ceil((P-R)/st)*st;p<P+R;p+=st){const xx=x(p-P);if(xx>20&&xx<W-20)g.fillText(fmt(p),xx,Hh-6)}g.textAlign='left';
+  const piek=a=>{let b=null;for(const[d]of a){const w=a.filter(z=>Math.abs(z[0]-d)<=LQ.step*2.5),v=som(w);if(!b||v>b.v)b={v,p:P+w.reduce((t,z)=>t+z[0]*z[1],0)/v}}return b&&Math.round(b.p/50)*50},pK=piek(LQ.kort),pL=piek(LQ.lang);
+  $('lqT').innerHTML=`<div>Boven de koers: meeste <b style="color:var(--grn)">shorts</b> rond <b class="num">${pK?fmt(pK):'–'}</b></div><div>Onder de koers: meeste <b style="color:#ff8a9d">longs</b> rond <b class="num">${pL?fmt(pL):'–'}</b></div>`}
+lqLaad();setInterval(lqLaad,300000);setInterval(lqTeken,5000);window.addEventListener('resize',lqTeken);
 
 /* Telefoon: advies (Wat nu, plannen, signaal) direct onder de koers, vóór de grafiek */
 function mobLay(){try{const m=window.matchMedia('(max-width:700px)').matches&&!document.body.classList.contains('stream'),adv=$('adv');
