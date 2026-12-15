@@ -375,6 +375,10 @@ function draw(){
     line(bm,'rgba(180,160,255,.5)',1);line(ser(7),'#ffd23f',1.6);line(ser(14),'#6fb8ff',1.6);
     let mv=0;for(let i=s0;i<E;i++)mv=Math.max(mv,H.vol[i]);for(let i=s0;i<E;i++){const vh=H.vol[i]/mv*Hh*.16;g.fillStyle=H.c[i]>=H.o[i]?'rgba(34,211,154,.35)':'rgba(255,77,106,.35)';g.fillRect((i-s0)*xw+xw*.15,Hh-vh,xw*.7,vh)}
     g.font='700 11px system-ui';g.fillStyle='#ffd23f';g.fillText('EMA7',8,16);g.fillStyle='#6fb8ff';g.fillText('EMA14',50,16);g.fillStyle='#b4a0ff';g.fillText('BOLL',100,16)}
+  // EMA20 (geel) en EMA50 (grijs): altijd zichtbaar, ook op de heatmap
+  {const lijn=(n,col)=>{const k=2/(n+1);let e=H.c[0];g.beginPath();for(let i=0;i<E;i++){e=i?H.c[i]*k+e*(1-k):e;if(i<s0)continue;const x=(i-s0)*xw+xw/2;i===s0?g.moveTo(x,y(e)):g.lineTo(x,y(e))}g.lineJoin='round';g.strokeStyle='rgba(10,7,22,.8)';g.lineWidth=4.5;g.stroke();g.strokeStyle=col;g.lineWidth=2.2;g.stroke();g.lineWidth=1};
+   lijn(50,'#c9c4d4');lijn(20,'#d4ff2a');
+   const ly=view==='koers'?32:16;g.font='700 11px system-ui';g.fillStyle='rgba(10,7,22,.8)';g.fillRect(4,ly-12,104,17);g.fillStyle='#d4ff2a';g.fillText('EMA20',8,ly);g.fillStyle='#c9c4d4';g.fillText('EMA50',58,ly)}
   {const k7=2/8,k14=2/15;let a=H.c[0],b=H.c[0];const sig=[];for(let i=0;i<H.N;i++){const pa=a,pb=b;a=i?H.c[i]*k7+a*(1-k7):a;b=i?H.c[i]*k14+b*(1-k14):b;if(i>20){if(pa<=pb&&a>b)sig.push({i,t:'B'});else if(pa>=pb&&a<b)sig.push({i,t:'S'})}}
    window.__sig=sig.length?{...sig[sig.length-1],ms:TF[tf]&&H.N?Date.now()-(H.N-1-sig[sig.length-1].i)*({'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'4h':144e5,'12h':432e5,'1d':864e5,'1w':6048e5}[tf]):0}:null;
    {const k=window.__sig?window.__sig.t+window.__sig.i:'';if(k!==window.__sigK){window.__sigK=k;setTimeout(()=>{try{statShow()}catch(e){}},0)}}
