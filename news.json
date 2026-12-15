@@ -1,61 +1,54 @@
 {
- "updated": "2026-12-14T19:44:39Z",
+ "updated": "2026-12-15T11:41:44Z",
  "items": [
   {
-   "t": "2026-12-14T14:25:00Z",
-   "titel": "Witte Huis: Trump en Modi overleggen vandaag op G20 (15:30 Miami); handelsakkoord VS-India mogelijk",
-   "impact": "middel",
-   "bron": "IANS",
-   "url": "https://ianslive.in/white-house-confirms-pm-modi-trump-meeting--20261214193903"
+   "t": "2026-12-15T10:09:00Z",
+   "titel": "Bitcoin zakte onder $45.000; ~$649 mln aan hefboomposities weggevaagd in 24 uur, vooral longs",
+   "impact": "hoog",
+   "bron": "Bloomberg via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-45-000-050638150.html"
   },
   {
-   "t": "2026-12-14T14:25:00Z",
-   "titel": "TRM Labs: recordjaar cryptohacks, bijna $9 mrd gestolen in 2026; Binance-hack (>$6 mrd) grootste deel",
-   "impact": "middel",
-   "bron": "Quartz (Bloomberg/TRM Labs)",
-   "url": "https://qz.com/crypto-hacks-record-nearly-9-billion-ai-trm-121426"
+   "t": "2026-12-15T09:31:00Z",
+   "titel": "Vandaag 13:30 UTC: producentenprijzen VS (PPI nov); verwacht -0,2% op maand en 5,8% op jaar",
+   "impact": "hoog",
+   "bron": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-15-dow-sp-500-nasdaq-093033322.html"
   },
   {
-   "t": "2026-12-14T13:41:00Z",
-   "titel": "Fed-lid Musalem (CNBC): nog 'een paar' renteverhogingen nodig tot het voorjaar; kerninflatie ~3,5% en breed",
+   "t": "2026-12-15T08:39:00Z",
+   "titel": "CFTC praat vandaag (18:00 UTC) met o.a. Coinbase en Goldman over 24/7-handel; nog geen besluit",
    "impact": "middel",
-   "bron": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html"
+   "bron": "The Crypto Basic",
+   "url": "https://thecryptobasic.com/2026/12/15/us-cftc-to-discuss-24-7-derivatives-trading-and-tokenization-with-coinbase-circle-goldman-sachs-and-robinhood/"
   },
   {
-   "t": "2026-12-14T13:12:00Z",
-   "titel": "Strategy kocht vorige week maar 500 BTC ($23,8 mln, gem. $47.590); bezit 853.500 BTC, ~38% onder kostprijs",
+   "t": "2026-12-15T08:37:00Z",
+   "titel": "Bitcoin-ETF's maandag $289 mln uitstroom, derde dag op rij; ook aandelenverkoop drukt de koers",
    "impact": "middel",
-   "bron": "SEC (8-K Strategy)",
-   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526495265/mstr-20261214.htm"
+   "bron": "The Block",
+   "url": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411"
   },
   {
-   "t": "2026-12-14T11:28:00Z",
-   "titel": "Bitcoin weer onder $47.000 (≈$46.900, -1,8%); ETF's vrijdag toch $197 mln uitstroom na sterke week",
+   "t": "2026-12-15T07:45:00Z",
+   "titel": "Trump en Xi spreken vandaag over verlenging handelsbestand (loopt 10 januari af); botsing over tarieven",
    "impact": "middel",
-   "bron": "Decrypt via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-back-under-47k-etfs-112837027.html"
+   "bron": "Korea JoongAng Daily",
+   "url": "https://www.koreajoongangdaily.com/world/trump-xi-contrast-sharply-on-global-trade-policy-ahead-of-trade-talks-at-g20/13024005"
   },
   {
-   "t": "2026-12-14T10:41:00Z",
-   "titel": "Iraans leger: vierde tanker vandaag in brand na zeemijn in Hormuz; Iran noemt straat vermijnd en dicht",
+   "t": "2026-12-15T04:12:00Z",
+   "titel": "VS sluit voorlopige handelsakkoorden met India en Vietnam op de G20 in Miami",
    "impact": "middel",
-   "bron": "Trend News Agency",
-   "url": "https://www.trend.az/iran/4257405.html"
+   "bron": "BBC via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/us-signs-trade-deals-vietnam-040803105.html"
   },
   {
-   "t": "2026-12-14T10:39:00Z",
-   "titel": "G20 opent in Miami; Trump en Xi praten dinsdag over verlenging handelsbestand die op 10 januari afloopt",
+   "t": "2026-12-14T23:58:00Z",
+   "titel": "Trump wil akkoord met Iran; Iran meldt vijf tankers op mijnen in Hormuz, VS sprak eerdere claims tegen",
    "impact": "middel",
-   "bron": "Oninvest",
-   "url": "https://en.oninvest.com/article/morning-in-new-york-miami-seeks-consensus-the-strait-of-hormuz-seeks-safe-passage"
-  },
-  {
-   "t": "2026-12-14T08:18:00Z",
-   "titel": "Trump: VS kan 'in de aanval gaan' tegen Iran; dreigt met veto op defensiewet als die Iran-acties beperkt",
-   "impact": "middel",
-   "bron": "Reuters via Korea Times",
-   "url": "https://www.koreatimes.co.kr/world/20261214/trump-says-he-may-veto-defense-spending-bill-if-it-restricts-military-action-in-iran"
+   "bron": "The Media Line via SRN News",
+   "url": "https://srnnews.com/the-media-line-president-trump-seeks-iran-deal-as-tehran-reports-5-tankers-ablaze-in-strait-of-hormuz/"
   }
  ]
 }
