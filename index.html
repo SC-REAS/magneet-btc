@@ -28,6 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-ap
 .top{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
 h1{font-size:22px;margin:0;font-weight:800;letter-spacing:.01em}
 .mute{color:var(--mute);font-size:13px}
+.kop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kop select{width:auto;min-height:44px;padding:6px 10px;font-weight:800;border-color:var(--amb)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .price{font-size:34px;font-weight:800;line-height:1}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:6px;animation:p 1.6s infinite}
@@ -180,7 +181,7 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>Magneet BTC Live</h1><div class="mute"><span class="dot" id="dot"></span><span id="st">Laden…</span></div></div>
+    <div><div class="kop"><h1>Magneet <span data-mc>BTC</span> Live</h1><select id="coin" aria-label="Kies een munt" title="Kies een munt"></select></div><div class="mute"><span class="dot" id="dot"></span><span id="st">Laden…</span></div></div>
     <div style="text-align:right"><div class="price num" id="pNow">–</div><div class="mute num" id="p24"></div><div class="mute" id="sess"></div></div>
   </div>
 
@@ -288,7 +289,7 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
   <div class="grid">
     <div><label for="side">Jouw positie</label><select id="side"><option value="none">Geen</option><option value="short">Short</option><option value="long">Long</option></select></div>
     <div><label for="ent">Instapprijs</label><input id="ent" inputmode="decimal"></div>
-    <div><label for="size">Grootte (BTC)</label><input id="size" inputmode="decimal"></div>
+    <div><label for="size">Grootte (<span data-mc>BTC</span>)</label><input id="size" inputmode="decimal"></div>
   </div>
   </div>
   <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare Binance-data</div>
@@ -302,21 +303,24 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
 <div id="posDlg"><div class="bx"><b>Mijn positie</b>
 <div><label>Richting</label><select id="pSide"><option value="none">Geen</option><option value="long">Long (gekocht)</option><option value="short">Short (verkocht)</option></select></div>
 <div><label>Aankoopprijs / instap</label><input id="pEnt" inputmode="decimal" placeholder="bv. 48390"></div>
-<div><label>Grootte (BTC)</label><input id="pSize" inputmode="decimal" placeholder="bv. 0,1"></div>
+<div><label>Grootte (<span data-mc>BTC</span>)</label><input id="pSize" inputmode="decimal" placeholder="bv. 0,1"></div>
 <div style="display:flex;gap:8px"><div style="flex:1"><label>Winstdoel</label><input id="pDoel" inputmode="decimal" placeholder="bv. 48960"></div><div style="flex:1"><label>Stop</label><input id="pStop" inputmode="decimal" placeholder="bv. 47400"></div></div>
 <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="pStream" style="width:auto"> Ook tonen in streamweergave</label>
 <div id="pRes" class="num"></div>
 <div style="display:flex;gap:8px;justify-content:flex-end"><button id="pWis">Wissen</button><button id="pOk" style="font-weight:700">Opslaan</button></div></div></div>
 <div id="lesDlg"><div class="bx"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">📘 Lessen van vandaag</b><button id="lesX">✕ Sluiten</button></div><div id="lesBody" class="mute" style="margin-top:8px">Laden…</div></div></div>
+<script src="munt.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 if(/[?&]stream=1/.test(location.search)&&window.innerWidth>900)document.body.classList.add('stream');
-const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
+const fmt=prijs,heel=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
 const pct=(a,b)=>(a-b)/b*100;
 const sg=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
-const usd=n=>n>=1e9?'$'+(n/1e9).toFixed(1).replace('.',',')+'B':'$'+(n/1e6).toFixed(1).replace('.',',')+'M';
-const num=v=>{let t=String(v).replace(/\s/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/,/g,'');else t=t.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return parseFloat(t)};
+const usd=n=>n>=1e9?'$'+(n/1e9).toFixed(1).replace('.',',')+'B':n<1e5?'$'+Math.round(n/1e3)+'K':'$'+(n/1e6).toFixed(1).replace('.',',')+'M';
+const num=v=>{let t=String(v).replace(/\s/g,'');const k=t.lastIndexOf(','),q=t.lastIndexOf('.');if(k>=0&&q>=0)t=k>q?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');else if(/^-?0?\.\d/.test(t))return parseFloat(t);else t=t.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return parseFloat(t)};
+/* prijs lezen: bij munten onder $1.000 is een losse punt altijd een decimaalpunt (54.310 = 54,31) */
+const prn=v=>{const t=String(v).replace(/\s/g,'');return EH<.01&&/^\d+\.\d+$/.test(t)?parseFloat(t):num(t)};
 const ema=(a,n)=>{const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e};
 function rsi(c,n){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100}
 const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-y};
@@ -326,20 +330,29 @@ let CAL=null;fetch('calib.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).
 function kalib(x){if(!CAL)return x;const P=CAL.punten;if(x<=P[0][0])return Math.max(.02,Math.min(.97,x*P[0][1]/P[0][0]));if(x>=P[P.length-1][0]){const q=P[P.length-1];return Math.max(.02,Math.min(.97,q[1]+(x-q[0])*(1-q[1])/(1-q[0]||1)))}
   for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i],f=(x-a[0])/(b[0]-a[0]);return Math.max(.02,Math.min(.97,a[1]+f*(b[1]-a[1])))}return x}
 function leerTekst(kort){if(!CAL)return'';const p=CAL.punten.reduce((a,b)=>Math.abs(b[0]-.7)<Math.abs(a[0]-.7)?b:a);
-  return kort?`🧠 Zelflerend: ${CAL.n.toLocaleString('nl-NL')} voorspellingen nagekeken. Kansen zijn daarop bijgesteld.`:
-  `🧠 <b>Zelflerend</b>: de site heeft ${CAL.n.toLocaleString('nl-NL')} eigen voorspellingen van de afgelopen ${CAL.dagen} dagen nagekeken. Als hij ${Math.round(p[0]*100)}% zei, kwam het echt ${Math.round(p[3]*100)}% uit. Alle kansen hier zijn daarop bijgesteld. Elk uur leert hij bij.`}
+  return kort?`🧠 Zelflerend: ${CAL.n.toLocaleString('nl-NL')} voorspellingen${ISBTC?'':' op bitcoin'} nagekeken. Kansen zijn daarop bijgesteld.`:
+  `🧠 <b>Zelflerend</b>: de site heeft ${CAL.n.toLocaleString('nl-NL')} eigen voorspellingen${ISBTC?'':' op bitcoin'} van de afgelopen ${CAL.dagen} dagen nagekeken. Als hij ${Math.round(p[0]*100)}% zei, kwam het echt ${Math.round(p[3]*100)}% uit. Alle kansen hier zijn daarop bijgesteld. Elk uur leert hij bij.`}
+/* muntkeuze: lijst naast de titel, tikken op de tickerbalk, en de naam overal goed zetten */
+$('coin').innerHTML=Object.keys(MUNTEN).map(c=>`<option value="${c}"${c===MUNT?' selected':''}>${c}${c===MUNTEN[c].naam?'':' · '+MUNTEN[c].naam}</option>`).join('');
+$('coin').addEventListener('change',e=>kiesMunt(e.target.value));window.addEventListener('pageshow',()=>{$('coin').value=MUNT});
+$('tick').addEventListener('click',e=>{const b=e.target.closest('[data-munt]');if(b)kiesMunt(b.dataset.munt)});
+$('tick').addEventListener('keydown',e=>{const b=e.key==='Enter'&&e.target.closest('[data-munt]');if(b)kiesMunt(b.dataset.munt)});
+document.querySelectorAll('[data-mc]').forEach(x=>x.textContent=MUNT);
+document.querySelectorAll('a[href="vlucht3d.html"],a[href="slagveld3d.html"]').forEach(a=>a.href=metMunt(a.getAttribute('href')));
+if(!ISBTC){document.title=`Magneet ${MUNT} Live – liquidatie-heatmap en magneten voor ${MI.naam}`;['pEnt','pDoel','pStop'].forEach(k=>$(k).placeholder='');$('pSize').placeholder='';$('ptN').value='';$('ptN').placeholder='automatisch';
+  $('note').textContent=$('note').textContent.replace('Magneet BTC Live','Magneet '+MUNT+' Live').replace('bitcoin-liquidaties',MI.naam+'-liquidaties')}
 const TF={'1m':{lim:500,show:180},'3m':{lim:500,show:160},'5m':{lim:500,show:160},'15m':{lim:400,show:160},'30m':{lim:400,show:140},'1h':{lim:300,show:120},'4h':{lim:200,show:90},'12h':{lim:200,show:80},'1d':{lim:200,show:80},'1w':{lim:150,show:70}};
 let pan=0,yz=1,yOff=0,view='heat',auto=false,zoom=1,tf='15m',K1h=null,data=null,src='',busy=false;
 
 async function get(path,fut){
-  const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&']:['https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&','https://api.binance.com/api/v3/klines?symbol=BTCUSDC&'];
+  const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&']:['https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&','https://api.binance.com/api/v3/klines?symbol='+SYM_S+'&'];
   for(const h of hosts){try{const r=await fetch(h+path,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
 async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true);if(k){src='Binance futures';return k}k=await get(`interval=${iv}&limit=${lim}`,false);src='Binance spot';return k}
 
 /* heatmap: per candle-entry, liquidation level per leverage; band lives from entry until swept */
 function build(K){
   const N=K.length,o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),q=K.map(k=>+k[7]),vol=K.map(k=>+k[5]);
-  const P=c[N-1],step=Math.max(10,Math.round(P*.0012/10)*10),lo=P*.86,nb=Math.ceil(P*.28/step);
+  const P=c[N-1],u=10*(typeof EH==='number'?EH:1),step=Math.max(u,Math.round(P*.0012/u)*u),lo=P*.86,nb=Math.ceil(P*.28/step);
   const grid=Array.from({length:N},()=>new Float32Array(nb)),last=new Float32Array(nb),lastL=new Float32Array(nb),lastS=new Float32Array(nb);
   const idx=p=>Math.floor((p-lo)/step);
   for(let i=0;i<N;i++){const e=(h[i]+l[i]+c[i])/3,w=q[i]*.01;
@@ -404,13 +417,13 @@ function draw(){
    {const k=window.__sig?window.__sig.t+window.__sig.i:'';if(k!==window.__sigK){window.__sigK=k;setTimeout(()=>{try{statShow()}catch(e){}},0)}}
    for(const x of sig){if(x.i<s0)continue;const cx=(x.i-s0)*xw+xw/2,buy=x.t==='B',yy=buy?y(H.l[x.i])+14:y(H.h[x.i])-14;g.fillStyle=buy?'#22d39a':'#ff4d6a';g.beginPath();g.arc(cx,yy,8,0,7);g.fill();g.fillStyle='#0a0716';g.font='800 10px system-ui';g.textAlign='center';g.fillText(x.t,cx,yy+3.5);g.textAlign='left'}}
   g.fillStyle='#1c1540';g.fillRect(cw,0,axis,Hh);g.font='11px system-ui';g.textAlign='left';
-  const st=[100,250,500,1000,2000].find(s=>(pmax-pmin)/s<9)||2000;g.fillStyle='#b9b0e0';
+  const st=ISBTC?[100,250,500,1000,2000].find(s=>(pmax-pmin)/s<9)||2000:asStap(pmax-pmin,9);g.fillStyle='#b9b0e0';
   for(let p=Math.ceil(pmin/st)*st;p<pmax;p+=st){const yy=y(p);g.fillText(fmt(p),cw+6,yy+4);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,yy,cw,1);g.fillStyle='#b9b0e0'}
   const tag=(p,txt,sub,bg,fg)=>{const yy=Math.max(14,Math.min(Hh-14,y(p)));g.fillStyle=bg;const hh=sub?30:18;g.fillRect(cw+2,yy-hh/2,axis-4,hh);g.fillStyle=fg;g.font='700 11px system-ui';g.fillText(txt,cw+6,yy+(sub?-2:4));if(sub){g.font='10px system-ui';g.fillText(sub,cw+6,yy+11)}};
   const used=[y(H.P)];[A.mag,...A.dn,...A.up].filter((z,i,a)=>z&&a.indexOf(z)===i).forEach(z=>{if(z.p>pmin&&z.p<pmax){const yz=y(z.p);if(used.some(u=>Math.abs(u-yz)<32))return;used.push(yz);const m=z===A.mag;g.strokeStyle=m?'#fff':'rgba(255,255,255,.35)';g.setLineDash(m?[]:[3,4]);g.beginPath();g.moveTo(cw*.55,y(z.p));g.lineTo(cw,y(z.p));g.stroke();g.setLineDash([]);
       tag(z.p,usd(z.amt),fmt(z.p),m?'#ffd23f':'#efe7d4','#111')}});
   if(A.mag&&A.mag.p>pmin&&A.mag.p<pmax){const yy=y(A.mag.p);g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(cw*.55,yy-7,cw*.45-2,14);g.beginPath();g.arc(cw-2,yy,7,0,7);g.stroke();g.lineWidth=1}
-  const sd=$('side').value,ent=num($('ent').value);
+  const sd=$('side').value,ent=prn($('ent').value);
   if(!document.body.classList.contains('stream')&&sd!=='none'&&ent>pmin&&ent<pmax){g.strokeStyle='#ffd23f';g.setLineDash([6,4]);g.beginPath();g.moveTo(0,y(ent));g.lineTo(cw,y(ent));g.stroke();g.setLineDash([]);g.fillStyle='#ffd23f';g.font='700 11px system-ui';g.fillText('instap '+fmt(ent),6,y(ent)-4)}
   g.strokeStyle='rgba(255,255,255,.7)';g.setLineDash([2,3]);g.beginPath();g.moveTo(0,y(H.P));g.lineTo(cw,y(H.P));g.stroke();g.setLineDash([]);
   tag(H.P,fmt(H.P),'','#22d39a','#06150f');
@@ -423,7 +436,7 @@ function draw(){
 /* harde val: herkennen op 1u-kaarsen en vergelijken met eerdere vallen (val_stats.json) */
 let VST=null;fetch('val_stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{VST=j;if(data)render()}).catch(()=>{});
 function valZoek(){
-  if(!K1h||!data||!VST)return null;const k=K1h,n=k.length;if(n<40)return null;
+  if(!ISBTC||!K1h||!data||!VST)return null;const k=K1h,n=k.length;if(n<40)return null;
   const h=k.map(x=>+x[2]),l=k.map(x=>+x[3]),c=k.map(x=>+x[4]),v=k.map(x=>+x[5]),off=data.H.P-c[n-1];
   let lo=n-24;for(let i=n-24;i<n;i++)if(l[i]<l[lo])lo=i;if(lo<30)return null;
   let H=0,hi=lo;for(let i=lo-5;i<=lo;i++)if(h[i]>H){H=h[i];hi=i}
@@ -435,7 +448,7 @@ function valZoek(){
   return{H:H+off,L:L+off,drop,bezig:lo===n-1,t0:+k[hi][0],t1:+k[lo][0],lv,plaf,since:since+off}}
 function valBlok(){
   const V=valZoek();if(!V)return'';const tm=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-  const sd=$('side').value,ent=num($('ent').value);
+  const sd=$('side').value,ent=prn($('ent').value);
   const rij=(txt,p,k,ok)=>`<div class="h" style="margin:5px 0"><span>${ok?'✅':'⬜'} ${txt} <b class="num">${fmt(p)}</b></span><b class="num">${k} van 100</b></div>`;
   let h=`<div class="adv" style="border:2px solid #ff4d6a;background:rgba(255,77,106,.08)"><div class="a">⚡ Harde val: van ${fmt(V.H)} naar ${fmt(V.L)} (−${V.drop.toFixed(1).replace('.',',')}%)</div>
   <div class="mute">Tussen ${tm(V.t0)} en ${tm(V.t1+36e5)} · ${V.bezig?'de val is nog bezig':'de bodem houdt nu stand'}</div>
@@ -453,12 +466,12 @@ function valBlok(){
 
 let rustOpen=false;
 function rustKaart(A){
-  const P=A.P,sd=$('side').value,ent=num($('ent').value),sz=num($('size').value)||0,V=valZoek(),r=x=>Math.round(x/10)*10;
+  const P=A.P,sd=$('side').value,ent=prn($('ent').value),sz=num($('size').value)||0,V=valZoek(),r=rond;
   const near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0];
   const plaf=V?V.plaf:(upZ?upZ.p:null),bod=V?V.L:(near?near.p:A.lo24);
   let h='';
   if((sd==='long'||sd==='short')&&ent>0){const pl=sd==='long'?pct(P,ent):pct(ent,P),usdv=sz?(sd==='long'?P-ent:ent-P)*sz:null;
-    h+=`<div class="pos">Jouw ${sd} op ${fmt(ent)}: <span style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}${usdv!==null?` · ${usdv>=0?'+':'−'}$${fmt(Math.abs(usdv))}`:''}</span></div>`}
+    h+=`<div class="pos">Jouw ${sd} op ${fmt(ent)}: <span style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}${usdv!==null?` · ${usdv>=0?'+':'−'}$${heel(Math.abs(usdv))}`:''}</span></div>`}
   const L=[];
   if(plaf)L.push({n:'Plafond',p:plaf,c:'#ffb020'});
   L.push({n:'Koers nu',p:P,c:'#22d39a',now:1});
@@ -478,7 +491,7 @@ function rustKaart(A){
   return h}
 function rustZet(on){document.body.classList.toggle('rustig',on);try{localStorage.setItem('mgRustig',on?'1':'0')}catch(e){}if(data)render();try{window.dispatchEvent(new Event('resize'))}catch(e){}}
 $('rust').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')rustOpen=e.target.open},true);
-$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}else if(a==='vlucht')location.href='vlucht3d.html';else if(a==='deel'){const d={title:'Magneet BTC Live',text:'Waar gaat bitcoin naartoe? Bekijk live de magneet 🧲',url:'https://sc-reas.github.io/magneet-btc/'};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);b.textContent='✓ Link gekopieerd'}catch(e){}}}});
+$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}else if(a==='vlucht')location.href=metMunt('vlucht3d.html');else if(a==='deel'){const d={title:`Magneet ${MUNT} Live`,text:`Waar gaat ${ISBTC?'bitcoin':MI.naam} naartoe? Bekijk live de magneet 🧲`,url:'https://sc-reas.github.io/magneet-btc/'+(ISBTC?'':'?coin='+MUNT)};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);b.textContent='✓ Link gekopieerd'}catch(e){}}}});
 $('rustAan').addEventListener('click',()=>{rustZet(true);scrollTo(0,0)});
 try{if(!document.body.classList.contains('stream')&&localStorage.getItem('mgRustig')!=='0')document.body.classList.add('rustig')}catch(e){if(!document.body.classList.contains('stream'))document.body.classList.add('rustig')}
 
@@ -488,7 +501,7 @@ function advies(A,sd,ent){
   const upZ=A.up.slice().sort((x,y)=>x.p-y.p)[0],ku=upZ?Math.round(A.raakV(P,upZ.p)*100):0;
   const first=(near&&(!upZ||k>ku||(k===ku&&near.sc>=upZ.sc)))?{d:'omlaag',z:near,k}:{d:'omhoog',z:upZ,k:ku};
   const L=[];let kop=first.z?`Eerst verwacht: ${first.d} naar ${fmt(first.z.p)} (${first.k}%)`:'Geen magneet in de buurt: de zones zijn net geraakt';
-  const r=x=>Math.round(x/10)*10;
+  const r=rond;
   if(sd==='short'&&ent>0){const pl=pct(ent,P);
     if(P>emaTop&&A.R6>55){kop='Let op: koers boven de EMA\'s, je short loopt risico';L.push(`Sluit de short, of zet de stop strak op ${fmt(r(Math.max(P,emaTop)*1.004))}`)}
     else if(near&&Math.abs(pct(P,near.p))<.35){kop='Magneet geraakt: tijd om je short te sluiten';L.push(`Sluit nu (margin kopen) rond ${fmt(P)}: ${sg(pl)}`)}
@@ -501,8 +514,8 @@ function advies(A,sd,ent){
   else{if(first.d==='omlaag'&&near){L.push(`Geen nieuwe positie nu. Long pas als ${fmt(near.p)} geraakt is en een 15m-kaars terug boven ${fmt(r(near.p*1.004))} sluit`);L.push(`Stop dan onder de lont, ca. ${fmt(r(near.p*.994))}`)}
     else if(upZ){L.push(`Momentum omhoog. Long alleen bij terugval naar ${fmt(r(emaTop))}, met een stop eronder`)}}
   try{if(SES){if(SES.next.d<=30)L.unshift(`Opening ${SES.next.n} over ${SES.next.d} min: wacht met nieuwe orders tot een kwartier erna`);if(SES.wk)L.unshift('Weekend: weinig volume, magneten worden vaker met een lont geraakt');if(SES.open.includes('New York'))L.push('New York is open: hoogste volume, bewegingen zijn het betrouwbaarst')}}catch(e){}
-  try{const q=JSON.parse(localStorage.getItem('mgDS')||'{}'),K=(sd==='long'||sd==='short')&&ent>0?doelVoorStop(sd,P,num(q.d),num(q.s),A):null;if(K&&!K.fout)L.unshift(`Kans doel ${fmt(num(q.d))} vóór stop ${fmt(num(q.s))}: <b>${Math.round(K.p1*100)}%</b> (zonder trend ${Math.round(K.p0*100)}%)`)}catch(e){}
-  const sz=num($('size').value)||0,h=sz?` · ${(sz/2).toFixed(4).replace('.',',')} BTC`:'',f=sz?` · ${sz.toFixed(4).replace('.',',')} BTC`:'';let plan=[];
+  try{const q=JSON.parse(localStorage.getItem(perMunt('mgDS'))||'{}'),K=(sd==='long'||sd==='short')&&ent>0?doelVoorStop(sd,P,prn(q.d),prn(q.s),A):null;if(K&&!K.fout)L.unshift(`Kans doel ${fmt(prn(q.d))} vóór stop ${fmt(prn(q.s))}: <b>${Math.round(K.p1*100)}%</b> (zonder trend ${Math.round(K.p0*100)}%)`)}catch(e){}
+  const sz=num($('size').value)||0,h=sz?` · ${hoev((sz/2),4)} ${MUNT}`:'',f=sz?` · ${hoev(sz,4)} ${MUNT}`:'';let plan=[];
   if(sd==='short'&&ent>0&&near){const nx2=dn.find(z=>z.p<near.p*.995),k2=nx2?Math.round(A.raakV(P,nx2.p)*100):0;
     plan=[['Deel 1 (50%)','Margin kopen · limiet · magneet 1'+h,r(Math.min(ent,near.p*1.002))]];
     if(nx2&&k2>=50){plan.push(['Deel 2 (50%)',`Margin kopen · limiet · magneet 2 (${k2}%)`+h,r(nx2.p*1.002)]);L.push(`Deel 2 laat je doorlopen naar magneet 2: kans ${k2}% dat de koers verder zakt`)}
@@ -518,7 +531,7 @@ function advies(A,sd,ent){
 }
 
 function render(){
-  const{A}=data,P=A.P,sd=$('side').value,ent=num($('ent').value);
+  const{A}=data,P=A.P,sd=$('side').value,ent=prn($('ent').value);
   $('pNow').textContent=fmt(P);$('p24').textContent=`${sg(A.ch)} · 24u ${fmt(A.lo24)}–${fmt(A.hi24)}`;
   if(A.mag){const k=Math.round(A.raakV(P,A.mag.p)*100);$('box').hidden=view!=='heat';$('bK').textContent=k+'%';$('bB').style.width=k+'%';$('bP').textContent=`${fmt(A.mag.p)} · ${usd(A.mag.amt)} · zonder trend ${Math.round(A.raakB(P,A.mag.p)*100)}% · ≈ ${eta(A,A.mag.p)}`}
   const row=(z,col,lab)=>{const k=Math.round(A.raakV(P,z.p)*100);const mg=z===A.mag;return`<div class="r"${mg?' style="border:2px solid #ffd23f;background:rgba(255,210,63,.12)"':''}><div class="h"><span>${mg?'🧲 ':''}${lab}${mg?' · <b style="color:#ffd23f">MAGNEET</b>':''} <span class="num mute">${fmt(z.p)} (${sg(pct(z.p,P))}) · ${usd(z.amt)} · verwacht ≈ ${eta(A,z.p)}</span></span><b class="num">${k}%</b></div><div class="bar2"><i style="--c:${mg?'#ffd23f':col};width:${k}%"></i></div></div>`};
@@ -540,19 +553,19 @@ async function tick(full){
   if(busy)return;busy=true;
   try{const[K,K1]=await Promise.all([klines(tf,TF[tf].lim),(full||!K1h)?klines('1h',120):Promise.resolve(K1h)]);
     if(!K||!K1)throw 0;K1h=K1;const H=build(K);let bb=false;
-    try{const BI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'}[tf];const r=await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDC&interval=${BI}&limit=${Math.min(1000,TF[tf].lim)}`,{cache:'no-store'});
+    try{const BI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'}[tf];const r=await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${SYM_S}&interval=${BI}&limit=${Math.min(1000,TF[tf].lim)}`,{cache:'no-store'});
       if(r.ok){const j=await r.json(),L=(j.result&&j.result.list)||[];if(L.length){const m={};L.forEach(x=>m[+x[0]]=x);const off=+L[0][4]-H.c[H.N-1];
         for(let i=0;i<H.N;i++){const x=m[+K[i][0]];if(x){H.o[i]=+x[1];H.h[i]=+x[2];H.l[i]=+x[3];H.c[i]=+x[4]}else{H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}}
         H.P=+L[0][4];H.lo+=off;bb=true}}}catch(e){}
-    src=bb?'Koers Bybit BTC/USDC · zones '+src:src;
+    src=bb?'Koers Bybit '+PAAR+' · zones '+src:src;
     const A=analyse(H,K1);data={H,A};render();
     $('dot').className='dot';$('st').textContent=`Live · ${src} · ${new Date().toLocaleTimeString('nl-NL')}`}
   catch(e){$('dot').className='dot err';$('st').textContent='Geen verbinding, nieuwe poging volgt'}
   busy=false}
 
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.tf)return;tf=b.dataset.tf;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
-try{const s=JSON.parse(localStorage.getItem('magneetLive')||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;if(s.size)$('size').value=s.size;const u=new URLSearchParams(location.search);if(u.get('pos')){$('side').value=u.get('pos');$('ent').value=u.get('ent')||'';$('size').value=u.get('size')||'';localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
-['side','ent','size'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('magneetLive',JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}catch(e){}if(data)render()}));
+try{const s=JSON.parse(localStorage.getItem(perMunt('magneetLive'))||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;if(s.size)$('size').value=s.size;const u=new URLSearchParams(location.search);if(u.get('pos')){$('side').value=u.get('pos');$('ent').value=u.get('ent')||'';$('size').value=u.get('size')||'';localStorage.setItem(perMunt('magneetLive'),JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
+['side','ent','size'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem(perMunt('magneetLive'),JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}catch(e){}if(data)render()}));
 new ResizeObserver(()=>draw()).observe($('chart'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
 tick(true);setInterval(()=>tick(false),5000);setInterval(()=>tick(true),300000);
@@ -563,20 +576,20 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/[?&]stream=1/.test(location.search)){document.body.classList.remove('stream');setTimeout(draw,200)}});
 
 /* walvis-radar: grote transacties als bellen */
-const bub=[],seen={id:0},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let wrFut=true,lastMin=[];
+let minQ=1;const bub=[],seen={id:0},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let wrFut=true,lastMin=[];
 async function trades(){
   let r=null;
-  if(wrFut){try{const x=await fetch('https://fapi.binance.com/fapi/v1/aggTrades?symbol=BTCUSDT&limit=300',{cache:'no-store'});if(x.ok)r=await x.json();else wrFut=false}catch(e){wrFut=false}}
-  if(!r){try{const x=await fetch('https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDC&limit=300',{cache:'no-store'});if(x.ok)r=await x.json()}catch(e){}}
-  if(!r)return;const min=wrFut?1:.05,now=Date.now();
+  if(wrFut){try{const x=await fetch('https://fapi.binance.com/fapi/v1/aggTrades?symbol='+SYM_T+'&limit=300',{cache:'no-store'});if(x.ok)r=await x.json();else wrFut=false}catch(e){wrFut=false}}
+  if(!r){try{const x=await fetch('https://data-api.binance.vision/api/v3/aggTrades?symbol='+SYM_S+'&limit=300',{cache:'no-store'});if(x.ok)r=await x.json()}catch(e){}}
+  if(!r)return;const now=Date.now();if(ISBTC)minQ=wrFut?1:.05;else if(r.length){const x=MI.usd/(wrFut?1:20)/+r[0].p,m=Math.pow(10,Math.floor(Math.log10(x)));minQ=Math.round(x/m)*m}const min=minQ;
   for(const t of r){if(t.a<=seen.id)continue;const q=+t.q,p=+t.p;lastMin.push({q,p,sell:t.m,T:t.T});if(seen.id&&q>=min)bub.push({q,sell:t.m,p,x:t.m?1.03:-.03,y:.18+Math.random()*.7,v:.0025+Math.random()*.0025,born:now,tank:q>=min*8})}
   seen.id=Math.max(seen.id,...r.map(t=>t.a));lastMin=lastMin.filter(t=>now-t.T<60000);if(bub.length>90)bub.splice(0,bub.length-90);
-  if(lastMin.length){const big=lastMin.reduce((a,b)=>b.q>a.q?b:a);$('wMax').textContent=`${big.q.toFixed(2).replace('.',',')} BTC`;$('wMax').style.color=big.sell?'var(--red)':'var(--grn)';
-    const b=lastMin.filter(t=>!t.sell).reduce((a,t)=>a+t.q,0),s=lastMin.filter(t=>t.sell).reduce((a,t)=>a+t.q,0);$('wTot').textContent=`${big.sell?'verkoop':'koop'} op ${fmt(big.p)} · minuut: ${b.toFixed(1).replace('.',',')} BTC gekocht, ${s.toFixed(1).replace('.',',')} BTC verkocht`}
+  if(lastMin.length){const big=lastMin.reduce((a,b)=>b.q>a.q?b:a);$('wMax').textContent=`${hoev(big.q,2)} ${MUNT}`;$('wMax').style.color=big.sell?'var(--red)':'var(--grn)';
+    const b=lastMin.filter(t=>!t.sell).reduce((a,t)=>a+t.q,0),s=lastMin.filter(t=>t.sell).reduce((a,t)=>a+t.q,0);$('wTot').textContent=`${big.sell?'verkoop':'koop'} op ${fmt(big.p)} · minuut: ${hoev(b,1)} ${MUNT} gekocht, ${hoev(s,1)} ${MUNT} verkocht`}
 }
 async function druk(){
   let k=null;
-  try{const x=await fetch(wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=15':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1m&limit=15',{cache:'no-store'});if(x.ok)k=await x.json()}catch(e){}
+  try{const x=await fetch(wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&interval=1m&limit=15':'https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&interval=1m&limit=15',{cache:'no-store'});if(x.ok)k=await x.json()}catch(e){}
   if(!k)return;const v=k.reduce((a,x)=>a+ +x[5],0),tb=k.reduce((a,x)=>a+ +x[9],0),p=v?Math.round(tb/v*100):50;
   $('gK').textContent=p+'% koop';$('gK').style.color=p>=50?'var(--grn)':'var(--red)';$('gB').style.width=p+'%';$('gS').style.width=(100-p)+'%';
   $('gT').textContent=p>=58?'Kopers zijn agressief: druk omhoog':p<=42?'Verkopers zijn agressief: druk omlaag':'In balans: geen duidelijke kant'}
@@ -594,12 +607,12 @@ function wrDraw(){
     if((u.sell&&ux<=fx+4)||(!u.sell&&ux>=fx-4)||now-u.born>60000){for(let k=0;k<(u.tank?18:7);k++)boom.push({x:fx+(u.sell?4:-4),y:uy,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,l:1,c:u.sell?'255,90,110':'60,230,170'});bub.splice(i,1);continue}
     const c=u.sell?'#ff4d6a':'#22d39a',dir=u.sell?-1:1,sz=u.tank?9+Math.sqrt(u.q/mxq)*14:4+Math.sqrt(u.q/mxq)*6;g.fillStyle=c;
     if(u.tank){g.fillRect(ux-sz,uy-sz*.55,sz*2,sz*1.1);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(ux-sz,uy+sz*.35,sz*2,sz*.3);g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.moveTo(ux,uy);g.lineTo(ux+dir*sz*1.6,uy);g.stroke();g.lineWidth=1;
-      g.fillStyle='#fff';g.font='700 10px system-ui';g.textAlign='center';g.fillText(u.q.toFixed(1).replace('.',','),ux,uy+3.5)}
+      g.fillStyle='#fff';g.font='700 10px system-ui';g.textAlign='center';g.fillText(hoev(u.q,1),ux,uy+3.5)}
     else{g.beginPath();g.moveTo(ux+dir*sz,uy);g.lineTo(ux-dir*sz,uy-sz*.8);g.lineTo(ux-dir*sz*.4,uy);g.lineTo(ux-dir*sz,uy+sz*.8);g.closePath();g.fill()}}
   for(let i=boom.length-1;i>=0;i--){const p=boom[i];p.x+=p.vx;p.y+=p.vy;p.l-=.035;if(p.l<=0){boom.splice(i,1);continue}g.fillStyle=`rgba(${p.c},${p.l})`;g.beginPath();g.arc(p.x,p.y,2+2*p.l,0,7);g.fill()}
-  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H*.12);g.font='800 12px system-ui';g.textAlign='left';g.fillStyle='#22d39a';g.fillText(`KOPERS ${b.toFixed(1).replace('.',',')} BTC`,8,H*.08);
-  g.textAlign='right';g.fillStyle='#ff4d6a';g.fillText(`${s.toFixed(1).replace('.',',')} BTC VERKOPERS`,W-8,H*.08);
-  g.textAlign='center';g.fillStyle='rgba(255,255,255,.55)';g.font='10px system-ui';g.fillText(`laatste minuut · tank = order vanaf ${wrFut?'8':'0,4'} BTC`,W/2,H-6);
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H*.12);g.font='800 12px system-ui';g.textAlign='left';g.fillStyle='#22d39a';g.fillText(`KOPERS ${hoev(b,1)} ${MUNT}`,8,H*.08);
+  g.textAlign='right';g.fillStyle='#ff4d6a';g.fillText(`${hoev(s,1)} ${MUNT} VERKOPERS`,W-8,H*.08);
+  g.textAlign='center';g.fillStyle='rgba(255,255,255,.55)';g.font='10px system-ui';g.fillText(`laatste minuut · tank = order vanaf ${ISBTC?(wrFut?'8':'0,4'):hoev(minQ*8,1)} ${MUNT}`,W/2,H-6);
   requestAnimationFrame(wrDraw)}
 trades();druk();setInterval(trades,4000);setInterval(druk,15000);requestAnimationFrame(wrDraw);
 
@@ -628,12 +641,12 @@ function beep(n){try{for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx
 function alert2(key,txt){if(!alarm||fired[key]&&Date.now()-fired[key]<600000)return;fired[key]=Date.now();
   $('alBar').hidden=false;$('alBar').textContent=txt+' · '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});beep(4);
   try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
-  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Magneet BTC',{body:txt})}catch(e){}}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Magneet '+MUNT,{body:txt})}catch(e){}}
 $('alBar').addEventListener('click',()=>{$('alBar').hidden=true});
 function checkAlarm(){if(!data)return;{const x=window.__sig;if(x&&Date.now()-x.ms<20*60000)alert2('sig'+tf+x.t+Math.round(x.ms/6e4),`${x.t==='B'?'Koopsignaal':'Verkoopsignaal'} gedetecteerd (${tf}): EMA7 kruist EMA14 ${x.t==='B'?'omhoog':'omlaag'}`)}const A=data.A,P=A.P,near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],emaTop=Math.max(A.E7,A.E14,A.BM);
-  if(near){const d=pct(P,near.p);if(d<=.4&&d>.12)alert2('nadert'+Math.round(near.p),`Koers nadert magneet ${fmt(near.p)} (nog ${d.toFixed(1).replace('.',',')}%)`);if(d<=.12)alert2('raak'+Math.round(near.p),`Magneet ${fmt(near.p)} geraakt: tijd om je orders te checken`)}
-  if(P>emaTop)alert2('trend'+Math.round(emaTop/100),`Koers boven EMA's/BOLL (${fmt(emaTop)}): daling voorbij, stop checken`);
-  const ent=num($('ent').value),sd=$('side').value;if(sd!=='none'&&ent>0){if(sd==='short'?P<=ent:P>=ent)alert2('be'+ent,`Koers op je instap ${fmt(ent)}: break-even`)}}
+  if(near){const d=pct(P,near.p);if(d<=.4&&d>.12)alert2('nadert'+fmt(near.p),`Koers nadert magneet ${fmt(near.p)} (nog ${d.toFixed(1).replace('.',',')}%)`);if(d<=.12)alert2('raak'+fmt(near.p),`Magneet ${fmt(near.p)} geraakt: tijd om je orders te checken`)}
+  if(P>emaTop)alert2('trend'+Math.round(emaTop/(100*EH)),`Koers boven EMA's/BOLL (${fmt(emaTop)}): daling voorbij, stop checken`);
+  const ent=prn($('ent').value),sd=$('side').value;if(sd!=='none'&&ent>0){if(sd==='short'?P<=ent:P>=ent)alert2('be'+ent,`Koers op je instap ${fmt(ent)}: break-even`)}}
 setInterval(checkAlarm,5000);
 
 /* agenda en nieuws: banner bovenin, live tv-popup rond grote momenten */
@@ -657,8 +670,8 @@ feeds();setInterval(feeds,120000);setInterval(showFeeds,30000);
 
 /* oefenen met papiergeld: volgt de regels automatisch, met echte kosten */
 const FEE=.001,HEF=2;let PP={on:false,bal:1000,start:1000,pos:null,trades:[],sweep:null,day:'',strat:'sweep',frac:.2,thr:.95};
-try{const x=JSON.parse(localStorage.getItem('mgPaper')||'null');if(x)PP=Object.assign(PP,x)}catch(e){}
-const ppSave=()=>{try{localStorage.setItem('mgPaper',JSON.stringify(PP))}catch(e){}};
+try{const x=JSON.parse(localStorage.getItem(perMunt('mgPaper'))||'null');if(x)PP=Object.assign(PP,x)}catch(e){}
+const ppSave=()=>{try{localStorage.setItem(perMunt('mgPaper'),JSON.stringify(PP))}catch(e){}};
 const usd2=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 $('ppOn').addEventListener('click',()=>{PP.on=!PP.on;ppSave();ppShow()});
 $('ppStrat').value=PP.strat||'sweep';$('ppThr').value=String(PP.thr||.95);$('ppThr').addEventListener('change',()=>{PP.thr=+$('ppThr').value;ppSave();ppShow()});$('ppFrac').value=String(PP.frac||.2);
@@ -693,7 +706,7 @@ setInterval(ppTick,15000);setTimeout(ppShow,3000);
 
 /* backtest-vakje */
 (async()=>{try{const r=await fetch('backtest.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const B=await r.json();
-  $('btBox').innerHTML=`<div class="mute">Backtest ${esc2(B.van)} t/m ${esc2(B.tot)} · $1.000 start · 2x hefboom · 0,1% kosten per kant · markt in die periode ${sg(B.markt)}</div>`+
+  $('btBox').innerHTML=`<div class="mute">Backtest op bitcoin ${esc2(B.van)} t/m ${esc2(B.tot)} · $1.000 start · 2x hefboom · 0,1% kosten per kant · markt in die periode ${sg(B.markt)}</div>`+
   B.s.map(x=>`<div class="h" style="margin-top:8px"><span>${esc2(x.naam)} <span class="mute">· ${x.trades} trades · ${x.winst}% gewonnen · kosten ${usd2(x.kosten)} · grootste daling ${x.maxdd}%</span></span><b class="num" style="font-size:18px;color:${x.netto>=0?'var(--grn)':'var(--red)'}">${usd2(x.netto)}</b></div>`).join('')+
   `<div style="margin-top:8px;font-weight:700">${B.s.every(x=>x.netto<0)?'Conclusie: nog geen enkele strategie wint na kosten. Niet koppelen aan echt geld.':'Conclusie: zie welke strategie na kosten wint; eerst bevestigen met papiergeld.'}</div>`}catch(e){}})();
 
@@ -705,7 +718,7 @@ const soort=n=>/CPI|Inflatie/i.test(n)?'cpi':/Banen/i.test(n)?'nfp':/Fed/i.test(
 const SNAAM={cpi:'inflatiecijfers',nfp:'banenrapporten',fomc:'Fed-besluiten'};
 const kbar=(lab,a,n,col)=>`<div style="margin:6px 0"><div class="h"><span>${lab}</span><b class="num" style="font-size:18px">${Math.round(a/n*100)}% <span class="mute" style="font-size:13px">(${a} van ${n})</span></b></div><div class="bar2"><i style="--c:${col};width:${Math.round(a/n*100)}%"></i></div></div>`;
 function evList(){const now=Date.now();return EV.map(e=>({...e,ms:Date.parse(e.t)})).filter(e=>e.ms>now-2*86400000).sort((a,b)=>a.ms-b.ms)}
-function evRender(){const L=evList(),box=$('evInfo');if(!L.length||!data)return;evIdx=Math.max(0,Math.min(evIdx,L.length-1));const nx=L[evIdx],A=data.A,P=A.P,k=soort(nx.naam),E=EST&&EST[k];
+function evRender(){const L=evList(),box=$('evInfo');if(!L.length||!data)return;evIdx=Math.max(0,Math.min(evIdx,L.length-1));const nx=L[evIdx],A=data.A,P=A.P,k=soort(nx.naam),E=ISBTC&&EST&&EST[k];
   let h=`<div class="tabs" style="margin:0 0 8px"><button data-big="1" id="evPrev" ${evIdx?'':'disabled'}>‹ Vorige</button><span class="mute" style="align-self:center">${evIdx+1} van ${L.length}</span><button data-big="1" id="evNext" ${evIdx<L.length-1?'':'disabled'}>Volgende ›</button><button data-big="1" id="evClose" style="margin-left:auto">Sluiten</button></div>
   <div style="font-weight:800;font-size:18px">${esc2(nx.naam)}</div><div class="mute">${new Date(nx.ms).toLocaleString('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} (Paramaribo) · ${nx.ms>Date.now()?'over '+dur(nx.ms-Date.now()):'geweest'}</div>`;
   if(E){const R=E.rows,S=E.stats,up=med(R.map(r=>r.hoog60)),dn=med(R.map(r=>r.laag60)),mxU=Math.max(...R.map(r=>r.hoog60)),mxD=Math.min(...R.map(r=>r.laag60));
@@ -723,12 +736,13 @@ function evRender(){const L=evList(),box=$('evInfo');if(!L.length||!data)return;
       ${zs.length?`<li>Magneten in dat bereik: ${zs.map(z=>`<b>${fmt(z.p)}</b> (${Math.round(A.raakV(P,z.p)*100)}%)`).join(', ')}</li>`:'<li>Geen magneten in dat bereik</li>'}
       <li>Trend nu: ${A.b<-.2?'omlaag':A.b>.2?'omhoog':'neutraal'} (RSI6 ${A.R6.toFixed(0)}); het moment kan dat in één klap omdraaien</li>
       ${nx.ms-Date.now()>86400000?'<li class="mute">Dit moment is meer dan een dag weg: de berekening schuift mee met de markt tot het zover is</li>':''}</ul>`;
-    const sd=$('side').value,ent=num($('ent').value);
-    if(sd!=='none'&&ent>0){const emaTop=Math.max(A.E7,A.E14),stop=Math.round(emaTop*1.004/10)*10,inside=sd==='short'?stop<xU:stop>xD;
+    const sd=$('side').value,ent=prn($('ent').value);
+    if(sd!=='none'&&ent>0){const emaTop=Math.max(A.E7,A.E14),stop=rond(emaTop*1.004),inside=sd==='short'?stop<xU:stop>xD;
       h+=`<h2 style="margin-top:12px">Voor jouw ${sd} op ${fmt(ent)}</h2><ul style="color:var(--ink)"><li>Stop rond ${fmt(stop)} ligt ${inside?'<b style="color:var(--red)">binnen</b> de uitschieters: een lont kan je eruit tikken':'buiten de uitschieters: veilig voor een lont'}</li><li>Vóór het moment: verkleinen, winst pakken, of de stop bewust buiten ${fmt(sd==='short'?xU:xD)} met een kleinere positie</li></ul>`}
     h+=`<h2 style="margin-top:12px">Vaste regels</h2><ul style="color:var(--ink)"><li>Geen nieuwe trade van 15 minuten ervoor tot 15 minuten erna</li><li>Niet achter de eerste kaars aan: wacht tot een 15m-kaars sluit</li><li>Een sweep van een magneet met terugkeer is daarna het sterkste signaal</li></ul>`}
+  else if(!ISBTC)h+=`<p>De historie rond dit soort momenten is alleen voor bitcoin berekend. Kies BTC om die te zien. Ook ${MUNT} kan hier hard bewegen: geen nieuwe trade 15 minuten ervoor en erna, check je stop.</p>`;
   else h+=`<p>Voor dit soort moment is nog geen historie berekend. Geen nieuwe trade 15 minuten ervoor en erna, check je stop.</p>`;
-  h+=`<div class="mute" style="margin-top:8px">Bron koersen: Binance BTC/USDT 1-minuut rond elk moment. Historie, geen garantie.</div>`;
+  if(ISBTC)h+=`<div class="mute" style="margin-top:8px">Bron koersen: Binance BTC/USDT 1-minuut rond elk moment. Historie, geen garantie.</div>`;
   box.innerHTML=h;box.hidden=false;
   $('evPrev').onclick=()=>{evIdx--;evRender()};$('evNext').onclick=()=>{evIdx++;evRender()};$('evClose').onclick=()=>{box.hidden=true}}
 function evInfo(){const box=$('evInfo');if(!box.hidden){box.hidden=true;return}evIdx=0;evRender()}
@@ -737,7 +751,7 @@ $('evBar').addEventListener('click',evInfo);$('evBar').addEventListener('keydown
 /* winstdoel in euro: op welke koers sluiten, plus inkomenslijst */
 let FX=0;async function fx(){try{const r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=EURUSDT',{cache:'no-store'});if(r.ok){FX=+(await r.json()).price;$('gFx').textContent=FX.toFixed(4).replace('.',',')}}catch(e){}}
 fx();setInterval(fx,300000);
-function goal(){if(!data||!FX){return}const A=data.A,P=A.P,sd=$('side').value,ent=num($('ent').value),q=num($('size').value),eur=num($('gEur').value)||0,o=$('gOut');
+function goal(){if(!data||!FX){return}const A=data.A,P=A.P,sd=$('side').value,ent=prn($('ent').value),q=num($('size').value),eur=num($('gEur').value)||0,o=$('gOut');
   if(sd==='none'||!(ent>0)||!(q>0)){o.innerHTML='<div class="mute">Vul onder Instellingen je positie, instapprijs en grootte in.</div>';return}
   const want=eur*FX,fee=ent*q*.001,need=want+fee+0,tp=sd==='short'?(ent*q-need)/(q*(1-.001)):(ent*q+need)/(q*(1-.001)),
     mv=pct(tp,P),k=Math.round(A.raakV(P,tp)*100),nu=(sd==='short'?ent-P:P-ent)*q-fee-P*q*.001,
@@ -771,14 +785,14 @@ function sesShow(){SES=sessies();const o=SES.open.length?`Open: ${SES.open.join(
 sesShow();setInterval(sesShow,30000);
 
 /* punten-doel: kans op +X en -X punten, en welke positiegrootte nodig is voor het eurobedrag */
-function punten(){if(!data||!FX)return;const A=data.A,P=A.P,n=num($('ptN').value)||500,e=num($('ptE').value)||500,up=P+n,dn=P-n,ku=Math.round(A.raakV(P,up)*100),kd=Math.round(A.raakV(P,dn)*100),
+function punten(){if(!data||!FX)return;const A=data.A,P=A.P,n=prn($('ptN').value)||(ISBTC?500:rond(P*.0115)),e=num($('ptE').value)||500,up=P+n,dn=P-n,ku=Math.round(A.raakV(P,up)*100),kd=Math.round(A.raakV(P,dn)*100),
   q=(e*FX)/(n-P*.002),q2=num($('size').value)||0,best=kd>ku?'omlaag':'omhoog';
   $('ptOut').innerHTML=`<div class="h"><span>Omhoog naar <span class="num">${fmt(up)}</span></span><b class="num" style="color:var(--grn)">${ku}%</b></div>
   <div class="h" style="margin-top:4px"><span>Omlaag naar <span class="num">${fmt(dn)}</span></span><b class="num" style="color:var(--red)">${kd}%</b></div>
   <ul style="color:var(--ink)"><li>Grootste kans nu: <b>${best}</b> (raakkans binnen 24 uur, met trend)</li>
-  <li>Voor €${e} netto bij ${n} punten heb je <b>${q.toFixed(3).replace('.',',')} BTC</b> nodig (≈ $${fmt(q*P)} positie, kosten meegerekend)</li>
-  ${q2?`<li>Met jouw ${q2.toFixed(4).replace('.',',')} BTC levert ${n} punten ≈ <b>€${Math.round((q2*(n-P*.002))/FX)}</b> op</li>`:''}
-  <li style="color:var(--amb)">Met max 2x hefboom vraagt ${q.toFixed(3).replace('.',',')} BTC ≈ $${fmt(q*P/2)} eigen inleg. Een stop van ${n} punten kost evenveel als de winst</li></ul>`}
+  <li>Voor €${e} netto bij ${ISBTC?n:fmt(n)} punten heb je <b>${hoev(q,3)} ${MUNT}</b> nodig (≈ $${heel(q*P)} positie, kosten meegerekend)</li>
+  ${q2?`<li>Met jouw ${hoev(q2,4)} ${MUNT} levert ${ISBTC?n:fmt(n)} punten ≈ <b>€${Math.round((q2*(n-P*.002))/FX)}</b> op</li>`:''}
+  <li style="color:var(--amb)">Met max 2x hefboom vraagt ${hoev(q,3)} ${MUNT} ≈ $${heel(q*P/2)} eigen inleg. Een stop van ${ISBTC?n:fmt(n)} punten kost evenveel als de winst</li></ul>`}
 ['ptN','ptE','size'].forEach(k=>$(k).addEventListener('input',punten));setInterval(punten,5000);
 
 /* marktconditie, transacties per minuut, dagbereik en 52 weken */
@@ -786,12 +800,12 @@ let ST={tpm:0,vol:0,cond:'',since:0,y:null};
 function condCalc(){if(!K1h)return;const c=K1h.map(k=>+k[4]),t=K1h.map(k=>+k[0]),e=(n)=>{const k=2/(n+1),a=[];let v=c[0];c.forEach((x,i)=>{v=i?x*k+v*(1-k):x;a.push(v)});return a},a7=e(7),a14=e(14);
   const st=i=>a7[i]>a14[i]&&c[i]>a14[i]?'BULLISH':a7[i]<a14[i]&&c[i]<a14[i]?'BEARISH':'NEUTRAAL';const now=st(c.length-1);let i=c.length-1;while(i>0&&st(i-1)===now)i--;
   ST.cond=now;ST.since=Date.now()-t[i]}
-async function stat1m(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=2':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1m&limit=2';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=(await r.json())[0];ST.tpm=+k[8];ST.vol=+k[5]}}catch(e){}}
-async function stat52(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=365':'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&interval=1d&limit=365';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=await r.json();ST.y={lo:Math.min(...k.map(x=>+x[3])),hi:Math.max(...k.map(x=>+x[2]))}}}catch(e){}}
+async function stat1m(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&interval=1m&limit=2':'https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&interval=1m&limit=2';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=(await r.json())[0];ST.tpm=+k[8];ST.vol=+k[5]}}catch(e){}}
+async function stat52(){try{const u=wrFut?'https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&interval=1d&limit=365':'https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&interval=1d&limit=365';const r=await fetch(u,{cache:'no-store'});if(r.ok){const k=await r.json();ST.y={lo:Math.min(...k.map(x=>+x[3])),hi:Math.max(...k.map(x=>+x[2]))}}}catch(e){}}
 function statShow(){if(!data)return;condCalc();const A=data.A,P=A.P,pos=(lo,hi)=>Math.max(0,Math.min(100,(P-lo)/(hi-lo)*100)),col=ST.cond==='BULLISH'?'var(--grn)':ST.cond==='BEARISH'?'var(--red)':'var(--amb)';
   $('stats').innerHTML=`<div class="c"><span class="mute">Marktconditie (1u)</span><b style="color:${col}">${ST.cond||'–'}</b><span class="mute">sinds ${ST.since?dur(ST.since):'–'} geleden</span></div>
   ${(()=>{const x=window.__sig;if(!x)return'';const buy=x.t==='B';return `<div class="c" style="border-color:${buy?'var(--grn)':'var(--red)'}"><span class="mute">Signaal (${tf})</span><b style="color:${buy?'var(--grn)':'var(--red)'}">${buy?'KOOPSIGNAAL':'VERKOOPSIGNAAL'}</b><span class="mute">gedetecteerd ${dur(Date.now()-x.ms)} geleden</span></div>`})()}
-  <div class="c"><span class="mute">Verhandeld laatste minuut</span><b class="num" style="font-size:24px;color:#ffc93c">${ST.vol?ST.vol.toFixed(3).replace('.',',')+' BTC':'–'}</b><span class="mute">${ST.tpm?ST.tpm.toLocaleString('nl-NL')+' transacties':''}</span></div>
+  <div class="c"><span class="mute">Verhandeld laatste minuut</span><b class="num" style="font-size:24px;color:#ffc93c">${ST.vol?hoev(ST.vol,3)+' '+MUNT:'–'}</b><span class="mute">${ST.tpm?ST.tpm.toLocaleString('nl-NL')+' transacties':''}</span></div>
   ${(()=>{const z=1.96*A.sig,u=P*Math.exp(z),l=P*Math.exp(-z);return `<div class="c" style="border-color:#ffd23f"><span class="mute">95% bereik 24u (blijft hierbinnen)</span><b class="num" style="font-size:15px"><span style="color:var(--red)">↓ ${fmt(l)}</span> · <span style="color:var(--grn)">↑ ${fmt(u)}</span></b><span class="mute">${pct(l,P).toFixed(1).replace('.',',')}% / +${pct(u,P).toFixed(1).replace('.',',')}%</span></div>`})()}
   <div class="c"><div class="rngl num"><span>${fmt(A.lo24)}</span><span class="mute" style="font-weight:700">DAGBEREIK</span><span>${fmt(A.hi24)}</span></div><div class="rng"><u style="width:${pos(A.lo24,A.hi24)}%"></u><i style="left:${pos(A.lo24,A.hi24)}%"></i></div></div>
   <div class="c"><div class="rngl num"><span>${ST.y?fmt(ST.y.lo):'–'}</span><span class="mute" style="font-weight:700">52 WEKEN</span><span>${ST.y?fmt(ST.y.hi):'–'}</span></div><div class="rng">${ST.y?`<u style="width:${pos(ST.y.lo,ST.y.hi)}%"></u><i style="left:${pos(ST.y.lo,ST.y.hi)}%"></i>`:''}</div></div>`}
@@ -813,7 +827,7 @@ function uitleg(w,A){const P=A.P,emaTop=Math.max(A.E7,A.E14);
 
 /* handelskalender: per dag hoe gunstig (verwachte beweging per weekdag uit ~80 dagen) + grote momenten + beste uren */
 let KS=null,kOff=0;const WD=['zo','ma','di','wo','do','vr','za'];
-async function kalData(){try{const u='https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000',a=await (await fetch(u)).json(),b=await (await fetch(u+'&endTime='+(a[0][0]-1))).json(),K=b.concat(a);
+async function kalData(){try{const u='https://data-api.binance.vision/api/v3/klines?symbol='+SYM_T+'&interval=1h&limit=1000',a=await (await fetch(u)).json(),b=await (await fetch(u+'&endTime='+(a[0][0]-1))).json(),K=b.concat(a);
   const day={},hr={};for(const k of K){const t=new Date(+k[0]),loc=new Date(t.getTime()-3*3600e3),key=loc.toISOString().slice(0,10),h=loc.getUTCHours(),r=(+k[2]-+k[3])/+k[1]*100;(hr[h]=hr[h]||[]).push(r);const d=day[key]=day[key]||{hi:-1e9,lo:1e9,o:+k[1],wd:loc.getUTCDay()};d.hi=Math.max(d.hi,+k[2]);d.lo=Math.min(d.lo,+k[3])}
   const per=[[],[],[],[],[],[],[]];Object.values(day).forEach(d=>per[d.wd].push((d.hi-d.lo)/d.o*100));const all=[].concat(...per),mAll=med(all);
   KS={wd:per.map(a=>a.length?med(a)/mAll:1),wdPct:per.map(a=>a.length?med(a):0),hr:Object.keys(hr).map(h=>({h:+h,m:med(hr[h])})).sort((x,y)=>y.m-x.m),mAll,n:Object.keys(day).length};kal()}catch(e){}}
@@ -830,7 +844,7 @@ function kDag(key,ev){const dt=new Date(key+'T12:00:00'),wd=dt.getDay(),sc=KS.wd
    <li>Verwachte beweging op een ${dt.toLocaleDateString('nl-NL',{weekday:'long'})}: <b>${KS.wdPct[wd].toFixed(1).replace('.',',')}%</b> van laag tot hoog (gemiddelde dag ${KS.mAll.toFixed(1).replace('.',',')}%) → <b>${sc>=1.15?'zeer gunstig':sc>=.95?'gunstig':'rustig'}</b></li>
    <li>Beste uren (Paramaribo-tijd, grootste bewegingen): ${top.map(t=>`<b>${String(t.h).padStart(2,'0')}:00</b>`).join(', ')}</li>
    ${ev?ev.map(e=>`<li style="color:#ff8a3d"><b>${esc2(e.naam)}</b> om ${new Date(Date.parse(e.t)).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}: veel beweging, wacht 15 min erna en handel de sweep</li>`).join(''):''}
-   ${wd===0||wd===6?'<li>Weekend: minder volume, magneten worden vaker met een lont geraakt</li>':''}</ul><div class="mute">Gebaseerd op ${KS.n} dagen BTC-koers (Binance, per uur). Gunstig = grote beweging, dus doelen halen sneller; het risico is net zo groot.</div>`}
+   ${wd===0||wd===6?'<li>Weekend: minder volume, magneten worden vaker met een lont geraakt</li>':''}</ul><div class="mute">Gebaseerd op ${KS.n} dagen ${MUNT}-koers (Binance, per uur). Gunstig = grote beweging, dus doelen halen sneller; het risico is net zo groot.</div>`}
 $('kPrev').onclick=()=>{kOff--;kal()};$('kNext').onclick=()=>{kOff++;kal()};
 kalData();setInterval(kal,600000);
 
@@ -839,12 +853,12 @@ $('kalBtn2').addEventListener('click',()=>$('kalBtn').click());$('kalBtn').addEv
 document.addEventListener('keydown',e=>{if(e.key==='k'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))$('kalBtn').click();if(e.key==='Escape'){document.body.classList.remove('kalopen');$('evInfo').hidden=true}});
 
 /* BTC per valuta (Binance, laatste volle minuut), andere munten, agendalijst */
-const FXS=[['USD',['BTCUSDT','BTCUSDC','BTCFDUSD']],['EUR',['BTCEUR']],['JPY',['BTCJPY']],['TRY',['BTCTRY']],['BRL',['BTCBRL']],['MXN',['BTCMXN']]];
+const FXS=[['USD',['USDT','USDC','FDUSD']],['EUR',['EUR']],['JPY',['JPY']],['TRY',['TRY']],['BRL',['BRL']],['MXN',['MXN']]].map(([c,a])=>[c,a.filter(q=>!((q==='MXN'&&!['BTC','ETH','SOL'].includes(MUNT))||(MUNT==='TRX'&&(q==='FDUSD'||q==='BRL')))).map(q=>MUNT+q)]).filter(x=>x[1].length);
 async function fxVol(){try{const res=await Promise.all(FXS.map(async([c,syms])=>{let v=0;for(const sy of syms){try{const r=await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sy}&interval=1m&limit=2`,{cache:'no-store'});if(r.ok){const k=await r.json();v+=+k[0][5]}}catch(e){}}return[c,v]}));
   const tot=res.reduce((a,x)=>a+x[1],0)||1,mx=Math.max(...res.map(x=>x[1]),1e-9);
-  $('fxPanel').innerHTML=`<div class="h"><span class="mute">BTC verhandeld vorige minuut (Binance spot)</span><b class="num" style="font-size:20px;color:var(--amb)">${tot.toFixed(2).replace('.',',')}</b></div>`+res.map(([c,v])=>`<div class="fxr"><b>${c}</b><i style="width:${Math.max(2,v/mx*100)}%"></i><span class="num" style="text-align:right">${v.toFixed(2).replace('.',',')}</span><span class="num mute" style="text-align:right">${Math.round(v/tot*100)}%</span></div>`).join('')}catch(e){}}
-async function coins(){try{const L=['ETHUSDT','XRPUSDT','SOLUSDT','BNBUSDT','DOGEUSDT','ADAUSDT','LTCUSDT','TRXUSDT'],r=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(L)),{cache:'no-store'});if(!r.ok)return;const a=await r.json();
-  $('tick').innerHTML=a.map(x=>{const p=+x.lastPrice,c=+x.priceChangePercent;return`<span>${x.symbol.replace('USDT','')}<b class="num">${p<1?p.toFixed(4).replace('.',','):p<100?p.toFixed(2).replace('.',','):fmt(p)}</b> <b class="num" style="color:${c>=0?'var(--grn)':'var(--red)'}">${c>=0?'+':''}${c.toFixed(2).replace('.',',')}%</b></span>`}).join('')}catch(e){}}
+  $('fxPanel').innerHTML=`<div class="h"><span class="mute">${MUNT} verhandeld vorige minuut (Binance spot)</span><b class="num" style="font-size:20px;color:var(--amb)">${hoev(tot,2)}</b></div>`+res.map(([c,v])=>`<div class="fxr"><b>${c}</b><i style="width:${Math.max(2,v/mx*100)}%"></i><span class="num" style="text-align:right">${hoev(v,2)}</span><span class="num mute" style="text-align:right">${Math.round(v/tot*100)}%</span></div>`).join('')}catch(e){}}
+async function coins(){try{const L=['BTCUSDT','ETHUSDT','XRPUSDT','SOLUSDT','BNBUSDT','DOGEUSDT','ADAUSDT','LTCUSDT','TRXUSDT'].filter(x=>x!==SYM_T),r=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(L)),{cache:'no-store'});if(!r.ok)return;const a=await r.json();
+  $('tick').innerHTML=a.map(x=>{const p=+x.lastPrice,c=+x.priceChangePercent;return`<span role="button" tabindex="0" data-munt="${x.symbol.replace('USDT','')}" style="cursor:pointer" title="Toon deze munt">${x.symbol.replace('USDT','')}<b class="num">${p<1?p.toFixed(4).replace('.',','):p<100?p.toFixed(2).replace('.',','):heel(p)}</b> <b class="num" style="color:${c>=0?'var(--grn)':'var(--red)'}">${c>=0?'+':''}${c.toFixed(2).replace('.',',')}%</b></span>`}).join('')}catch(e){}}
 function agShow(){const L=evList().filter(e=>e.ms>Date.now()-3600000).slice(0,4);if(!L.length){$('agList').innerHTML='';return}
   $('agList').innerHTML=`<div class="h"><span class="mute">Agenda</span><button data-big="1" id="agKal" style="min-height:28px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12px">Kalender</button></div>`+L.map((e,i)=>`<div class="h" data-ag="${i}" style="cursor:pointer;margin-top:4px;font-size:13px"><span>${esc2(e.naam)}</span><b class="num" style="font-size:13px;color:${e.ms-Date.now()<86400000?'#ff8a3d':'var(--mute)'}">${new Date(e.ms).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} ${new Date(e.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</b></div>`).join('');
   $('agList').querySelectorAll('[data-ag]').forEach(d=>d.onclick=()=>{const all=evList(),t=L[+d.dataset.ag];evIdx=all.findIndex(x=>x.t===t.t);evRender()});
@@ -886,14 +900,14 @@ function swSet(i){swI=Math.max(0,Math.min(SW.length-1,i));document.documentEleme
 $('ytL').addEventListener('click',()=>swSet(swI+1));$('ytS').addEventListener('click',()=>swSet(swI-1));swSet(swI);
 
 /* tekenen: horizontale lijnen en trendlijnen, bewaard op dit apparaat, alarm bij doorbreken */
-let LN=[],dMode='',dA=null,lastP=0;try{LN=JSON.parse(localStorage.getItem('mgLines')||'[]')}catch(e){}
-const lnSave=()=>{try{localStorage.setItem('mgLines',JSON.stringify(LN))}catch(e){}};
+let LN=[],dMode='',dA=null,lastP=0;try{LN=JSON.parse(localStorage.getItem(perMunt('mgLines'))||'[]')}catch(e){}
+const lnSave=()=>{try{localStorage.setItem(perMunt('mgLines'),JSON.stringify(LN))}catch(e){}};
 const setMode=m=>{dMode=dMode===m?'':m;dA=null;$('dH').classList.toggle('on',dMode==='h');$('dT').classList.toggle('on',dMode==='t');$('chart').style.cursor=dMode?'crosshair':''};
 $('dH').onclick=()=>setMode('h');$('dT').onclick=()=>setMode('t');$('dU').onclick=()=>{LN.pop();lnSave();draw()};$('dX').onclick=()=>{LN=[];lnSave();draw()};
 function mapPt(e){const M=window.__map,r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!M||x>M.cw)return null;
   const p=M.pmin+(M.Hh-y)/M.Hh*(M.pmax-M.pmin),dt=M.t[1]-M.t[0],i=M.s0+(x/M.xw)-.5,t=M.t[0]+i*dt;return{p,t}}
 $('chart').addEventListener('click',e=>{if(!dMode)return;const q=mapPt(e);if(!q)return;
-  if(dMode==='h'){LN.push({k:'h',p:Math.round(q.p)});lnSave();setMode('h');draw();return}
+  if(dMode==='h'){LN.push({k:'h',p:Math.round(q.p/EH)*EH});lnSave();setMode('h');draw();return}
   if(!dA){dA=q;draw();return}LN.push({k:'t',a:dA,b:q});dA=null;lnSave();setMode('t');draw()});
 function drawLines(g){const M=window.__map;if(!M)return;const y=p=>M.Hh-(p-M.pmin)/(M.pmax-M.pmin)*M.Hh,dt=M.t[1]-M.t[0],x=t=>((t-M.t[0])/dt-M.s0+.5)*M.xw;
   g.save();g.lineWidth=1.6;g.font='700 11px system-ui';g.setLineDash([]);
@@ -902,16 +916,16 @@ function drawLines(g){const M=window.__map;if(!M)return;const y=p=>M.Hh-(p-M.pmi
       g.fillStyle='#ff9f1c';[[x1,y1],[x2,y2]].forEach(([a,b])=>{g.beginPath();g.arc(a,b,3,0,7);g.fill()});const pNow=L.a.p+(L.b.p-L.a.p)*((M.t[M.N-1]-L.a.t)/(L.b.t-L.a.t));g.fillText(fmt(pNow),Math.max(4,Math.min(xe-60,x2+6)),Math.max(12,Math.min(M.Hh-4,y(pNow)-4)))}}
   if(dA){g.fillStyle='#ff9f1c';g.beginPath();g.arc(x(dA.t),y(dA.p),4,0,7);g.fill()}
   g.restore()}
-setInterval(()=>{if(!data)return;const P=data.A.P;if(lastP){for(const L of LN){const lv=L.k==='h'?L.p:L.a.p+(L.b.p-L.a.p)*((Date.now()-L.a.t)/(L.b.t-L.a.t));if((lastP-lv)*(P-lv)<0)alert2('ln'+Math.round(lv)+Math.floor(Date.now()/60000),`Koers door jouw ${L.k==='h'?'lijn':'trendlijn'} op ${fmt(lv)}`)}}lastP=P},5000);
+setInterval(()=>{if(!data)return;const P=data.A.P;if(lastP){for(const L of LN){const lv=L.k==='h'?L.p:L.a.p+(L.b.p-L.a.p)*((Date.now()-L.a.t)/(L.b.t-L.a.t));if((lastP-lv)*(P-lv)<0)alert2('ln'+fmt(lv)+Math.floor(Date.now()/60000),`Koers door jouw ${L.k==='h'?'lijn':'trendlijn'} op ${fmt(lv)}`)}}lastP=P},5000);
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='h')setMode('h');if(e.key==='t')setMode('t');if(e.key==='Escape'&&dMode)setMode(dMode)});
 
 /* apart openen */
 {const v=new URLSearchParams(location.search).get('view');if(v){document.body.classList.add('solo','solo-'+v);if(v==='koers'||v==='heat'){auto=false;view=v;}setTimeout(()=>{if(data)render();draw();try{kal()}catch(e){}},300)}}
-$('solo').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const a=document.createElement('a');a.href=v==='slagveld3d'?'slagveld3d.html':location.pathname+'?view='+v;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();e.target.value=''});
+$('solo').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const a=document.createElement('a');a.href=metMunt(v==='slagveld3d'?'slagveld3d.html':location.pathname+'?view='+v);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();e.target.value=''});
 
 /* TradingView-grafiek (Bybit BTC/USDC) met hun eigen tekentools, wisselbaar met onze heatmap */
 const TVI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'};
-function tvwSrc(){return `https://s.tradingview.com/widgetembed/?symbol=BYBIT%3ABTCUSDC&interval=${TVI[tf]||'15'}&theme=dark&style=1&locale=nl_NL&timezone=America%2FParamaribo&withdateranges=1&hidesidetoolbar=0&allow_symbol_change=1&saveimage=1&studies=%5B%22RSI%40tv-basicstudies%22%2C%22BB%40tv-basicstudies%22%5D`}
+function tvwSrc(){return `https://s.tradingview.com/widgetembed/?symbol=BYBIT%3A${SYM_S}&interval=${TVI[tf]||'15'}&theme=dark&style=1&locale=nl_NL&timezone=America%2FParamaribo&withdateranges=1&hidesidetoolbar=0&allow_symbol_change=1&saveimage=1&studies=%5B%22RSI%40tv-basicstudies%22%2C%22BB%40tv-basicstudies%22%5D`}
 function tvwToggle(on){const b=document.body;on=on===undefined?!b.classList.contains('tvon'):on;b.classList.toggle('tvon',on);$('tvw').hidden=!on;$('tvwBtn').classList.toggle('on',on);if(on&&!$('tvwF').src)$('tvwF').src=tvwSrc();if(!on)setTimeout(draw,100)}
 $('tvwBtn').addEventListener('click',()=>tvwToggle());
 $('tf').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(b&&document.body.classList.contains('tvon'))setTimeout(()=>{$('tvwF').src=tvwSrc()},50)});
@@ -939,15 +953,15 @@ if(new URLSearchParams(location.search).get('view')==='tv'){$('tvwF').src=tvwSrc
 
 /* Mijn positie: invullen in elke weergave, ook stream */
 let posStream=true;try{posStream=localStorage.getItem('mgPosStream')!=='0'}catch(e){}
-function posRes(){const sd=$('pSide').value,e=num($('pEnt').value),z=num($('pSize').value)||0,P=data&&data.H?data.H.P:0;
+function posRes(){const sd=$('pSide').value,e=prn($('pEnt').value),z=num($('pSize').value)||0,P=data&&data.H?data.H.P:0;
   if(sd==='none'||!(e>0)||!(P>0)){$('pRes').textContent='';return}const d=sd==='long'?P-e:e-P,usdv=d*z,fee=z*(e+P)*.001;
-  const dv=num($('pDoel').value),st=num($('pStop').value),K=doelVoorStop(sd,P,dv,st,data&&data.A);let kx='';if(K&&K.fout)kx=`<br><span style="color:var(--red)">${K.fout}</span>`;else if(K){const w=Math.abs(dv-e)*z,l=Math.abs(e-st)*z,fe=z*(e+dv)*.001,ev=K.p1*(w-fe)-(1-K.p1)*(l+z*(e+st)*.001);kx=`<br><b>Kans doel vóór stop: ${Math.round(K.p1*100)}%</b> (zonder trend ${Math.round(K.p0*100)}%)${z?`<br>Winst bij doel $${(w-fe).toFixed(2).replace('.',',')} · verlies bij stop $${(l+z*(e+st)*.001).toFixed(2).replace('.',',')}<br>Verwachte uitkomst per trade: <b style="color:${ev>=0?'var(--grn)':'var(--red)'}">${ev>=0?'+':''}$${ev.toFixed(2).replace('.',',')}</b>`:''}`}
-  $('pRes').innerHTML=`Koers ${fmt(P)} · ${d>=0?'+':''}${fmt(Math.round(d))} punten (${(d/e*100).toFixed(2).replace('.',',')}%)${z?` · ${usdv>=0?'+':''}$${usdv.toFixed(2).replace('.',',')} · na kosten ${(usdv-fee)>=0?'+':''}$${(usdv-fee).toFixed(2).replace('.',',')}`:''}`+kx}
+  const dv=prn($('pDoel').value),st=prn($('pStop').value),K=doelVoorStop(sd,P,dv,st,data&&data.A);let kx='';if(K&&K.fout)kx=`<br><span style="color:var(--red)">${K.fout}</span>`;else if(K){const w=Math.abs(dv-e)*z,l=Math.abs(e-st)*z,fe=z*(e+dv)*.001,ev=K.p1*(w-fe)-(1-K.p1)*(l+z*(e+st)*.001);kx=`<br><b>Kans doel vóór stop: ${Math.round(K.p1*100)}%</b> (zonder trend ${Math.round(K.p0*100)}%)${z?`<br>Winst bij doel $${(w-fe).toFixed(2).replace('.',',')} · verlies bij stop $${(l+z*(e+st)*.001).toFixed(2).replace('.',',')}<br>Verwachte uitkomst per trade: <b style="color:${ev>=0?'var(--grn)':'var(--red)'}">${ev>=0?'+':''}$${ev.toFixed(2).replace('.',',')}</b>`:''}`}
+  $('pRes').innerHTML=`Koers ${fmt(P)} · ${d>=0?'+':''}${fmt((d))} punten (${(d/e*100).toFixed(2).replace('.',',')}%)${z?` · ${usdv>=0?'+':''}$${usdv.toFixed(2).replace('.',',')} · na kosten ${(usdv-fee)>=0?'+':''}$${(usdv-fee).toFixed(2).replace('.',',')}`:''}`+kx}
 $('posBtn').addEventListener('click',()=>{$('pSide').value=$('side').value;$('pEnt').value=$('ent').value;$('pSize').value=$('size').value;$('pStream').checked=posStream;posRes();$('posDlg').classList.add('open')});
-['pSide','pEnt','pSize','pDoel','pStop'].forEach(k=>$(k).addEventListener('input',posRes));try{const q=JSON.parse(localStorage.getItem('mgDS')||'{}');$('pDoel').value=q.d||'';$('pStop').value=q.s||''}catch(e){}
+['pSide','pEnt','pSize','pDoel','pStop'].forEach(k=>$(k).addEventListener('input',posRes));try{const q=JSON.parse(localStorage.getItem(perMunt('mgDS'))||'{}');$('pDoel').value=q.d||'';$('pStop').value=q.s||''}catch(e){}
 $('posDlg').addEventListener('click',e=>{if(e.target.id==='posDlg')$('posDlg').classList.remove('open')});
 function posSet(sd,e,z){$('side').value=sd;$('ent').value=e;$('size').value=z;$('size').dispatchEvent(new Event('change'))}
-$('pOk').addEventListener('click',()=>{try{localStorage.setItem('mgDS',JSON.stringify({d:$('pDoel').value,s:$('pStop').value}))}catch(e){}posStream=$('pStream').checked;try{localStorage.setItem('mgPosStream',posStream?'1':'0')}catch(e){}posSet($('pSide').value,$('pEnt').value,$('pSize').value);$('posDlg').classList.remove('open')});
+$('pOk').addEventListener('click',()=>{try{localStorage.setItem(perMunt('mgDS'),JSON.stringify({d:$('pDoel').value,s:$('pStop').value}))}catch(e){}posStream=$('pStream').checked;try{localStorage.setItem('mgPosStream',posStream?'1':'0')}catch(e){}posSet($('pSide').value,$('pEnt').value,$('pSize').value);$('posDlg').classList.remove('open')});
 $('pWis').addEventListener('click',()=>{posSet('none','','');$('posDlg').classList.remove('open')});
 
 /* kans dat doel eerder geraakt wordt dan stop (koersbeweging als random walk, met en zonder trend) */
@@ -963,27 +977,27 @@ $('alm2').addEventListener('click',e=>{e.stopPropagation();$('alm').click()});
 /* Grafieklezing: leest de laatste kaarsen van het gekozen tijdvak zoals een trader */
 function lezing(H){try{if(!H||H.N<40)return'';const N=H.N,c=H.c,o=H.o,h=H.h,l=H.l,v=H.vol;
   const ema=n=>{const k=2/(n+1),a=[];let e=c[0];for(let i=0;i<N;i++){e=i?c[i]*k+e*(1-k):e;a.push(e)}return a};
-  const UL={"kruist bijna omhoog": "De gele lijn (EMA7) is de gemiddelde prijs van de laatste 7 kaarsen: hij volgt de koers snel. De blauwe lijn (EMA14) is het gemiddelde van 14 kaarsen: hij volgt trager. EMA7 is het gemiddelde van de laatste 7 kaarsen, EMA14 van de laatste 14. Komt de snelle lijn (7) van onder door de trage (14), dan stijgt de koers recent sneller dan gemiddeld: de pagina zet dan een B. Kort ervoor zie je het gat tussen de lijnen kleiner worden — dat meldt deze regel. Tip: een B tegen de trend van het uur in valt vaak terug.", "kruist bijna omlaag": "Hetzelfde andersom: de snelle EMA7 zakt door de trage EMA14, de pagina zet dan een S. Vooral sterk als het uur ook BEARISH is.", "(EMA7) boven": "De snelle lijn ligt boven de trage: de laatste kaarsen sluiten gemiddeld hoger dan eerder. Korte trend omhoog. Long past beter dan short.", "(EMA7) onder": "De snelle lijn ligt onder de trage: de laatste kaarsen sluiten gemiddeld lager. Korte trend omlaag. Short past beter dan long.", "Koers tegen EMA28": "EMA28 is het gemiddelde van 28 kaarsen: de middellange trend. Raakt de koers die lijn, dan kiest de markt daar vaak: terugkaatsen (lijn houdt) of erdoor (trend draait). Wacht op de sluiting van de kaars.", "Koers boven EMA28": "De koers ligt boven het gemiddelde van 28 kaarsen: de bredere trend is omhoog. Dalingen naar die lijn worden vaak gekocht.", "Koers onder EMA28": "De koers ligt onder het gemiddelde van 28 kaarsen: de bredere trend is omlaag. Stuiters naar die lijn worden vaak verkocht — daar zet je een short of neem je winst op een long.", "lont boven": "Een lont is het dunne streepje boven of onder het lichaam van de kaars. Een lange lont boven betekent: de koers ging omhoog, maar verkopers duwden hem terug. Dat heet afwijzing; vaak volgt een daling.", "lont onder": "Een lange lont onder betekent: de koers ging omlaag, maar kopers duwden hem terug. Na een magneet heet dat een sweep; vaak volgt een stuiter.", "Volume laatste 8": "Hoe het berekend wordt: van de laatste 8 kaarsen telt de pagina het volume (verhandelde BTC, de balkjes onderaan) van alle groene kaarsen bij elkaar en van alle rode kaarsen bij elkaar. Groen ÷ totaal = het percentage bij stijgende kaarsen. Boven ~55% duwen kopers harder, onder ~45% verkopers. Let op: één grote balk telt zwaar — daarom staat erbij of de grootste balk groen of rood was.", "Sluit een kaars": "De bovengrens is de hoogste top van de laatste 3 kaarsen, de ondergrens de laagste slotkoers van de laatste 3. Een kaars telt pas bij de sluiting (een lont kan nog terugkomen). Sluiting boven de bovengrens = uitbraak omhoog; onder de ondergrens = de beweging is voorbij."},ul=x=>{for(const k in UL)if(x.includes(k))return UL[k];return''};const e7=ema(7),e14=ema(14),e28=ema(28),i=N-1,P=c[i],pc=(a,b)=>(a-b)/b*100,L=[];let sc=0;
+  const UL={"kruist bijna omhoog": "De gele lijn (EMA7) is de gemiddelde prijs van de laatste 7 kaarsen: hij volgt de koers snel. De blauwe lijn (EMA14) is het gemiddelde van 14 kaarsen: hij volgt trager. EMA7 is het gemiddelde van de laatste 7 kaarsen, EMA14 van de laatste 14. Komt de snelle lijn (7) van onder door de trage (14), dan stijgt de koers recent sneller dan gemiddeld: de pagina zet dan een B. Kort ervoor zie je het gat tussen de lijnen kleiner worden — dat meldt deze regel. Tip: een B tegen de trend van het uur in valt vaak terug.", "kruist bijna omlaag": "Hetzelfde andersom: de snelle EMA7 zakt door de trage EMA14, de pagina zet dan een S. Vooral sterk als het uur ook BEARISH is.", "(EMA7) boven": "De snelle lijn ligt boven de trage: de laatste kaarsen sluiten gemiddeld hoger dan eerder. Korte trend omhoog. Long past beter dan short.", "(EMA7) onder": "De snelle lijn ligt onder de trage: de laatste kaarsen sluiten gemiddeld lager. Korte trend omlaag. Short past beter dan long.", "Koers tegen EMA28": "EMA28 is het gemiddelde van 28 kaarsen: de middellange trend. Raakt de koers die lijn, dan kiest de markt daar vaak: terugkaatsen (lijn houdt) of erdoor (trend draait). Wacht op de sluiting van de kaars.", "Koers boven EMA28": "De koers ligt boven het gemiddelde van 28 kaarsen: de bredere trend is omhoog. Dalingen naar die lijn worden vaak gekocht.", "Koers onder EMA28": "De koers ligt onder het gemiddelde van 28 kaarsen: de bredere trend is omlaag. Stuiters naar die lijn worden vaak verkocht — daar zet je een short of neem je winst op een long.", "lont boven": "Een lont is het dunne streepje boven of onder het lichaam van de kaars. Een lange lont boven betekent: de koers ging omhoog, maar verkopers duwden hem terug. Dat heet afwijzing; vaak volgt een daling.", "lont onder": "Een lange lont onder betekent: de koers ging omlaag, maar kopers duwden hem terug. Na een magneet heet dat een sweep; vaak volgt een stuiter.", "Volume laatste 8": "Hoe het berekend wordt: van de laatste 8 kaarsen telt de pagina het volume (verhandelde munten, de balkjes onderaan) van alle groene kaarsen bij elkaar en van alle rode kaarsen bij elkaar. Groen ÷ totaal = het percentage bij stijgende kaarsen. Boven ~55% duwen kopers harder, onder ~45% verkopers. Let op: één grote balk telt zwaar — daarom staat erbij of de grootste balk groen of rood was.", "Sluit een kaars": "De bovengrens is de hoogste top van de laatste 3 kaarsen, de ondergrens de laagste slotkoers van de laatste 3. Een kaars telt pas bij de sluiting (een lont kan nog terugkomen). Sluiting boven de bovengrens = uitbraak omhoog; onder de ondergrens = de beweging is voorbij."},ul=x=>{for(const k in UL)if(x.includes(k))return UL[k];return''};const e7=ema(7),e14=ema(14),e28=ema(28),i=N-1,P=c[i],pc=(a,b)=>(a-b)/b*100,L=[];let sc=0;
   const g=pc(e7[i],e14[i]),gp=pc(e7[i-1],e14[i-1]);
   if(g<0&&gp<g&&Math.abs(g)<.06){L.push(`Gele lijn (EMA7) kruist bijna omhoog door blauwe lijn (EMA14): koopsignaal (B) op komst`);sc+=1}
   else if(g>0&&gp>g&&Math.abs(g)<.06){L.push(`Gele lijn (EMA7) kruist bijna omlaag door blauwe lijn (EMA14): verkoopsignaal (S) op komst`);sc-=1}
   else L.push(g>0?`Gele lijn (EMA7) boven blauwe lijn (EMA14): korte trend omhoog`:`Gele lijn (EMA7) onder blauwe lijn (EMA14): korte trend omlaag`),sc+=g>0?1:-1;
   const d28=pc(P,e28[i]);
-  if(Math.abs(d28)<.12)L.push(`Koers tegen paarse lijn EMA28 (${fmt(Math.round(e28[i]))}): ${e28[i]>e28[i-5]?'steun':'weerstand'} — hier valt de beslissing`);
-  else{L.push(`Koers ${d28>0?'boven':'onder'} paarse lijn EMA28 (${fmt(Math.round(e28[i]))}): middellange trend ${d28>0?'omhoog':'omlaag'}`);sc+=d28>0?1:-1}
-  const k=c[i]>=o[i]?i:i,body=Math.abs(c[k]-o[k])||1,up=h[k]-Math.max(c[k],o[k]),dn=Math.min(c[k],o[k])-l[k];
-  if(up>1.5*body&&up>dn){L.push(`Laatste kaars: lange lont boven — afwijzing rond ${fmt(Math.round(h[k]))}`);sc-=1}
-  else if(dn>1.5*body&&dn>up){L.push(`Laatste kaars: lange lont onder — kopers verdedigen ${fmt(Math.round(l[k]))}`);sc+=1}
+  if(Math.abs(d28)<.12)L.push(`Koers tegen paarse lijn EMA28 (${fmt((e28[i]))}): ${e28[i]>e28[i-5]?'steun':'weerstand'} — hier valt de beslissing`);
+  else{L.push(`Koers ${d28>0?'boven':'onder'} paarse lijn EMA28 (${fmt((e28[i]))}): middellange trend ${d28>0?'omhoog':'omlaag'}`);sc+=d28>0?1:-1}
+  const k=c[i]>=o[i]?i:i,body=Math.abs(c[k]-o[k])||EH,up=h[k]-Math.max(c[k],o[k]),dn=Math.min(c[k],o[k])-l[k];
+  if(up>1.5*body&&up>dn){L.push(`Laatste kaars: lange lont boven — afwijzing rond ${fmt((h[k]))}`);sc-=1}
+  else if(dn>1.5*body&&dn>up){L.push(`Laatste kaars: lange lont onder — kopers verdedigen ${fmt((l[k]))}`);sc+=1}
   let vu=0,vd=0;for(let j=i-7;j<=i;j++){if(c[j]>=o[j])vu+=v[j];else vd+=v[j]}
   const big=Math.max(...v.slice(i-20,i+1)),bi=v.slice(i-20,i+1).indexOf(big)+i-20;
   L.push(`Volume laatste 8 kaarsen: ${Math.round(vu/(vu+vd)*100)}% bij stijgende, ${Math.round(vd/(vu+vd)*100)}% bij dalende kaarsen`+(bi<i-1?` · grootste balk was ${c[bi]<o[bi]?'rood (verkopers)':'groen (kopers)'}`:''));sc+=vu>vd*1.2?1:vd>vu*1.2?-1:0;
   const hi=Math.max(...h.slice(i-3,i+1)),lo=Math.min(...l.slice(i-3,i+1));
   const opH=Math.max(...h.slice(i-2,i+1)),opL=Math.min(...c.slice(i-2,i+1));
   window.__lz={sc,opH,opL,e28:e28[i],vu,vd};const conc=sc>=2?'<b style="color:var(--grn)">Eerder omhoog</b>':sc<=-2?'<b style="color:var(--red)">Eerder omlaag</b>':'<b style="color:var(--amb)">Twijfel — wacht op de sluiting</b>';
-  return `<div class="adv" style="margin-top:8px"><div class="mute">Grafieklezing (${typeof tf==='string'?tf:''}) · ${conc}</div><ul class="pers">${L.map(x=>`<li><details><summary style="cursor:pointer">${x}</summary><div class="mute" style="margin:4px 0 8px;color:var(--ink)">${ul(x)}</div></details></li>`).join('')}<li><details><summary style="cursor:pointer">Sluit een kaars <b>boven ${fmt(Math.round(opH))}</b>: beweging omhoog gaat door. Sluit hij <b>onder ${fmt(Math.round(opL))}</b>: beweging omhoog is voorbij.</summary><div class="mute" style="margin:4px 0 8px;color:var(--ink)">${UL['Sluit een kaars']}</div></details></li><li class="mute" style="font-size:12px">Tik op een regel voor uitleg</li></ul></div>`}catch(e){console.warn('lezing',e);return''}}
+  return `<div class="adv" style="margin-top:8px"><div class="mute">Grafieklezing (${typeof tf==='string'?tf:''}) · ${conc}</div><ul class="pers">${L.map(x=>`<li><details><summary style="cursor:pointer">${x}</summary><div class="mute" style="margin:4px 0 8px;color:var(--ink)">${ul(x)}</div></details></li>`).join('')}<li><details><summary style="cursor:pointer">Sluit een kaars <b>boven ${fmt((opH))}</b>: beweging omhoog gaat door. Sluit hij <b>onder ${fmt((opL))}</b>: beweging omhoog is voorbij.</summary><div class="mute" style="margin:4px 0 8px;color:var(--ink)">${UL['Sluit een kaars']}</div></details></li><li class="mute" style="font-size:12px">Tik op een regel voor uitleg</li></ul></div>`}catch(e){console.warn('lezing',e);return''}}
 
 /* Wat nu: uitleg in gewone taal, elke verversing opnieuw */
-function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=>fmt(Math.round(x/10)*10);
+function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=>fmt(rond(x));
   const dn=A.dn.slice().sort((x,y)=>y.p-x.p),up=A.up.slice().sort((x,y)=>x.p-y.p),d1=dn[0],u1=up[0],k=q=>Math.round(A.raakV(P,q.p)*100);
   const kd=d1?k(d1):0,ku=u1?k(u1):0,cond=(typeof ST!=='undefined'&&ST.cond)||'';
   const F=[`Koers ${fmt(P)}${cond?` · uur ${cond}`:''} · RSI6 (1u) ${Math.round(A.R6)}`];
@@ -993,16 +1007,16 @@ function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=
   if(z.sc<=-2)I.push('Verkopers hebben de overhand: trend en kaarsen wijzen omlaag.');else if(z.sc>=2)I.push('Kopers hebben de overhand: trend en kaarsen wijzen omhoog.');else I.push(`Evenwicht: de trend wijst ${A.E7<A.E14?'omlaag':'omhoog'}, maar ${vp}% van het volume ging naar ${vp>=50?'stijgende':'dalende'} kaarsen.`);
   if(A.R6<30)I.push('RSI onder 30: oververkocht, een stuiter ligt op de loer.');else if(A.R6>70)I.push('RSI boven 70: overkocht, een terugval ligt op de loer.');
   if(kd>ku+15)I.push(`Omlaag is waarschijnlijker dan omhoog (${kd}% tegen ${ku}%).`);else if(ku>kd+15)I.push(`Omhoog is waarschijnlijker dan omlaag (${ku}% tegen ${kd}%).`);
-  I.push(`Beslissing bij de sluiting: boven ${fmt(Math.round(z.opH))} omhoog, onder ${fmt(Math.round(z.opL))} omlaag.`);
+  I.push(`Beslissing bij de sluiting: boven ${fmt((z.opH))} omhoog, onder ${fmt((z.opL))} omlaag.`);
   const D=[];
   if(sd==='short'&&ent>0){D.push(`Short: stop boven ${r(Math.max(z.opH,A.E7)*1.002)}`);if(d1)D.push(`Winst nemen (koop-order) rond ${r(d1.p*1.0005)}`);if(d1&&Math.abs(pct(P,d1.p))<.3)D.push('Zone bijna geraakt: neem (deels) winst')}
   else if(sd==='long'&&ent>0){D.push(`Long: stop onder ${r(Math.min(z.opL,d1?d1.p:z.opL)*.998)}`);if(u1)D.push(`Winst nemen (verkoop-order) rond ${r(u1.p*.9995)}`)}
-  else D.push(`Geen positie: wacht op een ${typeof tf==='string'?tf:''}-sluiting buiten ${fmt(Math.round(z.opL))}–${fmt(Math.round(z.opH))}`);
+  else D.push(`Geen positie: wacht op een ${typeof tf==='string'?tf:''}-sluiting buiten ${fmt((z.opL))}–${fmt((z.opH))}`);
   const li=a=>a.map(x=>`<li>${x}</li>`).join('');
   const kort=z.sc>=2?'omhoog':z.sc<=-2?'omlaag':'twijfel',lang=kd>ku+10||cond==='BEARISH'?'omlaag':ku>kd+10||cond==='BULLISH'?'omhoog':'twijfel';
   let zin;if(kort===lang&&kort!=='twijfel')zin=`Kort én lang wijzen ${kort}: sterk signaal ${kort}.`;
   else if(kort!=='twijfel'&&lang!=='twijfel')zin=`Nu even ${kort}, maar vandaag ${lang}: een ${kort==='omhoog'?'stuiter binnen een daling':'terugval binnen een stijging'}. Niet ${kort==='omhoog'?'long':'short'} gaan; wacht op ${lang==='omlaag'?'een short hoger, bij de lijnen':'een long lager, bij de lijnen'}.`;
-  else zin=`Geen duidelijke richting: niets doen tot de koers boven ${fmt(Math.round(z.opH))} of onder ${fmt(Math.round(z.opL))} sluit.`;
+  else zin=`Geen duidelijke richting: niets doen tot de koers boven ${fmt((z.opH))} of onder ${fmt((z.opL))} sluit.`;
   const kleur=x=>x==='omhoog'?'var(--grn)':x==='omlaag'?'var(--red)':'var(--amb)';
   const top=`<div style="font-size:15px;margin:6px 0 4px"><b>Kort (${typeof tf==='string'?tf:''}):</b> <b style="color:${kleur(kort)}">${kort.toUpperCase()}</b> · <b>Vandaag:</b> <b style="color:${kleur(lang)}">${lang.toUpperCase()}</b></div><div style="font-size:15px;margin-bottom:6px">👉 ${zin}</div>`;
   return `<div class="adv" style="border:2px solid #ffd23f"><div class="mute">Wat nu · ${new Date().toLocaleTimeString('nl-NL')}</div>${top}<div class="mute" style="margin-top:6px"><b>FEIT</b></div><ul class="pers">${li(F)}</ul><div class="mute"><b>INTERPRETATIE</b></div><ul class="pers">${li(I)}</ul><div class="mute"><b>DOEN</b></div><ul class="pers">${D.map(x=>`<li>🔴 ${x}</li>`).join('')}</ul><div class="mute" style="font-size:11px">Informatie, geen financieel advies</div></div>`}catch(e){console.warn('watNu',e);return''}}
@@ -1034,12 +1048,12 @@ const BASIS={
  volw:`<div class="les"><h4>👨‍🏫 Basis: de candlestick</h4>Elke kaars = één periode (15m). Lichaam = open → slot; lont = hoogste en laagste koers. Groen: slot &gt; open. Rood: slot &lt; open.<br>Een patroon zegt iets over <b>wie de controle had</b>, niet over de toekomst. Weeg het altijd tegen <b>de trend van het uur</b>, <b>de zones/magneet</b> en <b>het volume</b>. Een patroon tegen de trend in faalt vaker.<br><i>Opdracht:</i> beoordeel elk patroon hieronder eerst zelf, dan pas het antwoord.</div>`};
 let lesNiv='volw';try{lesNiv=localStorage.getItem('mgLesNiv')||'volw'}catch(e){}
 let LES=[],lesQ={};
-async function lesLoad(){$('lesBody').innerHTML='Laden…';try{const r=await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDC&interval=15&limit=110',{cache:'no-store'});const j=await r.json();
+async function lesLoad(){$('lesBody').innerHTML='Laden…';try{const r=await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol='+SYM_S+'&interval=15&limit=110',{cache:'no-store'});const j=await r.json();
   const K=j.result.list.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})).reverse();lesMake(K)}catch(e){$('lesBody').textContent='Kon de kaarsen niet ophalen. Probeer het zo opnieuw.'}}
 function lesMake(K){const n=K.length,body=k=>Math.abs(k.c-k.o),rng=k=>k.h-k.l,avg=K.reduce((a,k)=>a+rng(k),0)/n,avV=K.reduce((a,k)=>a+k.v,0)/n;
   const ema=(m)=>{const a=[],q=2/(m+1);let e=K[0].c;K.forEach((k,i)=>{e=i?k.c*q+e*(1-q):e;a.push(e)});return a},e7=ema(7),e14=ema(14);
   const F=[],start=Date.now()-24*3600e3;
-  for(let i=15;i<n-4;i++){const k=K[i],p=K[i-1],b=body(k)||1,up=k.h-Math.max(k.o,k.c),dn=Math.min(k.o,k.c)-k.l;if(k.t<start)continue;
+  for(let i=15;i<n-4;i++){const k=K[i],p=K[i-1],b=body(k)||EH,up=k.h-Math.max(k.o,k.c),dn=Math.min(k.o,k.c)-k.l;if(k.t<start)continue;
     const trendDn=K[i-4].c>k.c,trendUp=K[i-4].c<k.c;let typ=null;
     if(dn>2*b&&dn>up*2&&rng(k)>avg*.8&&trendDn)typ='hamer';
     else if(up>2*b&&up>dn*2&&rng(k)>avg*.8&&trendUp)typ='ster';
@@ -1073,21 +1087,21 @@ $('lesDlg').addEventListener('click',e=>{if(e.target.id==='lesDlg')$('lesDlg').c
 
 /* Twee plannen naast elkaar: met de trend en tegen de trend, met kans doel vóór stop en verwachte uitkomst na kosten */
 function plannen(A){try{const H=data&&data.H;if(!H||!A)return'';const P=A.P,i=H.N-1,hi=Math.max(...H.h.slice(i-3,i+1)),lo=Math.min(...H.l.slice(i-3,i+1));
-  const dn=A.dn.slice().sort((x,y)=>y.p-x.p),up=A.up.slice().sort((x,y)=>x.p-y.p),r=x=>Math.round(x/10)*10,down=A.E7<A.E14;
+  const dn=A.dn.slice().sort((x,y)=>y.p-x.p),up=A.up.slice().sort((x,y)=>x.p-y.p),r=rond,down=A.E7<A.E14;
   const mk=(sd,ent,stop,doel,naam,uitleg)=>{const K=doelVoorStop(sd,ent,doel,stop,A);if(!K||K.fout)return null;const w=Math.abs(doel-ent)/ent,l=Math.abs(stop-ent)/ent,fee=.002,ev=K.p1*(w-fee)-(1-K.p1)*(l+fee);
     return{sd,ent,stop,doel,naam,uitleg,k:K.p1,k0:K.p0,rr:w/l,ev}};
   const sh=down?mk('short',r(Math.max(P,A.E7)),r(Math.max(hi,A.E7)*1.004),r((dn[0]||{p:P*.99}).p*1.0005),'Short met de trend','Wacht op een terugtik naar EMA7, verkoop daar'):mk('short',r(P),r(hi*1.002),r((dn[0]||{p:P*.99}).p*1.0005),'Short tegen de trend','Verkopen nu, tegen de stijging in');
   const lg=down?mk('long',r(P),r(lo*.998),r(Math.min((up[0]||{p:A.E14}).p,A.E14)*.9995),'Long tegen de trend (stuiter)','Kopen nu op de bodem, kleine stuiter pakken'):mk('long',r(Math.min(P,A.E7)),r(Math.min(lo,A.E7)*.996),r((up[0]||{p:P*1.01}).p*.9995),'Long met de trend','Wacht op een terugtik naar EMA7, koop daar');
   const L=[sh,lg].filter(Boolean).sort((a,b)=>b.ev-a.ev);if(!L.length)return'';const best=L[0].ev>0.0005?L[0]:null;
   const pc=x=>(x*100).toFixed(2).replace('.',',');
-  return `<div class="adv" style="margin-top:8px"><div class="mute">Twee plannen · per $1.000 eigen geld bij 2x = ${(2000/P).toFixed(3).replace('.',',')} BTC</div>`+L.map(q=>`<div style="border:1px solid ${q===best?'#22d39a':'var(--line)'};border-radius:8px;padding:8px;margin-top:6px"><b style="color:${q.sd==='long'?'var(--grn)':'var(--red)'}">${q.naam}</b>${q===best?' <b style="color:#22d39a">· beste</b>':''}<div class="mute">${q.uitleg}</div>
+  return `<div class="adv" style="margin-top:8px"><div class="mute">Twee plannen · per $1.000 eigen geld bij 2x = ${hoev((2000/P),3)} ${MUNT}</div>`+L.map(q=>`<div style="border:1px solid ${q===best?'#22d39a':'var(--line)'};border-radius:8px;padding:8px;margin-top:6px"><b style="color:${q.sd==='long'?'var(--grn)':'var(--red)'}">${q.naam}</b>${q===best?' <b style="color:#22d39a">· beste</b>':''}<div class="mute">${q.uitleg}</div>
    <div class="num">Instap ${fmt(q.ent)} · stop ${fmt(q.stop)} · doel ${fmt(q.doel)} · verhouding 1 : ${q.rr.toFixed(1).replace('.',',')}</div>
    <div>Kans doel vóór stop <b>${Math.round(q.k*100)}%</b> (zonder trend ${Math.round(q.k0*100)}%) · verwachte uitkomst na kosten <b style="color:${q.ev>=0?'var(--grn)':'var(--red)'}">${q.ev>=0?'+':''}${pc(q.ev)}%</b> per trade (≈ ${q.ev>=0?'+':''}$${(q.ev*2000).toFixed(0)} per $1.000 bij 2x)</div></div>`).join('')+
    `<div style="margin-top:6px">${best?`👉 Volgens de cijfers: <b>${best.naam}</b>. Stop altijd zetten.`:'👉 <b>Geen van beide plannen heeft na kosten een voordeel: geen trade is ook een keuze.</b>'}</div><div class="mute" style="font-size:11px">Rekenvoorbeeld, geen financieel advies</div></div>`}catch(e){console.warn('plannen',e);return''}}
 
 /* liquidatiekaart: geschatte longs onder en shorts boven de koers, uit 7 dagen uur-kaarsen */
 let LQ=null;
-async function lqLaad(){try{const r=await fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=168',{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw 0;
+async function lqLaad(){try{const r=await fetch('https://data-api.binance.vision/api/v3/klines?symbol='+SYM_T+'&interval=1h&limit=168',{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw 0;
   const H=build(await r.json()),lang=[],kort=[];
   for(let j=0;j<H.nb;j++){const d=H.lo+(j+.5)*H.step-H.P;if(Math.abs(d)>H.P*.08)continue;if(d<0&&H.lastL[j])lang.push([d,H.lastL[j]]);if(d>0&&H.lastS[j])kort.push([d,H.lastS[j]])}
   LQ={lang,kort,step:H.step,P:H.P};lqTeken()}catch(e){if(!LQ)$('lqT').textContent='Kaart kon niet laden, nieuwe poging volgt.'}}
@@ -1098,8 +1112,8 @@ function lqTeken(){if(!LQ)return;const cv=$('lqCv'),W=cv.clientWidth,Hh=cv.clien
     const r=a.slice().sort((p,q)=>Math.abs(p[0])-Math.abs(q[0]));if(!r.length)continue;let t=0;g.beginPath();g.moveTo(x(0),ond);for(const[d,v]of r){t+=v;g.lineTo(x(d),ond-t/mc*hg)}const e=r[0][0]<0?0:W;g.lineTo(e,ond-t/mc*hg);g.strokeStyle=col;g.lineWidth=2;g.stroke();g.lineTo(e,ond);g.closePath();g.globalAlpha=.13;g.fill();g.globalAlpha=1}
   g.fillStyle='#3a3070';g.fillRect(0,ond,W,1);g.strokeStyle='#fff';g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(x(0),top-4);g.lineTo(x(0),ond);g.stroke();g.setLineDash([]);
   g.font='700 12px system-ui';g.textAlign='center';g.fillStyle='#fff';g.fillText('nu '+fmt(P),x(0),12);g.textAlign='left';g.fillStyle='#ff8a9d';g.fillText('Longs',2,12);g.textAlign='right';g.fillStyle='#22d39a';g.fillText('Shorts',W-2,12);
-  g.font='11px system-ui';g.fillStyle='#b9b0e0';g.textAlign='center';const st=W<520?2000:1000;for(let p=Math.ceil((P-R)/st)*st;p<P+R;p+=st){const xx=x(p-P);if(xx>20&&xx<W-20)g.fillText(fmt(p),xx,Hh-6)}g.textAlign='left';
-  const piek=a=>{let b=null;for(const[d]of a){const w=a.filter(z=>Math.abs(z[0]-d)<=LQ.step*2.5),v=som(w);if(!b||v>b.v)b={v,p:P+w.reduce((t,z)=>t+z[0]*z[1],0)/v}}return b&&Math.round(b.p/50)*50},pK=piek(LQ.kort),pL=piek(LQ.lang);
+  g.font='11px system-ui';g.fillStyle='#b9b0e0';g.textAlign='center';const st=ISBTC?(W<520?2000:1000):asStap(2*R,W<520?4:8);for(let p=Math.ceil((P-R)/st)*st;p<P+R;p+=st){const xx=x(p-P);if(xx>20&&xx<W-20)g.fillText(fmt(p),xx,Hh-6)}g.textAlign='left';
+  const piek=a=>{let b=null;for(const[d]of a){const w=a.filter(z=>Math.abs(z[0]-d)<=LQ.step*2.5),v=som(w);if(!b||v>b.v)b={v,p:P+w.reduce((t,z)=>t+z[0]*z[1],0)/v}}return b&&Math.round(b.p/(50*EH))*50*EH},pK=piek(LQ.kort),pL=piek(LQ.lang);
   $('lqT').innerHTML=`<div>Boven de koers: meeste <b style="color:var(--grn)">shorts</b> rond <b class="num">${pK?fmt(pK):'–'}</b></div><div>Onder de koers: meeste <b style="color:#ff8a9d">longs</b> rond <b class="num">${pL?fmt(pL):'–'}</b></div>`}
 lqLaad();setInterval(lqLaad,300000);setInterval(lqTeken,5000);window.addEventListener('resize',lqTeken);
 

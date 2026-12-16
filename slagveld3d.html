@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><select id="land" title="Kies een land" aria-label="Land"></select><a href="./" title="Terug naar Magneet BTC Live">← Magneet BTC</a></div>
+<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><select id="land" title="Kies een land" aria-label="Land"></select><a href="./" title="Terug naar Magneet BTC Live">← Magneet <span data-mc>BTC</span></a></div>
 <div class="hud" id="st">
   <div class="m" id="src">Orderboek laden…</div>
   <div class="p" id="px">–</div>
@@ -47,7 +47,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
   <div class="r m"><span>Grootste muur verkopers</span><span id="wa">–</span></div>
   <div class="r m"><span>Koopdruk laatste minuut</span><span id="kd">–</span></div>
   <div id="win">–</div>
-  <div class="m" style="margin-top:4px">1 soldaat ≈ <span id="unit">–</span> BTC · tank = muur ≥ <span id="tk">–</span> BTC</div>
+  <div class="m" style="margin-top:4px">1 soldaat ≈ <span id="unit">–</span> <span data-mc>BTC</span> · tank = muur ≥ <span id="tk">–</span> <span data-mc>BTC</span></div>
 </div>
 <div class="hud" id="rng"><span class="m">Bereik rond de koers</span><button data-r="0.25">±0,25%</button><button data-r="0.5" class="on">±0,5%</button><button data-r="1">±1%</button><button data-r="2">±2%</button><span class="m">Informatie, geen financieel advies</span></div>
 <div class="hud" id="ctl"><button id="bFs" title="Volledig scherm">⤢</button><button id="bIn" title="Inzoomen">+</button><button id="bOut" title="Uitzoomen">−</button><button id="bRot" title="Langzaam draaien">⟳</button><button id="bRe" title="Beginbeeld">↺</button></div>
@@ -55,10 +55,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="munt.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const fmt=n=>n==null||!isFinite(n)?'–':'$'+Math.round(n).toLocaleString('nl-NL');
+const fmt=n=>n==null||!isFinite(n)?'–':'$'+prijs(n);
+document.querySelectorAll('[data-mc]').forEach(x=>x.textContent=MUNT);document.querySelector('#leg a').href=metMunt('./');
 const fq=n=>n>=100?Math.round(n).toLocaleString('nl-NL'):n.toLocaleString('nl-NL',{maximumFractionDigits:1});
 function msg(t){const m=$('msg');m.style.display=t?'block':'none';m.innerHTML=t||''}
 if(!window.THREE){msg('3D kon niet laden (geen verbinding met cdnjs).');throw new Error('no three')}
@@ -270,7 +272,7 @@ function setLand(code){
  if(bnB){S.remove(bnB);S.remove(bnA)}
  bnB=banner('STIEREN','#22d39a','#0a2a1e',code);bnB.position.set(-W*.6,10,-D+4);S.add(bnB);
  bnA=banner('BEREN','#ff4d6a','#2a0a10',code);bnA.position.set(W*.6,10,-D+4);S.add(bnA);
- document.title='Slagveld 3D '+L.em+' '+L.naam+' – Magneet BTC'}
+ document.title='Slagveld 3D '+L.em+' '+L.naam+' – Magneet '+MUNT}
 {let c=qs.get('land');if(!c)try{c=localStorage.getItem('sv3land')}catch(e){}const sel=document.getElementById('land');sel.innerHTML=Object.entries(LANDEN).map(([k,L])=>`<option value="${k}">${L.em} ${L.naam}</option>`).join('');sel.addEventListener('change',()=>setLand(sel.value));setLand(c||'sr')}
 
 /* ---------- eenheden ---------- */
@@ -308,14 +310,14 @@ async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 
 let useFut=true;
 async function loadBook(){
   const lim=RANGE>.01?1000:500;
-  const tries=useFut?[['fut',`https://fapi.binance.com/fapi/v1/depth?symbol=BTCUSDT&limit=${lim}`],['spot',`https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=${lim*2>5000?5000:lim*2}`]]
-                    :[['spot',`https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=${lim*2>5000?5000:lim*2}`]];
+  const tries=useFut?[['fut',`https://fapi.binance.com/fapi/v1/depth?symbol=${SYM_T}&limit=${lim}`],['spot',`https://data-api.binance.vision/api/v3/depth?symbol=${SYM_T}&limit=${lim*2>5000?5000:lim*2}`]]
+                    :[['spot',`https://data-api.binance.vision/api/v3/depth?symbol=${SYM_T}&limit=${lim*2>5000?5000:lim*2}`]];
   for(const[k,u]of tries){try{const j=await getJ(u);if(!j.bids||!j.bids.length)continue;
     BOOK={b:j.bids.map(x=>[+x[0],+x[1]]),a:j.asks.map(x=>[+x[0],+x[1]])};MID=(BOOK.b[0][0]+BOOK.a[0][0])/2;
-    SRC=k==='fut'?'Binance futures BTCUSDT':'Binance spot BTCUSDT';if(k==='spot')useFut=false;msg('');return true}catch(e){}}
+    SRC=k==='fut'?'Binance futures '+SYM_T:'Binance spot '+SYM_T;if(k==='spot')useFut=false;msg('');return true}catch(e){}}
   return false}
 async function loadTrades(){
-  const u=useFut?'https://fapi.binance.com/fapi/v1/aggTrades?symbol=BTCUSDT&limit=500':'https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDT&limit=500';
+  const u=useFut?'https://fapi.binance.com/fapi/v1/aggTrades?symbol='+SYM_T+'&limit=500':'https://data-api.binance.vision/api/v3/aggTrades?symbol='+SYM_T+'&limit=500';
   try{const t=await getJ(u),now=Date.now();let b=0,s=0,nb=0,ns=0;
     for(const x of t){if(now-x.T>60000)continue;const q=+x.q;if(x.m)s+=q;else b+=q;
       if(x.a>lastAgg&&lastAgg){if(x.m)ns+=q;else nb+=q}}
@@ -328,9 +330,9 @@ function layout(){
   const sides={b:BOOK.b.filter(x=>x[0]>=MID*(1-RANGE)),a:BOOK.a.filter(x=>x[0]<=MID*(1+RANGE))};
   const tot={b:sides.b.reduce((s,x)=>s+x[1],0),a:sides.a.reduce((s,x)=>s+x[1],0)};
   // eenheid: zodat de grootste kant ~MAXS*0.8 soldaten heeft, afgerond op 0,1 / 0,25 / 0,5 / 1 / 2 / 5 …
-  const raw=Math.max(tot.b,tot.a)/(MAXS*.8)||1,steps=[.05,.1,.25,.5,1,2,5,10,20,50];const unit=steps.find(s=>s>=raw)||50;
+  const raw=Math.max(tot.b,tot.a)/(MAXS*.8)||1,steps=[.05,.1,.25,.5,1,2,5,10,20,50];const unit=ISBTC?steps.find(s=>s>=raw)||50:asStap(raw,1);
   // tank-drempel: minstens 8 BTC, en groot t.o.v. het boek
-  const all=sides.b.concat(sides.a).map(x=>x[1]).sort((p,q)=>q-p);const thr=Math.max(8,all[Math.min(all.length-1,MAXT*2)]||8);
+  const all=sides.b.concat(sides.a).map(x=>x[1]).sort((p,q)=>q-p);const ond=ISBTC?8:MI.usd*8/MID,thr=Math.max(ond,all[Math.min(all.length-1,MAXT*2)]||ond);
   for(const k of['b','a']){
     const A=army[k],band=new Array(BANDS).fill(0),tanks=[];
     for(const[p,q]of sides[k]){const d=Math.abs(p-MID)/MID/RANGE;const i=Math.min(BANDS-1,Math.floor(d*BANDS));
@@ -344,26 +346,26 @@ function layout(){
     A.tgt=tgt;
     while(A.cur.length<tgt.length){const t=tgt[A.cur.length];A.cur.push({x:t[0]+(k==='b'?-W*.6:W*.6)*rnd(A.cur.length+5),z:t[1],ph:rnd(A.cur.length+77)*6.28,fire:0})}
     A.n=tgt.length;
-    A.tanks=tanks.map(([p,q])=>({x:xOf(p)+(k==='b'?-2:2),z:(rnd(Math.round(p*10)%9973)*2-1)*(D-6),p,q}));
+    A.tanks=tanks.map(([p,q])=>({x:xOf(p)+(k==='b'?-2:2),z:(rnd(Math.round(p/EH*10)%9973)*2-1)*(D-6),p,q}));
     A.tot=tot[k];A.wall=sides[k].reduce((m,x)=>x[1]>m[1]?x:m,[0,0])}
   $('unit').textContent=unit.toLocaleString('nl-NL');$('tk').textContent=Math.round(thr).toLocaleString('nl-NL');
   // paaltjes: ronde prijzen
-  const span=MID*RANGE,st=[10,25,50,100,250,500,1000,2500].find(s=>span/s<=5)||5000;
+  const span=MID*RANGE,st=ISBTC?[10,25,50,100,250,500,1000,2500].find(s=>span/s<=5)||5000:asStap(span,5);
   if(st!==poleStep){poles.forEach(p=>{S.remove(p.m);S.remove(p.l)});poles.length=0;poleStep=st}
   const want=[];for(let p=Math.ceil(MID*(1-RANGE)/st)*st;p<=MID*(1+RANGE);p+=st)want.push(p);
   for(const p of poles.slice())if(!want.includes(p.p)){S.remove(p.m);S.remove(p.l);poles.splice(poles.indexOf(p),1)}
-  for(const p of want)if(!poles.find(q=>q.p===p)){const m=new THREE.Mesh(poleG,poleM),l=label('$'+p.toLocaleString('nl-NL'));m.castShadow=true;S.add(m,l);poles.push({p,m,l,x:xOf(p)})}
+  for(const p of want)if(!poles.find(q=>q.p===p)){const m=new THREE.Mesh(poleG,poleM),l=label(fmt(p));m.castShadow=true;S.add(m,l);poles.push({p,m,l,x:xOf(p)})}
   hud()}
 
 function hud(){
   const b=army.b.tot||0,a=army.a.tot||0,t=b+a||1;
   $('src').textContent=SRC+' · orderboek ±'+(RANGE*100).toLocaleString('nl-NL')+'% · elke 2 s';
   $('px').textContent=fmt(MID);
-  $('bq').textContent=fq(b)+' BTC';$('aq').textContent=fq(a)+' BTC';
+  $('bq').textContent=fq(b)+' '+MUNT;$('aq').textContent=fq(a)+' '+MUNT;
   $('bb').style.width=(b/t*100)+'%';$('ba').style.width=(a/t*100)+'%';
-  $('wb').textContent=army.b.wall&&army.b.wall[1]?fq(army.b.wall[1])+' BTC @ '+fmt(army.b.wall[0]):'–';
-  $('wa').textContent=army.a.wall&&army.a.wall[1]?fq(army.a.wall[1])+' BTC @ '+fmt(army.a.wall[0]):'–';
-  const tb=TRD.buy+TRD.sell;$('kd').textContent=tb?Math.round(TRD.buy/tb*100)+'% kopen ('+fq(tb)+' BTC)':'–';
+  $('wb').textContent=army.b.wall&&army.b.wall[1]?fq(army.b.wall[1])+' '+MUNT+' @ '+fmt(army.b.wall[0]):'–';
+  $('wa').textContent=army.a.wall&&army.a.wall[1]?fq(army.a.wall[1])+' '+MUNT+' @ '+fmt(army.a.wall[0]):'–';
+  const tb=TRD.buy+TRD.sell;$('kd').textContent=tb?Math.round(TRD.buy/tb*100)+'% kopen ('+fq(tb)+' '+MUNT+')':'–';
   const r=b/t,w=$('win');
   if(r>.58){w.textContent='Stieren in de meerderheid ('+Math.round(r*100)+'%)';w.style.color='var(--grn)'}
   else if(r<.42){w.textContent='Beren in de meerderheid ('+Math.round((1-r)*100)+'%)';w.style.color='var(--red)'}

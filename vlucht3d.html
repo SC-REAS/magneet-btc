@@ -42,19 +42,22 @@ body.shorts #top,body.shorts #knop,body.shorts #merk{display:none}
 <body>
 <canvas id="c"></canvas>
 <div id="laad">Grafiek laden…</div>
-<div class="hud" id="top"><div class="p" id="pNu">–</div><div class="m" id="mag">🧲 –</div><div class="s" id="sub">Vlieg door de bitcoin-grafiek · live</div></div>
-<div id="hook">Waar gaat bitcoin<br>vandaag naartoe?<small id="hookP"></small></div>
+<div class="hud" id="top"><div class="p" id="pNu">–</div><div class="m" id="mag">🧲 –</div><div class="s" id="sub">Vlieg door de <span data-mn>bitcoin</span>-grafiek · live</div></div>
+<div id="hook">Waar gaat <span data-mn>bitcoin</span><br>vandaag naartoe?<small id="hookP"></small></div>
 <div id="antw"></div>
-<div id="cta">Elke dag de magneet 🧲 Magneet BTC Live<small>educatief · geen financieel advies</small></div>
+<div id="cta">Elke dag de magneet 🧲 Magneet <span data-mc>BTC</span> Live<small>educatief · geen financieel advies</small></div>
 <div class="hud" id="knop"><button id="bP">⏸</button><button id="bR">↻</button><button id="bD">📤 Deel</button><a href="?shorts=1">🎬 Shorts</a><a href="./">←</a></div>
-<div class="hud" id="merk">Magneet BTC Live · Made by Jeffrey Pengel · geen financieel advies</div>
+<div class="hud" id="merk">Magneet <span data-mc>BTC</span> Live · Made by Jeffrey Pengel · geen financieel advies</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="munt.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 if(/[?&]stream=1/.test(location.search))document.body.classList.add('stream');
 const SHORTS=/[?&]shorts=1/.test(location.search);if(SHORTS)document.body.classList.add('shorts');
-const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
+const fmt=prijs;
+document.querySelectorAll('[data-mc]').forEach(x=>x.textContent=MUNT);if(!ISBTC)document.querySelectorAll('[data-mn]').forEach(x=>x.textContent=MI.naam);document.title='Vlucht 3D – Magneet '+MUNT;
+document.querySelectorAll('#knop a').forEach(a=>a.href=metMunt(a.getAttribute('href')));
 /* rekenkern: gekopieerd uit index.html (build/analyse) */
 const pct=(a,b)=>(a-b)/b*100;
 const ema=(a,n)=>{const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e};
@@ -63,7 +66,7 @@ const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t
 const LEV=[[10,.3],[25,.3],[50,.25],[100,.15]];
 function build(K){
   const N=K.length,o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),q=K.map(k=>+k[7]),vol=K.map(k=>+k[5]);
-  const P=c[N-1],step=Math.max(10,Math.round(P*.0012/10)*10),lo=P*.86,nb=Math.ceil(P*.28/step);
+  const P=c[N-1],u=10*(typeof EH==='number'?EH:1),step=Math.max(u,Math.round(P*.0012/u)*u),lo=P*.86,nb=Math.ceil(P*.28/step);
   const grid=Array.from({length:N},()=>new Float32Array(nb)),last=new Float32Array(nb),lastL=new Float32Array(nb),lastS=new Float32Array(nb);
   const idx=p=>Math.floor((p-lo)/step);
   for(let i=0;i<N;i++){const e=(h[i]+l[i]+c[i])/3,w=q[i]*.01;
@@ -96,7 +99,7 @@ function analyse(H,K1){
 }
 
 async function get(path,fut){
-  const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&']:['https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDC&','https://api.binance.com/api/v3/klines?symbol=BTCUSDC&'];
+  const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&']:['https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&','https://api.binance.com/api/v3/klines?symbol='+SYM_S+'&'];
   for(const h of hosts){try{const r=await fetch(h+path,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
 async function klines(iv,lim){return await get(`interval=${iv}&limit=${lim}`,true)||await get(`interval=${iv}&limit=${lim}`,false)}
 let CAL=null;fetch('calib.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.punten&&j.punten.length>=3)CAL=j}).catch(()=>{});
@@ -193,18 +196,18 @@ function bouw(H,A){
   $('pNu').textContent=fmt(H.P);
   $('mag').textContent=mag?`🧲 Magneet ${fmt(mag.p)} · kans ${Math.round(A.raakV(A.P,mag.p)*100)}% binnen 24 uur`:'Geen magneet in de buurt';
   $('sub').textContent=`Elke kaars is een huisje op zijn kavel: groen dak = omhoog, rood dak = omlaag · live · ${new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}`;
-  $('hookP').textContent='Bitcoin nu: $'+fmt(H.P);
+  $('hookP').textContent=MI.naam+' nu: $'+fmt(H.P);
   $('antw').innerHTML=mag?`🧲 Magneet: $${fmt(mag.p)}<small>${mag.p<H.P?'onder':'boven'} de koers · kans ${Math.round(A.raakV(A.P,mag.p)*100)}% binnen 24 uur</small>`:'Geen magneet in de buurt';
   $('laad').style.display='none'}
 
 async function laad(){try{const[K,K1]=await Promise.all([klines('15m',400),klines('1h',120)]);if(!K||!K1)throw 0;const H=build(K);
-  try{const r=await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDC',{cache:'no-store'});if(r.ok){const j=await r.json(),p=+j.result.list[0].lastPrice;if(p>0){const off=p-H.c[H.N-1];for(let i=0;i<H.N;i++){H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}H.lo+=off;H.P=p}}}catch(e){}
+  try{const r=await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol='+SYM_S,{cache:'no-store'});if(r.ok){const j=await r.json(),p=+j.result.list[0].lastPrice;if(p>0){const off=p-H.c[H.N-1];for(let i=0;i<H.N;i++){H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}H.lo+=off;H.P=p}}}catch(e){}
   bouw(H,analyse(H,K1))}catch(e){$('laad').textContent='Geen verbinding, nieuwe poging volgt';$('laad').style.display='flex'}}
 
 /* vliegen */
 let t=0,pauze=false,sleep=null,yaw=0,pitch=0;const DUUR=38;
 $('bP').onclick=()=>{pauze=!pauze;$('bP').textContent=pauze?'▶':'⏸'};$('bR').onclick=()=>{t=0;yaw=pitch=0};
-$('bD').onclick=()=>{const d={title:'Magneet BTC – Vlucht 3D',text:'Vlieg door de bitcoin-grafiek naar de magneet 🧲',url:'https://sc-reas.github.io/magneet-btc/vlucht3d.html'};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);$('bD').textContent='✓ Link gekopieerd'}catch(e){}}};
+$('bD').onclick=()=>{const d={title:`Magneet ${MUNT} – Vlucht 3D`,text:`Vlieg door de ${ISBTC?'bitcoin':MI.naam}-grafiek naar de magneet 🧲`,url:'https://sc-reas.github.io/magneet-btc/vlucht3d.html'+(ISBTC?'':'?coin='+MUNT)};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);$('bD').textContent='✓ Link gekopieerd'}catch(e){}}};
 cv.addEventListener('pointerdown',e=>{sleep={x:e.clientX,y:e.clientY,yaw,pitch}});addEventListener('pointerup',()=>sleep=null);
 addEventListener('pointermove',e=>{if(!sleep)return;yaw=sleep.yaw-(e.clientX-sleep.x)*.005;pitch=Math.max(-1,Math.min(1,sleep.pitch-(e.clientY-sleep.y)*.004))});
 let vorig=performance.now();

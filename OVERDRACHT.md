@@ -17,6 +17,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | Bestand | Inhoud |
 |---|---|
 | `index.html` | De hele pagina (HTML, CSS, JavaScript in één bestand) |
+| `munt.js` | Muntkeuze, gedeeld door alle drie de pagina's: lijst met munten (decimalen, rekenstap, ordergrens), prijsopmaak, opslag per munt. Nieuwe munt = één regel in `MUNTEN` |
 | `events.json` | Agenda: CPI, banenrapport, Fed-besluiten (tijd in UTC, bron bls.gov / federalreserve.gov) |
 | `news.json` | Nieuwsbanner, elk uur bijgewerkt door de geplande taak |
 | `backtest.json` | Uitslag backtest (vakje onder Oefenen) |
@@ -72,6 +73,8 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Rustig scherm** (standaard aan, onthouden op het apparaat): alleen koers, eigen positie, prijsladder (instap, plafond, koers, bodem, magneet), één zin in gewone taal, grafiek met 15m/1u/4u. Knop "Alles tonen" geeft de volledige pagina, knop "🧘 Rustig scherm" terug. Niet in streamweergave
 
 - **Zelflerend** (14 dec 2026): eerste meting over 11.328 eigen voorspellingen (60 dagen) liet zien dat hoge kansen te optimistisch waren (95% → echt 84%, 65% → 57%) en lage te somber (5% → 10%). De pagina toont de bijgestelde kans; regel "🧠 Zelflerend" in het rustige scherm en boven de raakkanslijst
+
+- **Muntkeuze** (16 dec 2026): lijst naast de titel (BTC, ETH, SOL, XRP, BNB, DOGE, ADA, LTC, TRX), ook via de tickerbalk of `?coin=ETH`; onthouden op het apparaat. Streamweergave en Shorts blijven BTC tenzij `coin` in de link staat. BTC = Bybit BTC/USDC, andere munten = MUNT/USDT. Positie, lijnen en oefengeld per munt apart (opslagnaam + `_ETH`). Wisselen laadt de pagina opnieuw (alarm daarna weer aanzetten). Alleen op bitcoin gemeten en daarom verborgen of zo benoemd bij andere munten: Harde val, historie bij agendamomenten, backtest. De bijstelling uit `calib.json` is op BTC gemeten; nagerekend over 59 dagen verbetert hij ook bij de andere acht munten de kansen (Brier lager)
 
 ## Geplande taak
 
