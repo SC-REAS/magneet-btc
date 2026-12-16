@@ -158,7 +158,7 @@ body.stream #liqk{display:none}
 body.stream #box{top:34px;max-width:300px}body.stream #bP{white-space:normal;overflow-wrap:break-word}
 body.rustig #stats,body.rustig #tick,body.rustig #mobAdv,body.rustig #left,body.rustig #side2,body.rustig #goal,body.rustig #kal,body.rustig #paper,body.rustig #nwList,body.rustig #set,body.rustig #note,body.rustig #box,body.rustig #sess{display:none!important}
 body.rustig #tf>*:not([data-tf="15m"]):not([data-tf="1h"]):not([data-tf="4h"]){display:none!important}
-body.rustig #tf+.tabs>*:not(#vHeat):not(#vKoers){display:none!important}
+body.rustig #tf+.tabs>*:not(#vHeat):not(#vKoers):not(#bronBtn){display:none!important}
 body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
 #rust{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 #rust .pos{font-size:17px;font-weight:700;margin-bottom:10px}
@@ -196,13 +196,13 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
   <div class="chart" id="chart">
     <canvas id="cv"></canvas><canvas id="cvx" style="pointer-events:none"></canvas>
     <div class="box" id="box" hidden>
-      <div class="t">LIQUIDATIE-HEATMAP<br>KANS OM MAGNEET TE RAKEN (MET TREND)</div>
+      <div class="t">LIQUIDATIE-HEATMAP<span id="bronT"></span><br>KANS OM MAGNEET TE RAKEN (MET TREND)</div>
       <div class="k num" id="bK">–</div>
       <div class="bar"><i id="bB"></i></div>
       <div class="num" style="font-weight:700" id="bP">–</div>
     </div>
   </div>
-  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="rustAan" style="font-weight:700">🧘 Rustig scherm</button><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="vlucht3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:#6fb8ff;color:#111;font-weight:800;text-decoration:none">✈️ Vlucht 3D</a><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="rustAan" style="font-weight:700">🧘 Rustig scherm</button><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="vlucht3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:#6fb8ff;color:#111;font-weight:800;text-decoration:none">✈️ Vlucht 3D</a><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button id="bronBtn" title="Heatmap wisselen tussen Binance en Coinbase">Bron: Binance</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
 
   <div id="liqk">
     <h2>Liquidatiekaart <span class="mute" style="font-weight:400">· laatste 7 dagen</span></h2>
@@ -293,7 +293,7 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
   </div>
   </div>
   <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare Binance-data</div>
-  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
+  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Met de knop Bron reken je de heatmap uit met de handel op Coinbase (spot, in dollars) in plaats van Binance. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
 </div>
 <div id="tv" hidden style="position:fixed;right:14px;bottom:14px;width:min(420px,92vw);aspect-ratio:16/9;z-index:50;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);border:2px solid #ffd23f;background:#000">
   <button id="tvX" style="position:absolute;right:6px;top:6px;z-index:2;min-height:32px;padding:2px 10px;border-radius:8px;border:0;background:#ffd23f;color:#111;font-weight:800">Sluiten</button>
@@ -349,6 +349,22 @@ async function get(path,fut){
   for(const h of hosts){try{const r=await fetch(h+path,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
 async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true);if(k){src='Binance futures';return k}k=await get(`interval=${iv}&limit=${lim}`,false);src='Binance spot';return k}
 
+/* Coinbase als bron voor de heatmap (spot, MUNT/USD). Coinbase geeft max 300 kaarsen per keer en niet elk tijdvak:
+   3m, 30m, 4u, 12u en 1w worden uit kleinere kaarsen samengesteld. Historie blijft in het geheugen, daarna alleen het laatste stuk */
+let bron='binance';const CBG={'1m':[60,1],'3m':[60,3],'5m':[300,1],'15m':[900,1],'30m':[900,2],'1h':[3600,1],'4h':[3600,4],'12h':[21600,2],'1d':[86400,1],'1w':[86400,7]},CBC={},cbKan=MUNT!=='TRX';
+async function cbStuk(g,e){const r=await fetch(`https://api.exchange.coinbase.com/products/${MUNT}-USD/candles?granularity=${g}&start=${new Date((e-299*g)*1000).toISOString()}&end=${new Date(e*1000).toISOString()}`,{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function cbKaarsen(iv,lim){const[g,f]=CBG[iv],nu=Math.floor(Date.now()/1000/g)*g,n=(lim+1)*f,C=CBC[g]=CBC[g]||{m:new Map(),van:0,tot:0},van=nu-(n-1)*g;
+  // ontbrekend stuk aan het begin, plus altijd het nieuwste stuk
+  const ends=[];const gat=!C.tot||nu-C.tot>298*g;if(gat){C.m.clear();C.van=Infinity}
+  for(let e=nu;e>=van;e-=300*g)if(e===nu||C.van>Math.max(van,e-299*g))ends.push(e);
+  const L=[];for(let i=0;i<ends.length;i+=3)L.push(...await Promise.all(ends.slice(i,i+3).map(e=>cbStuk(g,e))));
+  L.flat().forEach(x=>C.m.set(x[0],x));if(!C.m.size)return null;C.van=Math.min(C.van,van);C.tot=nu;
+  for(const t of C.m.keys())if(t<nu-3000*g)C.m.delete(t);if(C.van<nu-3000*g)C.van=nu-3000*g;
+  const sp=g*f,verschuif=iv==='1w'?4*86400:0,out=[];let cur=null,vorig=null;
+  for(let t=van;t<=nu;t+=g){const x=C.m.get(t),k=x||(vorig&&[t,vorig[4],vorig[4],vorig[4],vorig[4],0]);if(!k)continue;vorig=k;const b=Math.floor((t-verschuif)/sp)*sp+verschuif;
+    if(!cur||cur[0]!==b*1000){cur=[b*1000,k[3],k[2],k[1],k[4],0,0,0];out.push(cur)}
+    cur[2]=Math.max(cur[2],k[2]);cur[3]=Math.min(cur[3],k[1]);cur[4]=k[4];cur[5]+=k[5];cur[7]+=k[5]*k[4]}
+  return out.slice(-lim)}
 /* heatmap: per candle-entry, liquidation level per leverage; band lives from entry until swept */
 function build(K){
   const N=K.length,o=K.map(k=>+k[1]),h=K.map(k=>+k[2]),l=K.map(k=>+k[3]),c=K.map(k=>+k[4]),q=K.map(k=>+k[7]),vol=K.map(k=>+k[5]);
@@ -551,8 +567,8 @@ function render(){
 
 async function tick(full){
   if(busy)return;busy=true;
-  try{const[K,K1]=await Promise.all([klines(tf,TF[tf].lim),(full||!K1h)?klines('1h',120):Promise.resolve(K1h)]);
-    if(!K||!K1)throw 0;K1h=K1;const H=build(K);let bb=false;
+  try{const tf0=tf,cb=bron==='coinbase',bron0=bron;const[K,K1]=await Promise.all([cb?cbKaarsen(tf,TF[tf].lim):klines(tf,TF[tf].lim),(full||!K1h)?klines('1h',120):Promise.resolve(K1h)]);
+    if(tf0!==tf||bron0!==bron){busy=false;return tick(full)}if(!K||!K1||K.length<40)throw 0;if(cb)src='Coinbase '+MUNT+'/USD';K1h=K1;const H=build(K);let bb=false;
     try{const BI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'}[tf];const r=await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${SYM_S}&interval=${BI}&limit=${Math.min(1000,TF[tf].lim)}`,{cache:'no-store'});
       if(r.ok){const j=await r.json(),L=(j.result&&j.result.list)||[];if(L.length){const m={};L.forEach(x=>m[+x[0]]=x);const off=+L[0][4]-H.c[H.N-1];
         for(let i=0;i<H.N;i++){const x=m[+K[i][0]];if(x){H.o[i]=+x[1];H.h[i]=+x[2];H.l[i]=+x[3];H.c[i]=+x[4]}else{H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}}
@@ -560,9 +576,13 @@ async function tick(full){
     src=bb?'Koers Bybit '+PAAR+' · zones '+src:src;
     const A=analyse(H,K1);data={H,A};render();
     $('dot').className='dot';$('st').textContent=`Live · ${src} · ${new Date().toLocaleTimeString('nl-NL')}`}
-  catch(e){$('dot').className='dot err';$('st').textContent='Geen verbinding, nieuwe poging volgt'}
+  catch(e){$('dot').className='dot err';$('st').textContent=bron==='coinbase'?'Coinbase geeft nu geen gegevens, nieuwe poging volgt':'Geen verbinding, nieuwe poging volgt'}
   busy=false}
 
+/* bron van de heatmap: Binance of Coinbase; ?bron=coinbase in de link, anders onthouden op dit apparaat */
+function bronZet(b,bewaar){bron=b==='coinbase'&&cbKan?'coinbase':'binance';const c=bron==='coinbase';$('bronBtn').textContent=c?'Bron: Coinbase':'Bron: Binance';$('bronBtn').classList.toggle('on',c);$('bronT').textContent=c?' · COINBASE':'';if(bewaar)try{localStorage.setItem('mgBron',bron)}catch(e){}}
+{const u=new URLSearchParams(location.search);let b=u.get('bron');if(!b&&u.get('stream')!=='1')try{b=localStorage.getItem('mgBron')}catch(e){}bronZet(b,false);if(!cbKan){$('bronBtn').disabled=true;$('bronBtn').title=MUNT+' staat niet op Coinbase'}}
+$('bronBtn').addEventListener('click',()=>{bronZet(bron==='coinbase'?'binance':'coinbase',true);$('st').textContent='Laden…';tick(true)});
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.tf)return;tf=b.dataset.tf;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mgTf',tf)}catch(e){}tick(true)});
 try{const s=JSON.parse(localStorage.getItem(perMunt('magneetLive'))||'{}');if(s.side)$('side').value=s.side;if(s.ent)$('ent').value=s.ent;if(s.size)$('size').value=s.size;const u=new URLSearchParams(location.search);if(u.get('pos')){$('side').value=u.get('pos');$('ent').value=u.get('ent')||'';$('size').value=u.get('size')||'';localStorage.setItem(perMunt('magneetLive'),JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}const t=localStorage.getItem('mgTf');if(t&&TF[t]){tf=t;[...$('tf').querySelectorAll('[data-tf]')].forEach(x=>x.classList.toggle('on',x.dataset.tf===t))}}catch(e){}
 ['side','ent','size'].forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem(perMunt('magneetLive'),JSON.stringify({side:$('side').value,ent:$('ent').value,size:$('size').value}))}catch(e){}if(data)render()}));

@@ -76,6 +76,8 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 
 - **Muntkeuze** (16 dec 2026): lijst naast de titel (BTC, ETH, SOL, XRP, BNB, DOGE, ADA, LTC, TRX), ook via de tickerbalk of `?coin=ETH`; onthouden op het apparaat. Streamweergave en Shorts blijven BTC tenzij `coin` in de link staat. BTC = Bybit BTC/USDC, andere munten = MUNT/USDT. Positie, lijnen en oefengeld per munt apart (opslagnaam + `_ETH`). Wisselen laadt de pagina opnieuw (alarm daarna weer aanzetten). Alleen op bitcoin gemeten en daarom verborgen of zo benoemd bij andere munten: Harde val, historie bij agendamomenten, backtest. De bijstelling uit `calib.json` is op BTC gemeten; nagerekend over 59 dagen verbetert hij ook bij de andere acht munten de kansen (Brier lager)
 
+- **Heatmap van Coinbase** (16 dec 2026): knop "Bron: Binance / Coinbase" bij de grafiek (ook `?bron=coinbase`, onthouden op het apparaat; stream blijft Binance tenzij in de link). Zelfde formule, maar met kaarsen en volume van Coinbase spot (api.exchange.coinbase.com, MUNT/USD; TRX staat er niet op). Zones, magneet en raakkansen rekenen dan met Coinbase; de liquidatiekaart (7 dagen), het slagveld en `calib.json` blijven Binance
+
 ## Geplande taak
 
 - **"Magneet BTC nieuwsscan"**, elk uur (minuut 38), op Opus (gekozen, niet Fable). Zoekt nieuws (Trump, Fed, inflatie, SEC, ETF, hacks, geopolitiek), schrijft `news.json` en controleert `events.json`, pusht naar main. Nooit Facebook als bron
