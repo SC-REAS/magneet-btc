@@ -1,19 +1,40 @@
 {
- "updated": "2026-12-16T11:45:21Z",
+ "updated": "2026-12-16T15:45:01Z",
  "items": [
+  {
+   "t": "2026-12-16T15:31:00Z",
+   "titel": "Bitcoin zakt onder $43.000, voor het eerst sinds begin december; dollar sterk, aandeel Strategy -7%",
+   "impact": "hoog",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/tech/2026/12/16/live-updates-bitcoin-re-testing-lows-as-stocks-and-u-s-dollar-surge"
+  },
+  {
+   "t": "2026-12-16T14:04:00Z",
+   "titel": "Fed-vicevoorzitter Bowman: rentepad ligt niet vast, inflatie blijft hoog en hardnekkig",
+   "impact": "middel",
+   "bron": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm"
+  },
+  {
+   "t": "2026-12-16T13:48:00Z",
+   "titel": "Winkelverkopen VS november gelijk gebleven; kerncijfer +0,7%, sterker dan verwacht (+0,4%)",
+   "impact": "middel",
+   "bron": "Reuters via WHBL",
+   "url": "https://whbl.com/2026/12/16/us-retail-sales-unchanged-in-november-as-expected/"
+  },
+  {
+   "t": "2026-12-16T10:35:41Z",
+   "titel": "SEC laat Nasdaq-regel voor 3x-bitcoin- en ether-ETF's van GraniteShares ingaan; handel nog niet gestart",
+   "impact": "middel",
+   "bron": "CoinGape",
+   "url": "https://coingape.com/nasdaq-secures-sec-approval-to-list-3x-graniteshares-btc-and-ether-etfs/"
+  },
   {
    "t": "2026-12-16T09:45:45Z",
    "titel": "Bitcoin-ETF's dinsdag ~$251 mln uitstroom, vierde dag op rij; samen ~$778 mln sinds 10 december",
    "impact": "middel",
    "bron": "The Crypto Basic",
    "url": "https://thecryptobasic.com/2026/12/16/bitcoin-etfs-lose-777-8-million-in-four-trading-days-as-ethereum-etfs-return-to-positive-inflows/"
-  },
-  {
-   "t": "2026-12-16T09:36:40Z",
-   "titel": "Amerikaanse futures iets hoger; markt wacht op winkelverkopen VS over november (13:30 UTC)",
-   "impact": "middel",
-   "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
   },
   {
    "t": "2026-12-16T07:38:59Z",
@@ -30,32 +51,11 @@
    "url": "https://www.investing.com/news/economy-news/uk-inflation-unexpectedly-holds-at-36-in-november-5089075"
   },
   {
-   "t": "2026-12-16T05:34:00Z",
-   "titel": "Trump zegt Xi dat VS meer chips aan China wil leveren, meldt Xinhua; details ontbreken",
+   "t": "2026-12-16T07:07:00Z",
+   "titel": "Trump: Iran wil een deal, maar hij twijfelt; dreigt met aanval op nucleaire locatie Pickaxe Mountain",
    "impact": "middel",
-   "bron": "Investing.com via Yahoo News",
-   "url": "https://www.yahoo.com/news/politics/articles/trump-says-u-willing-export-053456679.html"
-  },
-  {
-   "t": "2026-12-16T04:04:00Z",
-   "titel": "Bitcoin blijft onder $45.000 hangen door vrees voor verdere renteverhogingen",
-   "impact": "middel",
-   "bron": "Investing.com via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-pinned-below-45k-amid-040400689.html"
-  },
-  {
-   "t": "2026-12-16T03:20:01Z",
-   "titel": "Strategy verlaagt eigen 'bitcoinbodem' naar $16.152 (was $25.414) na inkoop van STRC-aandelen",
-   "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks"
-  },
-  {
-   "t": "2026-12-16T01:23:00Z",
-   "titel": "Trump op G20: blokkade heeft Iraanse olie-export over zee tot nul teruggebracht",
-   "impact": "middel",
-   "bron": "Gulf News",
-   "url": "https://gulfnews.com/world/mena/trump-says-irans-seaborne-crude-oil-exports-down-to-zero-1.500785381"
+   "bron": "Daily Times",
+   "url": "https://dailytimes.com.pk/1596868/trump-says-iran-wants-deal-but-doubts-tehrans-true-intention/"
   }
  ]
 }
