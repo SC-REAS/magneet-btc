@@ -1,61 +1,61 @@
 {
- "updated": "2026-12-15T19:45:17Z",
+ "updated": "2026-12-16T11:45:21Z",
  "items": [
   {
-   "t": "2026-12-15T18:47:00Z",
-   "titel": "Fed-lid Williams: volgend jaar waarschijnlijk verdere renteverhoging nodig; inflatie te hoog",
-   "impact": "hoog",
-   "bron": "Investing.com via Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/articles/fed-williams-calls-more-rate-184716892.html"
-  },
-  {
-   "t": "2026-12-15T18:29:00Z",
-   "titel": "Bitcoin rond $45.500 na dip tot onder $44.000; Dow -1,2%, S&P 500 -0,65%",
+   "t": "2026-12-16T09:45:45Z",
+   "titel": "Bitcoin-ETF's dinsdag ~$251 mln uitstroom, vierde dag op rij; samen ~$778 mln sinds 10 december",
    "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain"
+   "bron": "The Crypto Basic",
+   "url": "https://thecryptobasic.com/2026/12/16/bitcoin-etfs-lose-777-8-million-in-four-trading-days-as-ethereum-etfs-return-to-positive-inflows/"
   },
   {
-   "t": "2026-12-15T16:30:00Z",
-   "titel": "Binance-hacker verkocht in 24 uur ~$38 mln aan ETH en heeft nog ~$219 mln, meldt Lookonchain",
-   "impact": "middel",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/crypto-hack-losses-binance-hacker-ethereum-selloff/"
-  },
-  {
-   "t": "2026-12-15T16:11:00Z",
-   "titel": "Trump en Xi dineren vanavond in Miami; handelsbestand loopt 10 januari af, verlenging nog niet rond",
+   "t": "2026-12-16T09:36:40Z",
+   "titel": "Amerikaanse futures iets hoger; markt wacht op winkelverkopen VS over november (13:30 UTC)",
    "impact": "middel",
    "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/article/trump-and-xi-dine-tonight-trade-truce-rare-earth-exports-and-chip-regulations-may-not-be-on-the-menu-161144114.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
   },
   {
-   "t": "2026-12-15T13:58:00Z",
-   "titel": "Ledger: fout in toevalsgetallen kan Taproot-sleutels blootleggen; getroffen gebruikers moeten munten verhuizen",
+   "t": "2026-12-16T07:38:59Z",
+   "titel": "SEC, CFTC, FINRA en NFA gaan controles beter afstemmen; geen nieuwe cryptoregels aangekondigd",
    "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465"
+   "bron": "Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/16/sec-cftc-agree-to-coordinate-exams-with-finra-and-nfa/"
   },
   {
-   "t": "2026-12-15T13:30:00Z",
-   "titel": "Producentenprijzen VS (nov): -0,1% op maand, 5,7% op jaar; kern zonder voeding, energie en handel +0,4%",
-   "impact": "hoog",
-   "bron": "BLS",
-   "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
-  },
-  {
-   "t": "2026-12-15T10:09:00Z",
-   "titel": "Bitcoin zakte onder $45.000; ~$649 mln aan hefboomposities weggevaagd in 24 uur, vooral longs",
-   "impact": "hoog",
-   "bron": "Bloomberg via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-45-000-050638150.html"
-  },
-  {
-   "t": "2026-12-15T08:37:00Z",
-   "titel": "Bitcoin-ETF's maandag $289 mln uitstroom, derde dag op rij; ook aandelenverkoop drukt de koers",
+   "t": "2026-12-16T07:08:00Z",
+   "titel": "Britse inflatie blijft 3,6% (verwacht 3,7%); markt ziet 74% kans op renteverhoging donderdag",
    "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411"
+   "bron": "Reuters via Investing.com",
+   "url": "https://www.investing.com/news/economy-news/uk-inflation-unexpectedly-holds-at-36-in-november-5089075"
+  },
+  {
+   "t": "2026-12-16T05:34:00Z",
+   "titel": "Trump zegt Xi dat VS meer chips aan China wil leveren, meldt Xinhua; details ontbreken",
+   "impact": "middel",
+   "bron": "Investing.com via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-says-u-willing-export-053456679.html"
+  },
+  {
+   "t": "2026-12-16T04:04:00Z",
+   "titel": "Bitcoin blijft onder $45.000 hangen door vrees voor verdere renteverhogingen",
+   "impact": "middel",
+   "bron": "Investing.com via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-pinned-below-45k-amid-040400689.html"
+  },
+  {
+   "t": "2026-12-16T03:20:01Z",
+   "titel": "Strategy verlaagt eigen 'bitcoinbodem' naar $16.152 (was $25.414) na inkoop van STRC-aandelen",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks"
+  },
+  {
+   "t": "2026-12-16T01:23:00Z",
+   "titel": "Trump op G20: blokkade heeft Iraanse olie-export over zee tot nul teruggebracht",
+   "impact": "middel",
+   "bron": "Gulf News",
+   "url": "https://gulfnews.com/world/mena/trump-says-irans-seaborne-crude-oil-exports-down-to-zero-1.500785381"
   }
  ]
 }
