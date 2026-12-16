@@ -55,11 +55,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="munt.js"></script>
+<script src="munt.js?v=2"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const fmt=n=>n==null||!isFinite(n)?'–':'$'+prijs(n);
+const fmt=n=>n==null||!isFinite(n)?'–':VT+prijs(n);
 document.querySelectorAll('[data-mc]').forEach(x=>x.textContent=MUNT);document.querySelector('#leg a').href=metMunt('./');
 const fq=n=>n>=100?Math.round(n).toLocaleString('nl-NL'):n.toLocaleString('nl-NL',{maximumFractionDigits:1});
 function msg(t){const m=$('msg');m.style.display=t?'block':'none';m.innerHTML=t||''}
@@ -272,7 +272,7 @@ function setLand(code){
  if(bnB){S.remove(bnB);S.remove(bnA)}
  bnB=banner('STIEREN','#22d39a','#0a2a1e',code);bnB.position.set(-W*.6,10,-D+4);S.add(bnB);
  bnA=banner('BEREN','#ff4d6a','#2a0a10',code);bnA.position.set(W*.6,10,-D+4);S.add(bnA);
- document.title='Slagveld 3D '+L.em+' '+L.naam+' – Magneet '+MUNT}
+ document.title='Slagveld 3D '+L.em+' '+L.naam+' – Magneet '+KOP}
 {let c=qs.get('land');if(!c)try{c=localStorage.getItem('sv3land')}catch(e){}const sel=document.getElementById('land');sel.innerHTML=Object.entries(LANDEN).map(([k,L])=>`<option value="${k}">${L.em} ${L.naam}</option>`).join('');sel.addEventListener('change',()=>setLand(sel.value));setLand(c||'sr')}
 
 /* ---------- eenheden ---------- */
@@ -307,17 +307,17 @@ let BOOK=null,MID=0,SRC='',TRD={buy:0,sell:0},lastAgg=0,FIRE={b:0,a:0};
 const xOf=p=>(p-MID)/MID/RANGE*W;   // prijs -> x
 
 async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
-let useFut=true;
+const SPOT=MI.quote?SYM_S:SYM_T;let useFut=FUT;
 async function loadBook(){
   const lim=RANGE>.01?1000:500;
-  const tries=useFut?[['fut',`https://fapi.binance.com/fapi/v1/depth?symbol=${SYM_T}&limit=${lim}`],['spot',`https://data-api.binance.vision/api/v3/depth?symbol=${SYM_T}&limit=${lim*2>5000?5000:lim*2}`]]
-                    :[['spot',`https://data-api.binance.vision/api/v3/depth?symbol=${SYM_T}&limit=${lim*2>5000?5000:lim*2}`]];
+  const tries=useFut?[['fut',`https://fapi.binance.com/fapi/v1/depth?symbol=${SYM_T}&limit=${lim}`],['spot',`https://data-api.binance.vision/api/v3/depth?symbol=${SPOT}&limit=${lim*2>5000?5000:lim*2}`]]
+                    :[['spot',`https://data-api.binance.vision/api/v3/depth?symbol=${SPOT}&limit=${lim*2>5000?5000:lim*2}`]];
   for(const[k,u]of tries){try{const j=await getJ(u);if(!j.bids||!j.bids.length)continue;
     BOOK={b:j.bids.map(x=>[+x[0],+x[1]]),a:j.asks.map(x=>[+x[0],+x[1]])};MID=(BOOK.b[0][0]+BOOK.a[0][0])/2;
-    SRC=k==='fut'?'Binance futures '+SYM_T:'Binance spot '+SYM_T;if(k==='spot')useFut=false;msg('');return true}catch(e){}}
+    SRC=k==='fut'?'Binance futures '+SYM_T:'Binance spot '+SPOT;if(k==='spot')useFut=false;msg('');return true}catch(e){}}
   return false}
 async function loadTrades(){
-  const u=useFut?'https://fapi.binance.com/fapi/v1/aggTrades?symbol='+SYM_T+'&limit=500':'https://data-api.binance.vision/api/v3/aggTrades?symbol='+SYM_T+'&limit=500';
+  const u=useFut?'https://fapi.binance.com/fapi/v1/aggTrades?symbol='+SYM_T+'&limit=500':'https://data-api.binance.vision/api/v3/aggTrades?symbol='+SPOT+'&limit=500';
   try{const t=await getJ(u),now=Date.now();let b=0,s=0,nb=0,ns=0;
     for(const x of t){if(now-x.T>60000)continue;const q=+x.q;if(x.m)s+=q;else b+=q;
       if(x.a>lastAgg&&lastAgg){if(x.m)ns+=q;else nb+=q}}

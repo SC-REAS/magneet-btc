@@ -17,7 +17,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | Bestand | Inhoud |
 |---|---|
 | `index.html` | De hele pagina (HTML, CSS, JavaScript in één bestand) |
-| `munt.js` | Muntkeuze, gedeeld door alle drie de pagina's: lijst met munten (decimalen, rekenstap, ordergrens), prijsopmaak, opslag per munt. Nieuwe munt = één regel in `MUNTEN` |
+| `munt.js` | Muntkeuze, gedeeld door alle drie de pagina's: lijst met munten (decimalen, rekenstap, ordergrens), prijsopmaak, opslag per munt. Nieuwe munt = één regel in `MUNTEN`. XRP heeft twee paren: `XRPUSDC` (dollars) en `XRPEUR` (euro's, alleen spot); `?coin=XRP` opent XRP/USDC. Wijzig je `munt.js`, hoog dan `?v=` in de drie pagina's op |
 | `events.json` | Agenda: CPI, banenrapport, Fed-besluiten (tijd in UTC, bron bls.gov / federalreserve.gov) |
 | `news.json` | Nieuwsbanner, elk uur bijgewerkt door de geplande taak |
 | `backtest.json` | Uitslag backtest (vakje onder Oefenen) |

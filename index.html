@@ -309,7 +309,7 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
 <div id="pRes" class="num"></div>
 <div style="display:flex;gap:8px;justify-content:flex-end"><button id="pWis">Wissen</button><button id="pOk" style="font-weight:700">Opslaan</button></div></div></div>
 <div id="lesDlg"><div class="bx"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">📘 Lessen van vandaag</b><button id="lesX">✕ Sluiten</button></div><div id="lesBody" class="mute" style="margin-top:8px">Laden…</div></div></div>
-<script src="munt.js"></script>
+<script src="munt.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -317,7 +317,7 @@ if(/[?&]stream=1/.test(location.search)&&window.innerWidth>900)document.body.cla
 const fmt=prijs,heel=n=>isFinite(n)?Math.round(n).toLocaleString('nl-NL'):'–';
 const pct=(a,b)=>(a-b)/b*100;
 const sg=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
-const usd=n=>n>=1e9?'$'+(n/1e9).toFixed(1).replace('.',',')+'B':n<1e5?'$'+Math.round(n/1e3)+'K':'$'+(n/1e6).toFixed(1).replace('.',',')+'M';
+const usd=n=>n>=1e9?VT+(n/1e9).toFixed(1).replace('.',',')+'B':n<1e3?VT+Math.round(n):n<1e5?VT+Math.round(n/1e3)+'K':VT+(n/1e6).toFixed(1).replace('.',',')+'M';
 const num=v=>{let t=String(v).replace(/\s/g,'');const k=t.lastIndexOf(','),q=t.lastIndexOf('.');if(k>=0&&q>=0)t=k>q?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');else if(/^-?0?\.\d/.test(t))return parseFloat(t);else t=t.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return parseFloat(t)};
 /* prijs lezen: bij munten onder $1.000 is een losse punt altijd een decimaalpunt (54.310 = 54,31) */
 const prn=v=>{const t=String(v).replace(/\s/g,'');return EH<.01&&/^\d+\.\d+$/.test(t)?parseFloat(t):num(t)};
@@ -333,26 +333,27 @@ function leerTekst(kort){if(!CAL)return'';const p=CAL.punten.reduce((a,b)=>Math.
   return kort?`🧠 Zelflerend: ${CAL.n.toLocaleString('nl-NL')} voorspellingen${ISBTC?'':' op bitcoin'} nagekeken. Kansen zijn daarop bijgesteld.`:
   `🧠 <b>Zelflerend</b>: de site heeft ${CAL.n.toLocaleString('nl-NL')} eigen voorspellingen${ISBTC?'':' op bitcoin'} van de afgelopen ${CAL.dagen} dagen nagekeken. Als hij ${Math.round(p[0]*100)}% zei, kwam het echt ${Math.round(p[3]*100)}% uit. Alle kansen hier zijn daarop bijgesteld. Elk uur leert hij bij.`}
 /* muntkeuze: lijst naast de titel, tikken op de tickerbalk, en de naam overal goed zetten */
-$('coin').innerHTML=Object.keys(MUNTEN).map(c=>`<option value="${c}"${c===MUNT?' selected':''}>${c}${c===MUNTEN[c].naam?'':' · '+MUNTEN[c].naam}</option>`).join('');
-$('coin').addEventListener('change',e=>kiesMunt(e.target.value));window.addEventListener('pageshow',()=>{$('coin').value=MUNT});
+$('coin').innerHTML=Object.keys(MUNTEN).map(c=>`<option value="${c}"${c===KEUZE?' selected':''}>${MUNTEN[c].quote?MUNTEN[c].basis+'/'+MUNTEN[c].quote:c+(c===MUNTEN[c].naam?'':' · '+MUNTEN[c].naam)}</option>`).join('');
+$('coin').addEventListener('change',e=>kiesMunt(e.target.value));window.addEventListener('pageshow',()=>{$('coin').value=KEUZE});
 $('tick').addEventListener('click',e=>{const b=e.target.closest('[data-munt]');if(b)kiesMunt(b.dataset.munt)});
 $('tick').addEventListener('keydown',e=>{const b=e.key==='Enter'&&e.target.closest('[data-munt]');if(b)kiesMunt(b.dataset.munt)});
 document.querySelectorAll('[data-mc]').forEach(x=>x.textContent=MUNT);
 document.querySelectorAll('a[href="vlucht3d.html"],a[href="slagveld3d.html"]').forEach(a=>a.href=metMunt(a.getAttribute('href')));
-if(!ISBTC){document.title=`Magneet ${MUNT} Live – liquidatie-heatmap en magneten voor ${MI.naam}`;['pEnt','pDoel','pStop'].forEach(k=>$(k).placeholder='');$('pSize').placeholder='';$('ptN').value='';$('ptN').placeholder='automatisch';
-  $('note').textContent=$('note').textContent.replace('Magneet BTC Live','Magneet '+MUNT+' Live').replace('bitcoin-liquidaties',MI.naam+'-liquidaties')}
+if(!ISBTC){document.title=`Magneet ${KOP} Live – liquidatie-heatmap en magneten voor ${MI.naam}`;['pEnt','pDoel','pStop'].forEach(k=>$(k).placeholder='');$('pSize').placeholder='';$('ptN').value='';$('ptN').placeholder='automatisch';
+  $('note').textContent=$('note').textContent.replace('Magneet BTC Live','Magneet '+KOP+' Live').replace('bitcoin-liquidaties',MI.naam+'-liquidaties')}
+if(EURO){$('note').textContent=$('note').textContent.replace('(spot, in dollars)',"(spot, in euro's)").replace('(futures waar beschikbaar, anders spot)','(spot, XRP/EUR)').replace('Bedragen in $','Bedragen in €');$('ppReset').textContent='Opnieuw (€1.000)'}
 const TF={'1m':{lim:500,show:180},'3m':{lim:500,show:160},'5m':{lim:500,show:160},'15m':{lim:400,show:160},'30m':{lim:400,show:140},'1h':{lim:300,show:120},'4h':{lim:200,show:90},'12h':{lim:200,show:80},'1d':{lim:200,show:80},'1w':{lim:150,show:70}};
 let pan=0,yz=1,yOff=0,view='heat',auto=false,zoom=1,tf='15m',K1h=null,data=null,src='',busy=false;
 
-async function get(path,fut){
+async function get(path,fut){if(fut&&!FUT)return null;
   const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&']:['https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&','https://api.binance.com/api/v3/klines?symbol='+SYM_S+'&'];
   for(const h of hosts){try{const r=await fetch(h+path,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
-async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true);if(k){src='Binance futures';return k}k=await get(`interval=${iv}&limit=${lim}`,false);src='Binance spot';return k}
+async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true);if(k){src='Binance futures';return k}k=await get(`interval=${iv}&limit=${lim}`,false);src='Binance spot'+(EURO?' '+PAAR:'');return k}
 
 /* Coinbase als bron voor de heatmap (spot, MUNT/USD). Coinbase geeft max 300 kaarsen per keer en niet elk tijdvak:
    3m, 30m, 4u, 12u en 1w worden uit kleinere kaarsen samengesteld. Historie blijft in het geheugen, daarna alleen het laatste stuk */
 let bron='binance';const CBG={'1m':[60,1],'3m':[60,3],'5m':[300,1],'15m':[900,1],'30m':[900,2],'1h':[3600,1],'4h':[3600,4],'12h':[21600,2],'1d':[86400,1],'1w':[86400,7]},CBC={},cbKan=MUNT!=='TRX';
-async function cbStuk(g,e){const r=await fetch(`https://api.exchange.coinbase.com/products/${MUNT}-USD/candles?granularity=${g}&start=${new Date((e-299*g)*1000).toISOString()}&end=${new Date(e*1000).toISOString()}`,{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function cbStuk(g,e){const r=await fetch(`https://api.exchange.coinbase.com/products/${MUNT}-${EURO?'EUR':'USD'}/candles?granularity=${g}&start=${new Date((e-299*g)*1000).toISOString()}&end=${new Date(e*1000).toISOString()}`,{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
 async function cbKaarsen(iv,lim){const[g,f]=CBG[iv],nu=Math.floor(Date.now()/1000/g)*g,n=(lim+1)*f,C=CBC[g]=CBC[g]||{m:new Map(),van:0,tot:0},van=nu-(n-1)*g;
   // ontbrekend stuk aan het begin, plus altijd het nieuwste stuk
   const ends=[];const gat=!C.tot||nu-C.tot>298*g;if(gat){C.m.clear();C.van=Infinity}
@@ -487,7 +488,7 @@ function rustKaart(A){
   const plaf=V?V.plaf:(upZ?upZ.p:null),bod=V?V.L:(near?near.p:A.lo24);
   let h='';
   if((sd==='long'||sd==='short')&&ent>0){const pl=sd==='long'?pct(P,ent):pct(ent,P),usdv=sz?(sd==='long'?P-ent:ent-P)*sz:null;
-    h+=`<div class="pos">Jouw ${sd} op ${fmt(ent)}: <span style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}${usdv!==null?` · ${usdv>=0?'+':'−'}$${heel(Math.abs(usdv))}`:''}</span></div>`}
+    h+=`<div class="pos">Jouw ${sd} op ${fmt(ent)}: <span style="color:${pl>=0?'var(--grn)':'var(--red)'}">${sg(pl)}${usdv!==null?` · ${usdv>=0?'+':'−'}${VT}${heel(Math.abs(usdv))}`:''}</span></div>`}
   const L=[];
   if(plaf)L.push({n:'Plafond',p:plaf,c:'#ffb020'});
   L.push({n:'Koers nu',p:P,c:'#22d39a',now:1});
@@ -507,7 +508,7 @@ function rustKaart(A){
   return h}
 function rustZet(on){document.body.classList.toggle('rustig',on);try{localStorage.setItem('mgRustig',on?'1':'0')}catch(e){}if(data)render();try{window.dispatchEvent(new Event('resize'))}catch(e){}}
 $('rust').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')rustOpen=e.target.open},true);
-$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}else if(a==='vlucht')location.href=metMunt('vlucht3d.html');else if(a==='deel'){const d={title:`Magneet ${MUNT} Live`,text:`Waar gaat ${ISBTC?'bitcoin':MI.naam} naartoe? Bekijk live de magneet 🧲`,url:'https://sc-reas.github.io/magneet-btc/'+(ISBTC?'':'?coin='+MUNT)};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);b.textContent='✓ Link gekopieerd'}catch(e){}}}});
+$('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}else if(a==='vlucht')location.href=metMunt('vlucht3d.html');else if(a==='deel'){const d={title:`Magneet ${KOP} Live`,text:`Waar gaat ${ISBTC?'bitcoin':MI.naam} naartoe? Bekijk live de magneet 🧲`,url:'https://sc-reas.github.io/magneet-btc/'+(ISBTC?'':'?coin='+KEUZE)};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);b.textContent='✓ Link gekopieerd'}catch(e){}}}});
 $('rustAan').addEventListener('click',()=>{rustZet(true);scrollTo(0,0)});
 try{if(!document.body.classList.contains('stream')&&localStorage.getItem('mgRustig')!=='0')document.body.classList.add('rustig')}catch(e){if(!document.body.classList.contains('stream'))document.body.classList.add('rustig')}
 
@@ -568,8 +569,8 @@ function render(){
 async function tick(full){
   if(busy)return;busy=true;
   try{const tf0=tf,cb=bron==='coinbase',bron0=bron;const[K,K1]=await Promise.all([cb?cbKaarsen(tf,TF[tf].lim):klines(tf,TF[tf].lim),(full||!K1h)?klines('1h',120):Promise.resolve(K1h)]);
-    if(tf0!==tf||bron0!==bron){busy=false;return tick(full)}if(!K||!K1||K.length<40)throw 0;if(cb)src='Coinbase '+MUNT+'/USD';K1h=K1;const H=build(K);let bb=false;
-    try{const BI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'}[tf];const r=await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${SYM_S}&interval=${BI}&limit=${Math.min(1000,TF[tf].lim)}`,{cache:'no-store'});
+    if(tf0!==tf||bron0!==bron){busy=false;return tick(full)}if(!K||!K1||K.length<40)throw 0;if(cb)src='Coinbase '+MUNT+(EURO?'/EUR':'/USD');K1h=K1;const H=build(K);let bb=false;
+    if(!EURO)try{const BI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'}[tf];const r=await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${SYM_S}&interval=${BI}&limit=${Math.min(1000,TF[tf].lim)}`,{cache:'no-store'});
       if(r.ok){const j=await r.json(),L=(j.result&&j.result.list)||[];if(L.length){const m={};L.forEach(x=>m[+x[0]]=x);const off=+L[0][4]-H.c[H.N-1];
         for(let i=0;i<H.N;i++){const x=m[+K[i][0]];if(x){H.o[i]=+x[1];H.h[i]=+x[2];H.l[i]=+x[3];H.c[i]=+x[4]}else{H.o[i]+=off;H.h[i]+=off;H.l[i]+=off;H.c[i]+=off}}
         H.P=+L[0][4];H.lo+=off;bb=true}}}catch(e){}
@@ -596,7 +597,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/[?&]stream=1/.test(location.search)){document.body.classList.remove('stream');setTimeout(draw,200)}});
 
 /* walvis-radar: grote transacties als bellen */
-let minQ=1;const bub=[],seen={id:0},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let wrFut=true,lastMin=[];
+let minQ=1;const bub=[],seen={id:0},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let wrFut=FUT,lastMin=[];
 async function trades(){
   let r=null;
   if(wrFut){try{const x=await fetch('https://fapi.binance.com/fapi/v1/aggTrades?symbol='+SYM_T+'&limit=300',{cache:'no-store'});if(x.ok)r=await x.json();else wrFut=false}catch(e){wrFut=false}}
@@ -661,7 +662,7 @@ function beep(n){try{for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx
 function alert2(key,txt){if(!alarm||fired[key]&&Date.now()-fired[key]<600000)return;fired[key]=Date.now();
   $('alBar').hidden=false;$('alBar').textContent=txt+' · '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});beep(4);
   try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
-  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Magneet '+MUNT,{body:txt})}catch(e){}}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Magneet '+KOP,{body:txt})}catch(e){}}
 $('alBar').addEventListener('click',()=>{$('alBar').hidden=true});
 function checkAlarm(){if(!data)return;{const x=window.__sig;if(x&&Date.now()-x.ms<20*60000)alert2('sig'+tf+x.t+Math.round(x.ms/6e4),`${x.t==='B'?'Koopsignaal':'Verkoopsignaal'} gedetecteerd (${tf}): EMA7 kruist EMA14 ${x.t==='B'?'omhoog':'omlaag'}`)}const A=data.A,P=A.P,near=A.dn.slice().sort((x,y)=>y.p-x.p)[0],emaTop=Math.max(A.E7,A.E14,A.BM);
   if(near){const d=pct(P,near.p);if(d<=.4&&d>.12)alert2('nadert'+fmt(near.p),`Koers nadert magneet ${fmt(near.p)} (nog ${d.toFixed(1).replace('.',',')}%)`);if(d<=.12)alert2('raak'+fmt(near.p),`Magneet ${fmt(near.p)} geraakt: tijd om je orders te checken`)}
@@ -692,7 +693,7 @@ feeds();setInterval(feeds,120000);setInterval(showFeeds,30000);
 const FEE=.001,HEF=2;let PP={on:false,bal:1000,start:1000,pos:null,trades:[],sweep:null,day:'',strat:'sweep',frac:.2,thr:.95};
 try{const x=JSON.parse(localStorage.getItem(perMunt('mgPaper'))||'null');if(x)PP=Object.assign(PP,x)}catch(e){}
 const ppSave=()=>{try{localStorage.setItem(perMunt('mgPaper'),JSON.stringify(PP))}catch(e){}};
-const usd2=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd2=(n,t=VT)=>(n<0?'−':'')+t+Math.abs(n).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 $('ppOn').addEventListener('click',()=>{PP.on=!PP.on;ppSave();ppShow()});
 $('ppStrat').value=PP.strat||'sweep';$('ppThr').value=String(PP.thr||.95);$('ppThr').addEventListener('change',()=>{PP.thr=+$('ppThr').value;ppSave();ppShow()});$('ppFrac').value=String(PP.frac||.2);
 $('ppStrat').addEventListener('change',()=>{PP.strat=$('ppStrat').value;ppSave();ppShow()});$('ppFrac').addEventListener('change',()=>{PP.frac=+$('ppFrac').value;ppSave();ppShow()});
@@ -727,7 +728,7 @@ setInterval(ppTick,15000);setTimeout(ppShow,3000);
 /* backtest-vakje */
 (async()=>{try{const r=await fetch('backtest.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const B=await r.json();
   $('btBox').innerHTML=`<div class="mute">Backtest op bitcoin ${esc2(B.van)} t/m ${esc2(B.tot)} · $1.000 start · 2x hefboom · 0,1% kosten per kant · markt in die periode ${sg(B.markt)}</div>`+
-  B.s.map(x=>`<div class="h" style="margin-top:8px"><span>${esc2(x.naam)} <span class="mute">· ${x.trades} trades · ${x.winst}% gewonnen · kosten ${usd2(x.kosten)} · grootste daling ${x.maxdd}%</span></span><b class="num" style="font-size:18px;color:${x.netto>=0?'var(--grn)':'var(--red)'}">${usd2(x.netto)}</b></div>`).join('')+
+  B.s.map(x=>`<div class="h" style="margin-top:8px"><span>${esc2(x.naam)} <span class="mute">· ${x.trades} trades · ${x.winst}% gewonnen · kosten ${usd2(x.kosten,'$')} · grootste daling ${x.maxdd}%</span></span><b class="num" style="font-size:18px;color:${x.netto>=0?'var(--grn)':'var(--red)'}">${usd2(x.netto)}</b></div>`).join('')+
   `<div style="margin-top:8px;font-weight:700">${B.s.every(x=>x.netto<0)?'Conclusie: nog geen enkele strategie wint na kosten. Niet koppelen aan echt geld.':'Conclusie: zie welke strategie na kosten wint; eerst bevestigen met papiergeld.'}</div>`}catch(e){}})();
 
 /* agenda om door te bladeren: historie per soort moment + berekening op de markt van nu */
@@ -769,7 +770,7 @@ function evInfo(){const box=$('evInfo');if(!box.hidden){box.hidden=true;return}e
 $('evBar').addEventListener('click',evInfo);$('evBar').addEventListener('keydown',e=>{if(e.key==='Enter')evInfo()});
 
 /* winstdoel in euro: op welke koers sluiten, plus inkomenslijst */
-let FX=0;async function fx(){try{const r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=EURUSDT',{cache:'no-store'});if(r.ok){FX=+(await r.json()).price;$('gFx').textContent=FX.toFixed(4).replace('.',',')}}catch(e){}}
+let FX=EURO?1:0;async function fx(){try{const r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=EURUSDT',{cache:'no-store'});if(r.ok){const k=+(await r.json()).price;FX=EURO?1:k;$('gFx').textContent=k.toFixed(4).replace('.',',')}}catch(e){}}
 fx();setInterval(fx,300000);
 function goal(){if(!data||!FX){return}const A=data.A,P=A.P,sd=$('side').value,ent=prn($('ent').value),q=num($('size').value),eur=num($('gEur').value)||0,o=$('gOut');
   if(sd==='none'||!(ent>0)||!(q>0)){o.innerHTML='<div class="mute">Vul onder Instellingen je positie, instapprijs en grootte in.</div>';return}
@@ -810,9 +811,9 @@ function punten(){if(!data||!FX)return;const A=data.A,P=A.P,n=prn($('ptN').value
   $('ptOut').innerHTML=`<div class="h"><span>Omhoog naar <span class="num">${fmt(up)}</span></span><b class="num" style="color:var(--grn)">${ku}%</b></div>
   <div class="h" style="margin-top:4px"><span>Omlaag naar <span class="num">${fmt(dn)}</span></span><b class="num" style="color:var(--red)">${kd}%</b></div>
   <ul style="color:var(--ink)"><li>Grootste kans nu: <b>${best}</b> (raakkans binnen 24 uur, met trend)</li>
-  <li>Voor €${e} netto bij ${ISBTC?n:fmt(n)} punten heb je <b>${hoev(q,3)} ${MUNT}</b> nodig (≈ $${heel(q*P)} positie, kosten meegerekend)</li>
+  <li>Voor €${e} netto bij ${ISBTC?n:fmt(n)} punten heb je <b>${hoev(q,3)} ${MUNT}</b> nodig (≈ ${VT}${heel(q*P)} positie, kosten meegerekend)</li>
   ${q2?`<li>Met jouw ${hoev(q2,4)} ${MUNT} levert ${ISBTC?n:fmt(n)} punten ≈ <b>€${Math.round((q2*(n-P*.002))/FX)}</b> op</li>`:''}
-  <li style="color:var(--amb)">Met max 2x hefboom vraagt ${hoev(q,3)} ${MUNT} ≈ $${heel(q*P/2)} eigen inleg. Een stop van ${ISBTC?n:fmt(n)} punten kost evenveel als de winst</li></ul>`}
+  <li style="color:var(--amb)">Met max 2x hefboom vraagt ${hoev(q,3)} ${MUNT} ≈ ${VT}${heel(q*P/2)} eigen inleg. Een stop van ${ISBTC?n:fmt(n)} punten kost evenveel als de winst</li></ul>`}
 ['ptN','ptE','size'].forEach(k=>$(k).addEventListener('input',punten));setInterval(punten,5000);
 
 /* marktconditie, transacties per minuut, dagbereik en 52 weken */
@@ -945,7 +946,7 @@ $('solo').addEventListener('change',e=>{const v=e.target.value;if(!v)return;cons
 
 /* TradingView-grafiek (Bybit BTC/USDC) met hun eigen tekentools, wisselbaar met onze heatmap */
 const TVI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'};
-function tvwSrc(){return `https://s.tradingview.com/widgetembed/?symbol=BYBIT%3A${SYM_S}&interval=${TVI[tf]||'15'}&theme=dark&style=1&locale=nl_NL&timezone=America%2FParamaribo&withdateranges=1&hidesidetoolbar=0&allow_symbol_change=1&saveimage=1&studies=%5B%22RSI%40tv-basicstudies%22%2C%22BB%40tv-basicstudies%22%5D`}
+function tvwSrc(){return `https://s.tradingview.com/widgetembed/?symbol=${MI.quote?'BINANCE':'BYBIT'}%3A${SYM_S}&interval=${TVI[tf]||'15'}&theme=dark&style=1&locale=nl_NL&timezone=America%2FParamaribo&withdateranges=1&hidesidetoolbar=0&allow_symbol_change=1&saveimage=1&studies=%5B%22RSI%40tv-basicstudies%22%2C%22BB%40tv-basicstudies%22%5D`}
 function tvwToggle(on){const b=document.body;on=on===undefined?!b.classList.contains('tvon'):on;b.classList.toggle('tvon',on);$('tvw').hidden=!on;$('tvwBtn').classList.toggle('on',on);if(on&&!$('tvwF').src)$('tvwF').src=tvwSrc();if(!on)setTimeout(draw,100)}
 $('tvwBtn').addEventListener('click',()=>tvwToggle());
 $('tf').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(b&&document.body.classList.contains('tvon'))setTimeout(()=>{$('tvwF').src=tvwSrc()},50)});
@@ -975,8 +976,8 @@ if(new URLSearchParams(location.search).get('view')==='tv'){$('tvwF').src=tvwSrc
 let posStream=true;try{posStream=localStorage.getItem('mgPosStream')!=='0'}catch(e){}
 function posRes(){const sd=$('pSide').value,e=prn($('pEnt').value),z=num($('pSize').value)||0,P=data&&data.H?data.H.P:0;
   if(sd==='none'||!(e>0)||!(P>0)){$('pRes').textContent='';return}const d=sd==='long'?P-e:e-P,usdv=d*z,fee=z*(e+P)*.001;
-  const dv=prn($('pDoel').value),st=prn($('pStop').value),K=doelVoorStop(sd,P,dv,st,data&&data.A);let kx='';if(K&&K.fout)kx=`<br><span style="color:var(--red)">${K.fout}</span>`;else if(K){const w=Math.abs(dv-e)*z,l=Math.abs(e-st)*z,fe=z*(e+dv)*.001,ev=K.p1*(w-fe)-(1-K.p1)*(l+z*(e+st)*.001);kx=`<br><b>Kans doel vóór stop: ${Math.round(K.p1*100)}%</b> (zonder trend ${Math.round(K.p0*100)}%)${z?`<br>Winst bij doel $${(w-fe).toFixed(2).replace('.',',')} · verlies bij stop $${(l+z*(e+st)*.001).toFixed(2).replace('.',',')}<br>Verwachte uitkomst per trade: <b style="color:${ev>=0?'var(--grn)':'var(--red)'}">${ev>=0?'+':''}$${ev.toFixed(2).replace('.',',')}</b>`:''}`}
-  $('pRes').innerHTML=`Koers ${fmt(P)} · ${d>=0?'+':''}${fmt((d))} punten (${(d/e*100).toFixed(2).replace('.',',')}%)${z?` · ${usdv>=0?'+':''}$${usdv.toFixed(2).replace('.',',')} · na kosten ${(usdv-fee)>=0?'+':''}$${(usdv-fee).toFixed(2).replace('.',',')}`:''}`+kx}
+  const dv=prn($('pDoel').value),st=prn($('pStop').value),K=doelVoorStop(sd,P,dv,st,data&&data.A);let kx='';if(K&&K.fout)kx=`<br><span style="color:var(--red)">${K.fout}</span>`;else if(K){const w=Math.abs(dv-e)*z,l=Math.abs(e-st)*z,fe=z*(e+dv)*.001,ev=K.p1*(w-fe)-(1-K.p1)*(l+z*(e+st)*.001);kx=`<br><b>Kans doel vóór stop: ${Math.round(K.p1*100)}%</b> (zonder trend ${Math.round(K.p0*100)}%)${z?`<br>Winst bij doel ${VT}${(w-fe).toFixed(2).replace('.',',')} · verlies bij stop ${VT}${(l+z*(e+st)*.001).toFixed(2).replace('.',',')}<br>Verwachte uitkomst per trade: <b style="color:${ev>=0?'var(--grn)':'var(--red)'}">${ev>=0?'+':''}${VT}${ev.toFixed(2).replace('.',',')}</b>`:''}`}
+  $('pRes').innerHTML=`Koers ${fmt(P)} · ${d>=0?'+':''}${fmt((d))} punten (${(d/e*100).toFixed(2).replace('.',',')}%)${z?` · ${usdv>=0?'+':''}${VT}${usdv.toFixed(2).replace('.',',')} · na kosten ${(usdv-fee)>=0?'+':''}${VT}${(usdv-fee).toFixed(2).replace('.',',')}`:''}`+kx}
 $('posBtn').addEventListener('click',()=>{$('pSide').value=$('side').value;$('pEnt').value=$('ent').value;$('pSize').value=$('size').value;$('pStream').checked=posStream;posRes();$('posDlg').classList.add('open')});
 ['pSide','pEnt','pSize','pDoel','pStop'].forEach(k=>$(k).addEventListener('input',posRes));try{const q=JSON.parse(localStorage.getItem(perMunt('mgDS'))||'{}');$('pDoel').value=q.d||'';$('pStop').value=q.s||''}catch(e){}
 $('posDlg').addEventListener('click',e=>{if(e.target.id==='posDlg')$('posDlg').classList.remove('open')});
@@ -1068,8 +1069,8 @@ const BASIS={
  volw:`<div class="les"><h4>👨‍🏫 Basis: de candlestick</h4>Elke kaars = één periode (15m). Lichaam = open → slot; lont = hoogste en laagste koers. Groen: slot &gt; open. Rood: slot &lt; open.<br>Een patroon zegt iets over <b>wie de controle had</b>, niet over de toekomst. Weeg het altijd tegen <b>de trend van het uur</b>, <b>de zones/magneet</b> en <b>het volume</b>. Een patroon tegen de trend in faalt vaker.<br><i>Opdracht:</i> beoordeel elk patroon hieronder eerst zelf, dan pas het antwoord.</div>`};
 let lesNiv='volw';try{lesNiv=localStorage.getItem('mgLesNiv')||'volw'}catch(e){}
 let LES=[],lesQ={};
-async function lesLoad(){$('lesBody').innerHTML='Laden…';try{const r=await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol='+SYM_S+'&interval=15&limit=110',{cache:'no-store'});const j=await r.json();
-  const K=j.result.list.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})).reverse();lesMake(K)}catch(e){$('lesBody').textContent='Kon de kaarsen niet ophalen. Probeer het zo opnieuw.'}}
+async function lesLoad(){$('lesBody').innerHTML='Laden…';try{let R=null;if(EURO)R=(await get('interval=15m&limit=110',false)).reverse();else{const r=await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol='+SYM_S+'&interval=15&limit=110',{cache:'no-store'});R=(await r.json()).result.list}
+  const K=R.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})).reverse();lesMake(K)}catch(e){$('lesBody').textContent='Kon de kaarsen niet ophalen. Probeer het zo opnieuw.'}}
 function lesMake(K){const n=K.length,body=k=>Math.abs(k.c-k.o),rng=k=>k.h-k.l,avg=K.reduce((a,k)=>a+rng(k),0)/n,avV=K.reduce((a,k)=>a+k.v,0)/n;
   const ema=(m)=>{const a=[],q=2/(m+1);let e=K[0].c;K.forEach((k,i)=>{e=i?k.c*q+e*(1-q):e;a.push(e)});return a},e7=ema(7),e14=ema(14);
   const F=[],start=Date.now()-24*3600e3;
@@ -1114,9 +1115,9 @@ function plannen(A){try{const H=data&&data.H;if(!H||!A)return'';const P=A.P,i=H.
   const lg=down?mk('long',r(P),r(lo*.998),r(Math.min((up[0]||{p:A.E14}).p,A.E14)*.9995),'Long tegen de trend (stuiter)','Kopen nu op de bodem, kleine stuiter pakken'):mk('long',r(Math.min(P,A.E7)),r(Math.min(lo,A.E7)*.996),r((up[0]||{p:P*1.01}).p*.9995),'Long met de trend','Wacht op een terugtik naar EMA7, koop daar');
   const L=[sh,lg].filter(Boolean).sort((a,b)=>b.ev-a.ev);if(!L.length)return'';const best=L[0].ev>0.0005?L[0]:null;
   const pc=x=>(x*100).toFixed(2).replace('.',',');
-  return `<div class="adv" style="margin-top:8px"><div class="mute">Twee plannen · per $1.000 eigen geld bij 2x = ${hoev((2000/P),3)} ${MUNT}</div>`+L.map(q=>`<div style="border:1px solid ${q===best?'#22d39a':'var(--line)'};border-radius:8px;padding:8px;margin-top:6px"><b style="color:${q.sd==='long'?'var(--grn)':'var(--red)'}">${q.naam}</b>${q===best?' <b style="color:#22d39a">· beste</b>':''}<div class="mute">${q.uitleg}</div>
+  return `<div class="adv" style="margin-top:8px"><div class="mute">Twee plannen · per ${VT}1.000 eigen geld bij 2x = ${hoev((2000/P),3)} ${MUNT}</div>`+L.map(q=>`<div style="border:1px solid ${q===best?'#22d39a':'var(--line)'};border-radius:8px;padding:8px;margin-top:6px"><b style="color:${q.sd==='long'?'var(--grn)':'var(--red)'}">${q.naam}</b>${q===best?' <b style="color:#22d39a">· beste</b>':''}<div class="mute">${q.uitleg}</div>
    <div class="num">Instap ${fmt(q.ent)} · stop ${fmt(q.stop)} · doel ${fmt(q.doel)} · verhouding 1 : ${q.rr.toFixed(1).replace('.',',')}</div>
-   <div>Kans doel vóór stop <b>${Math.round(q.k*100)}%</b> (zonder trend ${Math.round(q.k0*100)}%) · verwachte uitkomst na kosten <b style="color:${q.ev>=0?'var(--grn)':'var(--red)'}">${q.ev>=0?'+':''}${pc(q.ev)}%</b> per trade (≈ ${q.ev>=0?'+':''}$${(q.ev*2000).toFixed(0)} per $1.000 bij 2x)</div></div>`).join('')+
+   <div>Kans doel vóór stop <b>${Math.round(q.k*100)}%</b> (zonder trend ${Math.round(q.k0*100)}%) · verwachte uitkomst na kosten <b style="color:${q.ev>=0?'var(--grn)':'var(--red)'}">${q.ev>=0?'+':''}${pc(q.ev)}%</b> per trade (≈ ${q.ev>=0?'+':''}${VT}${(q.ev*2000).toFixed(0)} per ${VT}1.000 bij 2x)</div></div>`).join('')+
    `<div style="margin-top:6px">${best?`👉 Volgens de cijfers: <b>${best.naam}</b>. Stop altijd zetten.`:'👉 <b>Geen van beide plannen heeft na kosten een voordeel: geen trade is ook een keuze.</b>'}</div><div class="mute" style="font-size:11px">Rekenvoorbeeld, geen financieel advies</div></div>`}catch(e){console.warn('plannen',e);return''}}
 
 /* liquidatiekaart: geschatte longs onder en shorts boven de koers, uit 7 dagen uur-kaarsen */
