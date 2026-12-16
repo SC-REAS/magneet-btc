@@ -1,19 +1,47 @@
 {
- "updated": "2026-12-16T15:45:01Z",
+ "updated": "2026-12-16T19:45:08Z",
  "items": [
   {
-   "t": "2026-12-16T15:31:00Z",
-   "titel": "Bitcoin zakt onder $43.000, voor het eerst sinds begin december; dollar sterk, aandeel Strategy -7%",
+   "t": "2026-12-16T19:12:00Z",
+   "titel": "Bitcoin veert op naar ~$43.500 na dip onder $43.000, nog 4,3% lager in 24 uur; Nasdaq +2%",
    "impact": "hoog",
    "bron": "CoinDesk",
    "url": "https://www.coindesk.com/tech/2026/12/16/live-updates-bitcoin-re-testing-lows-as-stocks-and-u-s-dollar-surge"
   },
   {
-   "t": "2026-12-16T14:04:00Z",
-   "titel": "Fed-vicevoorzitter Bowman: rentepad ligt niet vast, inflatie blijft hoog en hardnekkig",
+   "t": "2026-12-16T17:56:27Z",
+   "titel": "China: Trump staat open voor meer export van AI-chips, besproken tijdens diner met Xi; chipaandelen herstellen",
    "impact": "middel",
-   "bron": "Federal Reserve",
-   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm"
+   "bron": "CoinGape",
+   "url": "https://coingape.com/ai-stocks-rebound-as-trumps-chip-export-signal-lifts-sentiment/"
+  },
+  {
+   "t": "2026-12-16T17:53:00Z",
+   "titel": "Dollar op hoogste stand sinds maart 2025; markt ziet 83% kans op nieuwe Fed-renteverhoging in januari",
+   "impact": "middel",
+   "bron": "Reuters via GV Wire",
+   "url": "https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/"
+  },
+  {
+   "t": "2026-12-16T17:10:48Z",
+   "titel": "Fed verdeeld: Williams wil verdere renteverhogingen, Bowman milder en wijst op zwakkere arbeidsmarkt",
+   "impact": "middel",
+   "bron": "Axios",
+   "url": "https://www.axios.com/2026/12/16/fed-labor-market-bowman-williams"
+  },
+  {
+   "t": "2026-12-16T16:55:34Z",
+   "titel": "Olie ruim 2% hoger na aanvallen op tankers bij Irak en Saoedi-Arabië en daling Amerikaanse voorraden",
+   "impact": "middel",
+   "bron": "Reuters via GV Wire",
+   "url": "https://gvwire.com/2026/12/16/oil-prices-rise-more-than-2-on-us-crude-stock-draw-middle-east-tanker-attacks/"
+  },
+  {
+   "t": "2026-12-16T16:03:47Z",
+   "titel": "TRM Labs: Noord-Korea stal in 2026 record van $7,4 mld aan crypto, vooral door de hack bij Binance",
+   "impact": "middel",
+   "bron": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026"
   },
   {
    "t": "2026-12-16T13:48:00Z",
@@ -23,39 +51,11 @@
    "url": "https://whbl.com/2026/12/16/us-retail-sales-unchanged-in-november-as-expected/"
   },
   {
-   "t": "2026-12-16T10:35:41Z",
-   "titel": "SEC laat Nasdaq-regel voor 3x-bitcoin- en ether-ETF's van GraniteShares ingaan; handel nog niet gestart",
-   "impact": "middel",
-   "bron": "CoinGape",
-   "url": "https://coingape.com/nasdaq-secures-sec-approval-to-list-3x-graniteshares-btc-and-ether-etfs/"
-  },
-  {
    "t": "2026-12-16T09:45:45Z",
    "titel": "Bitcoin-ETF's dinsdag ~$251 mln uitstroom, vierde dag op rij; samen ~$778 mln sinds 10 december",
    "impact": "middel",
    "bron": "The Crypto Basic",
    "url": "https://thecryptobasic.com/2026/12/16/bitcoin-etfs-lose-777-8-million-in-four-trading-days-as-ethereum-etfs-return-to-positive-inflows/"
-  },
-  {
-   "t": "2026-12-16T07:38:59Z",
-   "titel": "SEC, CFTC, FINRA en NFA gaan controles beter afstemmen; geen nieuwe cryptoregels aangekondigd",
-   "impact": "middel",
-   "bron": "Crypto Times",
-   "url": "https://www.cryptotimes.io/2026/12/16/sec-cftc-agree-to-coordinate-exams-with-finra-and-nfa/"
-  },
-  {
-   "t": "2026-12-16T07:08:00Z",
-   "titel": "Britse inflatie blijft 3,6% (verwacht 3,7%); markt ziet 74% kans op renteverhoging donderdag",
-   "impact": "middel",
-   "bron": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/uk-inflation-unexpectedly-holds-at-36-in-november-5089075"
-  },
-  {
-   "t": "2026-12-16T07:07:00Z",
-   "titel": "Trump: Iran wil een deal, maar hij twijfelt; dreigt met aanval op nucleaire locatie Pickaxe Mountain",
-   "impact": "middel",
-   "bron": "Daily Times",
-   "url": "https://dailytimes.com.pk/1596868/trump-says-iran-wants-deal-but-doubts-tehrans-true-intention/"
   }
  ]
 }
