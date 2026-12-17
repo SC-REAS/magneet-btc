@@ -175,6 +175,19 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
 #rust details{margin-top:10px}#rust summary{cursor:pointer;color:var(--amb);font-weight:700}
 #rust .adv .h b{font-size:16px}
 .adv .h b{font-size:17px}
+/* EMA-richting per tijdvak */
+#emaBox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+body.stream #emaBox,#emaBox[hidden]{display:none!important}
+#emaBox .ek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#emaBox .ek button{font:inherit;min-height:58px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#1d1740;color:var(--ink);cursor:pointer;line-height:1.25}
+#emaBox .ek button.on{border:2px solid var(--amb)}
+#emaBox .ek small{display:block;color:var(--mute);font-size:13px}
+#emaBox .ek b{display:block;font-size:14px}#emaBox .ek b i{display:block;font-style:normal;font-size:18px;line-height:1.1}
+#emaBox .zin{font-size:17px;line-height:1.4;margin:12px 0 8px}
+#emaBox .op{color:var(--grn)}#emaBox .neer{color:var(--red)}#emaBox .gem{color:var(--amb)}
+#emaBox .rij{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+#emaBox .rij b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#emaBox details{margin-top:6px;font-size:14px}#emaBox summary{cursor:pointer;color:var(--amb);font-weight:700;min-height:32px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -192,6 +205,7 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
   <div id="evInfo" hidden style="margin-top:8px;background:var(--card);border:1px solid #ffd23f;border-radius:12px;padding:14px"></div>
   <div id="nwBar" hidden style="margin-top:8px;padding:10px 14px;border-radius:10px;background:#3a0c19;border:1px solid #ff4d6a;font-weight:600"></div>
   <div id="alBar" hidden style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#ffd23f;color:#111;font-weight:800;font-size:18px"></div>
+  <div id="emaBox" hidden></div>
   <div class="chart" id="tvw" hidden style="background:#131722"><iframe id="tvwF" title="TradingView" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>
   <div class="chart" id="chart">
     <canvas id="cv"></canvas><canvas id="cvx" style="pointer-events:none"></canvas>
@@ -310,6 +324,7 @@ body.rustig #tf,body.rustig #tf+.tabs{display:inline-flex;margin-right:6px}
 <div style="display:flex;gap:8px;justify-content:flex-end"><button id="pWis">Wissen</button><button id="pOk" style="font-weight:700">Opslaan</button></div></div></div>
 <div id="lesDlg"><div class="bx"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">📘 Lessen van vandaag</b><button id="lesX">✕ Sluiten</button></div><div id="lesBody" class="mute" style="margin-top:8px">Laden…</div></div></div>
 <script src="munt.js?v=2"></script>
+<script src="ema.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -994,6 +1009,37 @@ function doelVoorStop(sd,P,doel,stop,A){if(!(P>0&&doel>0&&stop>0&&A))return null
 
 /* Alarm-knop ook in de bovenbalk */
 $('alm2').addEventListener('click',e=>{e.stopPropagation();$('alm').click()});
+
+/* EMA-richting: per tijdvak de stand van koers, EMA20 en EMA50, met de gemeten kans voor het komende tijdvak (ema_stats.json) */
+let EMST=null,emaD={},emaTv='1h',emaOpen=false,emaBezig=false;
+async function emaLaad(){if(emaBezig||document.hidden||document.body.classList.contains('stream'))return;emaBezig=true;
+  try{if(!EMST){const r0=await fetch('ema_stats.json',{cache:'no-store'});if(r0.ok)EMST=await r0.json()}
+    await Promise.all(Object.keys(EMAR.TV).map(async iv=>{const q=`interval=${iv}&limit=400`,k=await get(q,true)||await get(q,false);if(k&&k.length>=120)emaD[iv]={c:k.map(x=>+x[4]),t:Date.now()}}))}catch(e){console.warn('ema',e)}
+  emaBezig=false;emaShow()}
+function emaLees(iv){const d=emaD[iv],S=EMST&&EMST.tv&&EMST.tv[iv];if(!d||!S||Date.now()-d.t>18e4)return null;const L=EMAR.lees(d.c),st=S.standen[L.s];if(!st)return null;
+  // niveaus verschuiven naar de koers op deze pagina (Bybit tegenover Binance)
+  const P=data?data.H.P:L.P,off=P-L.P;return{P,e20:L.e20+off,e50:L.e50+off,s:L.s,ri:EMAR.richting(L.s),op:Math.round(st.op),n:st.n,q50:S.q50*L.maat*P,q80:S.q80*L.maat*P,S}}
+function emaShow(){try{const el=$('emaBox'),iv=emaTv,T=EMAR.TV[iv],all={};for(const k in EMAR.TV)all[k]=emaLees(k);
+  if(!Object.values(all).some(Boolean)){el.hidden=true;return}el.hidden=false;
+  const pijl=x=>!x?'<b>–</b>':x.ri>0?'<b class="op"><i>▲</i>omhoog</b>':x.ri<0?'<b class="neer"><i>▼</i>omlaag</b>':'<b class="gem"><i>◆</i>gemengd</b>';
+  let h='<b>Waar wijst de EMA heen?</b> <span class="mute">Tik op een tijd</span><div class="ek">'+Object.keys(EMAR.TV).map(k=>`<button data-ema="${k}" class="${k===iv?'on':''}" aria-pressed="${k===iv}"><small>${EMAR.TV[k].kort}</small>${pijl(all[k])}</button>`).join('')+'</div>';
+  const x=all[iv];
+  if(!x)h+='<div class="zin">Voor dit tijdvak zijn er nu geen gegevens.</div>';
+  else{const best=Math.max(x.op,100-x.op),k1=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:1});
+    const lijn=x.ri>0?'De lijnen wijzen <b class="op">omhoog</b>':x.ri<0?'De lijnen wijzen <b class="neer">omlaag</b>':'De lijnen zijn het <b class="gem">niet eens</b>';
+    const tegen=best>50&&((x.ri>0&&x.op<50)||(x.ri<0&&x.op>50));
+    h+=`<div class="zin">${lijn}. Na ${T.lang} stond de koers in deze stand ${best===50?'even vaak hoger als lager':`iets vaker <b class="${x.op>50?'op':'neer'}">${x.op>50?'hoger':'lager'}</b>`}${tegen?': hij veert dus vaker even terug':''}.${best<55?' Het verschil is klein, bijna kop of munt.':''}</div>
+    <div class="h"><b class="op num">▲ ${x.op}%</b><span class="mute">kans over ${T.lang}</span><b class="neer num">▼ ${100-x.op}%</b></div><div class="gbar"><i style="width:${x.op}%;background:var(--grn)"></i><i style="width:${100-x.op}%;background:var(--red)"></i></div>
+    <div style="margin-top:10px"><div class="rij"><span>Waarschijnlijk bereik over ${T.lang} <span class="mute">(8 van de 10 keer)</span></span><b>${fmt(x.P-x.q80)} – ${fmt(x.P+x.q80)}</b></div>
+    <div class="rij"><span>EMA20 <span class="mute">(gele lijn)</span></span><b>${fmt(x.e20)} · ${sg(pct(x.e20,x.P))}</b></div><div class="rij"><span>EMA50 <span class="mute">(grijze lijn)</span></span><b>${fmt(x.e50)} · ${sg(pct(x.e50,x.P))}</b></div></div>
+    <details${emaOpen?' open':''}><summary>Hoe goed werkt dit echt?</summary><div>Gemeten op 3 jaar bitcoinkoers${ISBTC?'':` (niet op ${MI.naam})`}, ${x.n.toLocaleString('nl-NL')} keer deze stand.<br>In het laatste jaar kwam "de EMA volgen" over ${T.lang} <b>${k1(x.S.toets.volgEma)}%</b> van de keren uit. De kans hierboven volgen: <b>${k1(x.S.toets.goed)}%</b>. Na kosten is dat te weinig om alleen hierop te handelen.<br>Gebruik de EMA dus om de trend te zien en het bereik om je stop te kiezen.</div></details>
+    <div class="mute" style="font-size:12px;margin-top:4px">Geen advies. Dit zijn cijfers uit het verleden.</div>`}
+  if(el.__h!==h){const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ema:null;el.innerHTML=h;el.__h=h;if(f){const b=el.querySelector(`[data-ema="${f}"]`);b&&b.focus()}}}catch(e){console.warn('emaShow',e)}}
+$('emaBox').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')emaOpen=e.target.open},true);
+$('emaBox').addEventListener('click',e=>{const b=e.target.closest('[data-ema]');if(!b)return;emaTv=b.dataset.ema;emaShow();const t=$('tf').querySelector(`[data-tf="${emaTv}"]`);if(t&&tf!==emaTv)t.click()});
+$('tf').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(b&&EMAR.TV[b.dataset.tf]){emaTv=b.dataset.tf;emaShow()}});
+if(EMAR.TV[tf])emaTv=tf;
+emaLaad();setInterval(emaLaad,20000);setInterval(emaShow,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)emaLaad()});
 
 /* Grafieklezing: leest de laatste kaarsen van het gekozen tijdvak zoals een trader */
 function lezing(H){try{if(!H||H.N<40)return'';const N=H.N,c=H.c,o=H.o,h=H.h,l=H.l,v=H.vol;

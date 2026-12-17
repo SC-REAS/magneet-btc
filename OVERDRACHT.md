@@ -78,6 +78,8 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 
 - **Heatmap van Coinbase** (16 dec 2026): knop "Bron: Binance / Coinbase" bij de grafiek (ook `?bron=coinbase`, onthouden op het apparaat; stream blijft Binance tenzij in de link). Zelfde formule, maar met kaarsen en volume van Coinbase spot (api.exchange.coinbase.com, MUNT/USD; TRX staat er niet op). Zones, magneet en raakkansen rekenen dan met Coinbase; de liquidatiekaart (7 dagen), het slagveld en `calib.json` blijven Binance
 
+- **EMA-richting** (17 dec 2026): blok boven de grafiek, ook in het rustige scherm, met knoppen 15 min, 30 min, 1 uur en 4 uur. Toont de stand van koers, EMA20 en EMA50, de gemeten kans hoger/lager na dat tijdvak en het 80%-bereik. Tikken zet ook de grafiek op dat tijdvak. Rekenregel in `ema.js` (gedeeld door pagina en leerscript; bij wijziging `?v=` ophogen), cijfers in `ema_stats.json` uit `tools/ema_stats.js` (3 jaar, wekelijks vernieuwd via `tools/leer.js`). **Uitkomst:** de EMA volgen was in het laatste jaar maar 48–50% goed, de gemeten kans volgen 50–52%: bijna kop of munt, niet genoeg om op te handelen
+
 ## Geplande taak
 
 - **"Magneet BTC nieuwsscan"**, elk uur (minuut 38), op Opus (gekozen, niet Fable). Zoekt nieuws (Trump, Fed, inflatie, SEC, ETF, hacks, geopolitiek), schrijft `news.json` en controleert `events.json`, pusht naar main. Nooit Facebook als bron

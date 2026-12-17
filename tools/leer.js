@@ -71,4 +71,5 @@ async function vernieuwVal(){
   console.log('calib.json:',cal.n,'voorspellingen,',cal.dagen,'dagen · gemiddeld voorspeld',cal.gemVoorspeld,'echt',cal.gemEcht);
   for(const p of cal.punten)console.log('  voorspeld',Math.round(p[0]*100)+'%','→ echt',Math.round(p[3]*100)+'%','(n='+p[2]+') → bijgesteld',Math.round(p[1]*100)+'%');
   try{await vernieuwVal()}catch(e){console.log('val_stats niet vernieuwd:',e.message)}
+  try{await require('./ema_stats.js').vernieuw()}catch(e){console.log('ema_stats niet vernieuwd:',e.message)}
 })().catch(e=>{console.error('FOUT',e.message);process.exit(1)});
