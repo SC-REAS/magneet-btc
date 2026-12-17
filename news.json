@@ -1,26 +1,47 @@
 {
- "updated": "2026-12-17T11:45:05Z",
+ "updated": "2026-12-17T15:49:48Z",
  "items": [
+  {
+   "t": "2026-12-17T15:17:00Z",
+   "titel": "EU verbiedt transacties met KuCoin Global (sancties Rusland); beurs vecht het aan, opnemen vóór 7 januari",
+   "impact": "middel",
+   "bron": "The Block",
+   "url": "https://www.theblock.co/news/regulation/2026-12-17-kucoin-global-challenge-eu-transaction-ban-russia-sanctions-urges-users-withdraw-funds-455938"
+  },
+  {
+   "t": "2026-12-17T14:50:00Z",
+   "titel": "Iran raakt minstens 8 olietankers in 24 uur, de meeste op één dag sinds het begin van de oorlog",
+   "impact": "middel",
+   "bron": "Yahoo News",
+   "url": "https://www.yahoo.com/news/world/articles/iran-hits-least-eight-oil-145038321.html"
+  },
+  {
+   "t": "2026-12-17T14:08:59Z",
+   "titel": "ECB verhoogt rente naar 2,75%; Bank of England houdt verrassend 4% aan (5 tegen 4 stemmen)",
+   "impact": "middel",
+   "bron": "Quartz",
+   "url": "https://qz.com/bank-england-holds-rate-ecb-raises-121726"
+  },
+  {
+   "t": "2026-12-17T13:41:00Z",
+   "titel": "VS: 181.000 nieuwe werkloosheidsaanvragen, laagste in ruim 57 jaar (verwacht: 195.000)",
+   "impact": "middel",
+   "bron": "Reuters via Investing.com",
+   "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-lowest-in-more-than-57-years-5092711"
+  },
+  {
+   "t": "2026-12-17T13:31:00Z",
+   "titel": "Ethereum Foundation meldt zwaardere aanval op cryptobeveiliging; gevolg voor bitcoin nog onbekend",
+   "impact": "hoog",
+   "bron": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926"
+  },
   {
    "t": "2026-12-17T11:08:00Z",
    "titel": "Trump Media wil bitcoin verkopen om schuld af te lossen; American Bitcoin zet helft van zijn miners uit",
    "impact": "middel",
    "bron": "Reuters via Investing.com",
    "url": "https://www.investing.com/news/economy-news/crypto-crash-punishes-trumpbacked-firms-over-aggressive-bitcoin-bets-5092162"
-  },
-  {
-   "t": "2026-12-17T11:06:15Z",
-   "titel": "Bitcoin terug boven $45.000 nu de dollar iets zakt en techaandelen herstellen",
-   "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
-  },
-  {
-   "t": "2026-12-17T11:00:00Z",
-   "titel": "Vandaag rentebesluiten ECB en Bank of England; markt rekent op verhogingen, dollar dicht bij hoogste punt",
-   "impact": "hoog",
-   "bron": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/articles/tech-bounce-lifts-stocks-ahead-110046249.html"
   },
   {
    "t": "2026-12-17T09:25:53Z",
@@ -35,13 +56,6 @@
    "impact": "middel",
    "bron": "FinanceFeeds",
    "url": "https://financefeeds.com/crypto-etfs-record-291-million-in-outflows-as-bitcoin-funds-lose-over-1-billion-in-five-sessions/"
-  },
-  {
-   "t": "2026-12-17T05:50:28Z",
-   "titel": "Olie stijgt tweede dag door tankeraanvallen in de Golf; Brent rond $88",
-   "impact": "middel",
-   "bron": "The National",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/"
   }
  ]
 }
