@@ -1,61 +1,47 @@
 {
- "updated": "2026-12-16T19:45:08Z",
+ "updated": "2026-12-17T11:45:05Z",
  "items": [
   {
-   "t": "2026-12-16T19:12:00Z",
-   "titel": "Bitcoin veert op naar ~$43.500 na dip onder $43.000, nog 4,3% lager in 24 uur; Nasdaq +2%",
-   "impact": "hoog",
+   "t": "2026-12-17T11:08:00Z",
+   "titel": "Trump Media wil bitcoin verkopen om schuld af te lossen; American Bitcoin zet helft van zijn miners uit",
+   "impact": "middel",
+   "bron": "Reuters via Investing.com",
+   "url": "https://www.investing.com/news/economy-news/crypto-crash-punishes-trumpbacked-firms-over-aggressive-bitcoin-bets-5092162"
+  },
+  {
+   "t": "2026-12-17T11:06:15Z",
+   "titel": "Bitcoin terug boven $45.000 nu de dollar iets zakt en techaandelen herstellen",
+   "impact": "middel",
    "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/tech/2026/12/16/live-updates-bitcoin-re-testing-lows-as-stocks-and-u-s-dollar-surge"
+   "url": "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
   },
   {
-   "t": "2026-12-16T17:56:27Z",
-   "titel": "China: Trump staat open voor meer export van AI-chips, besproken tijdens diner met Xi; chipaandelen herstellen",
-   "impact": "middel",
-   "bron": "CoinGape",
-   "url": "https://coingape.com/ai-stocks-rebound-as-trumps-chip-export-signal-lifts-sentiment/"
+   "t": "2026-12-17T11:00:00Z",
+   "titel": "Vandaag rentebesluiten ECB en Bank of England; markt rekent op verhogingen, dollar dicht bij hoogste punt",
+   "impact": "hoog",
+   "bron": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/articles/tech-bounce-lifts-stocks-ahead-110046249.html"
   },
   {
-   "t": "2026-12-16T17:53:00Z",
-   "titel": "Dollar op hoogste stand sinds maart 2025; markt ziet 83% kans op nieuwe Fed-renteverhoging in januari",
+   "t": "2026-12-17T09:25:53Z",
+   "titel": "China: met VS werken aan verlenging van handelsbestand dat op 10 januari afloopt",
    "impact": "middel",
-   "bron": "Reuters via GV Wire",
-   "url": "https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/"
+   "bron": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/china-us-extend-trade-truce-092553413.html"
   },
   {
-   "t": "2026-12-16T17:10:48Z",
-   "titel": "Fed verdeeld: Williams wil verdere renteverhogingen, Bowman milder en wijst op zwakkere arbeidsmarkt",
+   "t": "2026-12-17T08:19:50Z",
+   "titel": "Bitcoin-ETF's woensdag ~$282 mln uitstroom, vijfde dag op rij; samen ruim $1 mld",
    "impact": "middel",
-   "bron": "Axios",
-   "url": "https://www.axios.com/2026/12/16/fed-labor-market-bowman-williams"
+   "bron": "FinanceFeeds",
+   "url": "https://financefeeds.com/crypto-etfs-record-291-million-in-outflows-as-bitcoin-funds-lose-over-1-billion-in-five-sessions/"
   },
   {
-   "t": "2026-12-16T16:55:34Z",
-   "titel": "Olie ruim 2% hoger na aanvallen op tankers bij Irak en Saoedi-Arabië en daling Amerikaanse voorraden",
+   "t": "2026-12-17T05:50:28Z",
+   "titel": "Olie stijgt tweede dag door tankeraanvallen in de Golf; Brent rond $88",
    "impact": "middel",
-   "bron": "Reuters via GV Wire",
-   "url": "https://gvwire.com/2026/12/16/oil-prices-rise-more-than-2-on-us-crude-stock-draw-middle-east-tanker-attacks/"
-  },
-  {
-   "t": "2026-12-16T16:03:47Z",
-   "titel": "TRM Labs: Noord-Korea stal in 2026 record van $7,4 mld aan crypto, vooral door de hack bij Binance",
-   "impact": "middel",
-   "bron": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026"
-  },
-  {
-   "t": "2026-12-16T13:48:00Z",
-   "titel": "Winkelverkopen VS november gelijk gebleven; kerncijfer +0,7%, sterker dan verwacht (+0,4%)",
-   "impact": "middel",
-   "bron": "Reuters via WHBL",
-   "url": "https://whbl.com/2026/12/16/us-retail-sales-unchanged-in-november-as-expected/"
-  },
-  {
-   "t": "2026-12-16T09:45:45Z",
-   "titel": "Bitcoin-ETF's dinsdag ~$251 mln uitstroom, vierde dag op rij; samen ~$778 mln sinds 10 december",
-   "impact": "middel",
-   "bron": "The Crypto Basic",
-   "url": "https://thecryptobasic.com/2026/12/16/bitcoin-etfs-lose-777-8-million-in-four-trading-days-as-ethereum-etfs-return-to-positive-inflows/"
+   "bron": "The National",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/"
   }
  ]
 }
