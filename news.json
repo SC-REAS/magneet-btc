@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-18T11:45:31Z",
+ "updated": "2026-12-18T15:49:41Z",
  "items": [
+  {
+   "t": "2026-12-18T15:19:00Z",
+   "titel": "Fed-lid Williams: inflatie door sterke vraag, ook AI, vraagt iets hogere rente",
+   "impact": "middel",
+   "bron": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/feds-williams-says-demand-driven-151921453.html"
+  },
+  {
+   "t": "2026-12-18T15:03:00Z",
+   "titel": "Amerikaans consumentenvertrouwen stijgt naar 56,4; inflatieverwachting voor 1 jaar zakt naar 3,5%",
+   "impact": "middel",
+   "bron": "StockAnalysis",
+   "url": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/"
+  },
+  {
+   "t": "2026-12-18T14:18:00Z",
+   "titel": "Olie op weg naar ruim 5% weekwinst na Iraanse aanvallen op acht tankers; Brent bijna $90",
+   "impact": "middel",
+   "bron": "Reuters via Investing.com",
+   "url": "https://www.investing.com/news/commodities-news/oil-slips-but-middle-east-tanker-attacks-reboot-risk-premium-5094046"
+  },
   {
    "t": "2026-12-18T10:41:06Z",
    "titel": "Vier oude bitcoinadressen verplaatsen voor $92 mln na ruim 10 jaar stilte; verkoop niet bevestigd",
@@ -9,18 +30,18 @@
    "url": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093"
   },
   {
-   "t": "2026-12-18T08:30:55Z",
-   "titel": "Olie op weg naar ruim 5% weekwinst door Iraanse aanvallen op tankers; Brent rond $89",
-   "impact": "middel",
-   "bron": "The National",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
-  },
-  {
    "t": "2026-12-18T06:12:00Z",
    "titel": "Block van Jack Dorsey schikt voor $964 mln met Amerikaanse justitie om witwasregels",
    "impact": "middel",
    "bron": "The Block",
    "url": "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074"
+  },
+  {
+   "t": "2026-12-18T05:40:00Z",
+   "titel": "JPMorgan: handelaren extreem somber over bitcoin door angst voor quantumcomputers",
+   "impact": "middel",
+   "bron": "The Block",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033"
   },
   {
    "t": "2026-12-18T05:39:54Z",
@@ -35,13 +56,6 @@
    "impact": "middel",
    "bron": "The Block",
    "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
-  },
-  {
-   "t": "2026-12-18T02:59:36Z",
-   "titel": "Japanse centrale bank verhoogt rente naar 1,5%, hoogste in 31 jaar; stap was verwacht",
-   "impact": "middel",
-   "bron": "Reuters via NewsBreak",
-   "url": "https://www.newsbreak.com/reuters-555486/5077151606160-boj-raises-interest-rates-to-31-year-high"
   }
  ]
 }
