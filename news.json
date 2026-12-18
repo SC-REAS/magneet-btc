@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-18T15:49:41Z",
+ "updated": "2026-12-18T19:44:48Z",
  "items": [
+  {
+   "t": "2026-12-18T16:25:00Z",
+   "titel": "Bitcoin klimt terug naar bijna $46.000 na dip onder $44.000; Nasdaq en S&P 500 zo'n 1% hoger",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
+  },
   {
    "t": "2026-12-18T15:19:00Z",
    "titel": "Fed-lid Williams: inflatie door sterke vraag, ook AI, vraagt iets hogere rente",
@@ -23,39 +30,25 @@
    "url": "https://www.investing.com/news/commodities-news/oil-slips-but-middle-east-tanker-attacks-reboot-risk-premium-5094046"
   },
   {
+   "t": "2026-12-18T14:14:00Z",
+   "titel": "JPMorgan: recordaantal weddenschappen tegen bitcoin-ETF IBIT, zo'n 4,2% van de aandelen",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
+  },
+  {
+   "t": "2026-12-18T11:57:00Z",
+   "titel": "Citigroup: grootste optie-expiratie ooit vandaag, $7,6 biljoen; dempt vaak de beweging",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
+  },
+  {
    "t": "2026-12-18T10:41:06Z",
    "titel": "Vier oude bitcoinadressen verplaatsen voor $92 mln na ruim 10 jaar stilte; verkoop niet bevestigd",
    "impact": "middel",
    "bron": "The Block",
    "url": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093"
-  },
-  {
-   "t": "2026-12-18T06:12:00Z",
-   "titel": "Block van Jack Dorsey schikt voor $964 mln met Amerikaanse justitie om witwasregels",
-   "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074"
-  },
-  {
-   "t": "2026-12-18T05:40:00Z",
-   "titel": "JPMorgan: handelaren extreem somber over bitcoin door angst voor quantumcomputers",
-   "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033"
-  },
-  {
-   "t": "2026-12-18T05:39:54Z",
-   "titel": "Bitcoin-ETF's donderdag $89 mln uitstroom, zesde dag op rij maar minder dan woensdag",
-   "impact": "middel",
-   "bron": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/77939"
-  },
-  {
-   "t": "2026-12-18T04:44:00Z",
-   "titel": "Bitcoin-ontwikkelaars tonen herzien plan 'Waystone' tegen aanvallen met quantumcomputers",
-   "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
   }
  ]
 }
