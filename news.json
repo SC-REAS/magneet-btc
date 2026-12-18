@@ -1,61 +1,47 @@
 {
- "updated": "2026-12-17T19:49:39Z",
+ "updated": "2026-12-18T11:45:31Z",
  "items": [
   {
-   "t": "2026-12-17T18:08:56Z",
-   "titel": "Fed-lid Hammack wil in 2027 nog een paar renteverhogingen; Williams verwacht ook verdere verkrapping",
-   "impact": "middel",
-   "bron": "Reuters via Kitco",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/fed-officials-united-inflation-fight-keeping-rate-view-cards-close"
-  },
-  {
-   "t": "2026-12-17T16:20:00Z",
-   "titel": "VS kan nieuwe tarieven op Canada van 1 januari uitstellen als handelsgesprekken vorderen, zegt ambassadeur",
-   "impact": "middel",
-   "bron": "BNN Bloomberg",
-   "url": "https://www.bnnbloomberg.ca/tariffs/2026/12/17/trump-could-put-off-threatened-jan-1-tariffs-if-trade-talks-see-progress-hoekstra/"
-  },
-  {
-   "t": "2026-12-17T15:17:00Z",
-   "titel": "EU verbiedt transacties met KuCoin Global (sancties Rusland); beurs vecht het aan, opnemen vóór 7 januari",
+   "t": "2026-12-18T10:41:06Z",
+   "titel": "Vier oude bitcoinadressen verplaatsen voor $92 mln na ruim 10 jaar stilte; verkoop niet bevestigd",
    "impact": "middel",
    "bron": "The Block",
-   "url": "https://www.theblock.co/news/regulation/2026-12-17-kucoin-global-challenge-eu-transaction-ban-russia-sanctions-urges-users-withdraw-funds-455938"
+   "url": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093"
   },
   {
-   "t": "2026-12-17T14:50:00Z",
-   "titel": "Iran raakt minstens 8 olietankers in 24 uur, de meeste op één dag sinds het begin van de oorlog",
+   "t": "2026-12-18T08:30:55Z",
+   "titel": "Olie op weg naar ruim 5% weekwinst door Iraanse aanvallen op tankers; Brent rond $89",
    "impact": "middel",
-   "bron": "Yahoo News",
-   "url": "https://www.yahoo.com/news/world/articles/iran-hits-least-eight-oil-145038321.html"
+   "bron": "The National",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
   },
   {
-   "t": "2026-12-17T13:41:00Z",
-   "titel": "VS: 181.000 nieuwe werkloosheidsaanvragen, laagste in ruim 57 jaar (verwacht: 195.000)",
+   "t": "2026-12-18T06:12:00Z",
+   "titel": "Block van Jack Dorsey schikt voor $964 mln met Amerikaanse justitie om witwasregels",
    "impact": "middel",
-   "bron": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-lowest-in-more-than-57-years-5092711"
-  },
-  {
-   "t": "2026-12-17T13:31:00Z",
-   "titel": "Ethereum Foundation meldt zwaardere aanval op cryptobeveiliging; gevolg voor bitcoin nog onbekend",
-   "impact": "hoog",
    "bron": "The Block",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926"
+   "url": "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074"
   },
   {
-   "t": "2026-12-17T11:08:00Z",
-   "titel": "Trump Media wil bitcoin verkopen om schuld af te lossen; American Bitcoin zet helft van zijn miners uit",
+   "t": "2026-12-18T05:39:54Z",
+   "titel": "Bitcoin-ETF's donderdag $89 mln uitstroom, zesde dag op rij maar minder dan woensdag",
    "impact": "middel",
-   "bron": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/crypto-crash-punishes-trumpbacked-firms-over-aggressive-bitcoin-bets-5092162"
+   "bron": "TokenPost",
+   "url": "https://www.tokenpost.com/news/investing/77939"
   },
   {
-   "t": "2026-12-17T08:19:50Z",
-   "titel": "Bitcoin-ETF's woensdag ~$282 mln uitstroom, vijfde dag op rij; samen ruim $1 mld",
+   "t": "2026-12-18T04:44:00Z",
+   "titel": "Bitcoin-ontwikkelaars tonen herzien plan 'Waystone' tegen aanvallen met quantumcomputers",
    "impact": "middel",
-   "bron": "FinanceFeeds",
-   "url": "https://financefeeds.com/crypto-etfs-record-291-million-in-outflows-as-bitcoin-funds-lose-over-1-billion-in-five-sessions/"
+   "bron": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
+  },
+  {
+   "t": "2026-12-18T02:59:36Z",
+   "titel": "Japanse centrale bank verhoogt rente naar 1,5%, hoogste in 31 jaar; stap was verwacht",
+   "impact": "middel",
+   "bron": "Reuters via NewsBreak",
+   "url": "https://www.newsbreak.com/reuters-555486/5077151606160-boj-raises-interest-rates-to-31-year-high"
   }
  ]
 }
