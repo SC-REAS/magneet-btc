@@ -1,54 +1,40 @@
 {
- "updated": "2026-12-18T19:44:48Z",
+ "updated": "2026-12-19T11:45:33Z",
  "items": [
   {
-   "t": "2026-12-18T16:25:00Z",
-   "titel": "Bitcoin klimt terug naar bijna $46.000 na dip onder $44.000; Nasdaq en S&P 500 zo'n 1% hoger",
+   "t": "2026-12-19T09:55:00Z",
+   "titel": "Debat over nog geheime aanval op cryptografie achter bitcoin; experts: nog geen praktische breuk",
    "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
+   "bron": "Forbes",
+   "url": "https://www.forbes.com/sites/digital-assets/2026/12/19/bitcoin-braced-for-devastating-crypto-attack-as-extreme-fear-fuels-price-panic/"
   },
   {
-   "t": "2026-12-18T15:19:00Z",
-   "titel": "Fed-lid Williams: inflatie door sterke vraag, ook AI, vraagt iets hogere rente",
+   "t": "2026-12-19T09:28:51Z",
+   "titel": "Bitcoin terug boven $47.000; in 24 uur zo'n $349 mln aan cryptoshorts geliquideerd",
    "impact": "middel",
-   "bron": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/articles/feds-williams-says-demand-driven-151921453.html"
+   "bron": "CryptoTicker",
+   "url": "https://cryptoticker.io/en/bitcoin-price-tops-47000-as-etf-outflows-end-and-shorts-liquidated/"
   },
   {
-   "t": "2026-12-18T15:03:00Z",
-   "titel": "Amerikaans consumentenvertrouwen stijgt naar 56,4; inflatieverwachting voor 1 jaar zakt naar 3,5%",
+   "t": "2026-12-19T07:13:59Z",
+   "titel": "Bitcoin-ETF's vrijdag $12,6 mln instroom na zes dagen uitstroom; hele week wel $902 mln eruit",
    "impact": "middel",
-   "bron": "StockAnalysis",
-   "url": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/"
+   "bron": "crypto.news",
+   "url": "https://crypto.news/bitcoin-price-weekly-analysis-christmas-50000/"
   },
   {
-   "t": "2026-12-18T14:18:00Z",
-   "titel": "Olie op weg naar ruim 5% weekwinst na Iraanse aanvallen op acht tankers; Brent bijna $90",
+   "t": "2026-12-19T07:06:51Z",
+   "titel": "VS legt nieuwe sancties op aan Iraanse oliehandel; scheepvaart Hormuz zo'n 80% onder vooroorlogs niveau",
    "impact": "middel",
-   "bron": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/commodities-news/oil-slips-but-middle-east-tanker-attacks-reboot-risk-premium-5094046"
+   "bron": "Investing.com via Yahoo Finance",
+   "url": "https://finance.yahoo.com/energy/articles/iran-war-threatens-gulf-recovery-070651524.html"
   },
   {
-   "t": "2026-12-18T14:14:00Z",
-   "titel": "JPMorgan: recordaantal weddenschappen tegen bitcoin-ETF IBIT, zo'n 4,2% van de aandelen",
+   "t": "2026-12-19T03:19:00Z",
+   "titel": "FBI: nepbedrijf CITA Lab was Noord-Koreaanse dekmantel bij Binance-hack van $6,3 mld in oktober",
    "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
-  },
-  {
-   "t": "2026-12-18T11:57:00Z",
-   "titel": "Citigroup: grootste optie-expiratie ooit vandaag, $7,6 biljoen; dempt vaak de beweging",
-   "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
-  },
-  {
-   "t": "2026-12-18T10:41:06Z",
-   "titel": "Vier oude bitcoinadressen verplaatsen voor $92 mln na ruim 10 jaar stilte; verkoop niet bevestigd",
-   "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093"
+   "bron": "Bloomberg via Business Standard",
+   "url": "https://www.business-standard.com/markets/cryptocurrency/fake-startup-cita-lab-linked-to-record-6-3-billion-binance-crypto-heist-126121900091_1.html"
   }
  ]
 }
