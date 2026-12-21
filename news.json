@@ -1,40 +1,33 @@
 {
- "updated": "2026-12-19T11:45:33Z",
+ "updated": "2026-12-21T11:45:12Z",
  "items": [
   {
-   "t": "2026-12-19T09:55:00Z",
-   "titel": "Debat over nog geheime aanval op cryptografie achter bitcoin; experts: nog geen praktische breuk",
+   "t": "2026-12-21T07:00:00Z",
+   "titel": "Saylor post 'oranje stip voor Kerst': hint op nieuwe bitcoinaankoop door Strategy (853.500 BTC)",
    "impact": "middel",
-   "bron": "Forbes",
-   "url": "https://www.forbes.com/sites/digital-assets/2026/12/19/bitcoin-braced-for-devastating-crypto-attack-as-extreme-fear-fuels-price-panic/"
+   "bron": "CoinMarketCap",
+   "url": "https://coinmarketcap.com/academy/article/strategy-bitcoin-buy-hint-saylor-orange-dot-christmas"
   },
   {
-   "t": "2026-12-19T09:28:51Z",
-   "titel": "Bitcoin terug boven $47.000; in 24 uur zo'n $349 mln aan cryptoshorts geliquideerd",
+   "t": "2026-12-21T06:50:00Z",
+   "titel": "Bitcoin rond $45.900 op weg naar slechtste jaar sinds 2022; angstindex staat op 14 (extreme angst)",
    "impact": "middel",
-   "bron": "CryptoTicker",
-   "url": "https://cryptoticker.io/en/bitcoin-price-tops-47000-as-etf-outflows-end-and-shorts-liquidated/"
+   "bron": "FinanceFeeds",
+   "url": "https://financefeeds.com/bitcoin-price-45900-monday-worst-year-since-2022-etf-outflows-902-million-bull-51000-bear-42500/"
   },
   {
-   "t": "2026-12-19T07:13:59Z",
-   "titel": "Bitcoin-ETF's vrijdag $12,6 mln instroom na zes dagen uitstroom; hele week wel $902 mln eruit",
+   "t": "2026-12-21T06:08:00Z",
+   "titel": "Projectielen treffen tanker en bulkschip in Straat van Hormuz; Houthi's raken Saudische haven, Brent boven $90",
    "impact": "middel",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/bitcoin-price-weekly-analysis-christmas-50000/"
+   "bron": "3News (UKMTO, Reuters)",
+   "url": "https://3news.com/news/world/hormuz-ships-hit-oil-prices"
   },
   {
-   "t": "2026-12-19T07:06:51Z",
-   "titel": "VS legt nieuwe sancties op aan Iraanse oliehandel; scheepvaart Hormuz zo'n 80% onder vooroorlogs niveau",
+   "t": "2026-12-21T05:13:00Z",
+   "titel": "Markt ziet 83% kans op Fed-renteverhoging op 27 januari; kern-PCE woensdag verwacht op 3,4%",
    "impact": "middel",
-   "bron": "Investing.com via Yahoo Finance",
-   "url": "https://finance.yahoo.com/energy/articles/iran-war-threatens-gulf-recovery-070651524.html"
-  },
-  {
-   "t": "2026-12-19T03:19:00Z",
-   "titel": "FBI: nepbedrijf CITA Lab was Noord-Koreaanse dekmantel bij Binance-hack van $6,3 mld in oktober",
-   "impact": "middel",
-   "bron": "Bloomberg via Business Standard",
-   "url": "https://www.business-standard.com/markets/cryptocurrency/fake-startup-cita-lab-linked-to-record-6-3-billion-binance-crypto-heist-126121900091_1.html"
+   "bron": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/shares-climb-in-asia-traders-wary-on-nvidia-inflation-ce7850d2de80f520"
   }
  ]
 }
