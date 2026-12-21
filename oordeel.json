@@ -1,0 +1,156 @@
+{
+ "updated": "2026-12-21T17:43:19Z",
+ "uur": 4,
+ "signalen": [
+  {
+   "id": "trend",
+   "n": 778,
+   "pct": 51.4,
+   "z": 0.39,
+   "gewicht": 0,
+   "naam": "Trendscore (RSI, EMA en BOLL samen)",
+   "d7": {
+    "n": 94,
+    "pct": 57.4
+   },
+   "d30": {
+    "n": 389,
+    "pct": 53.2
+   }
+  },
+  {
+   "id": "ema",
+   "n": 1205,
+   "pct": 50.5,
+   "z": 0.16,
+   "gewicht": 0,
+   "naam": "Koers boven/onder EMA7 en EMA14 (1u)",
+   "d7": {
+    "n": 149,
+    "pct": 57.7
+   },
+   "d30": {
+    "n": 622,
+    "pct": 52.1
+   }
+  },
+  {
+   "id": "rsi",
+   "n": 410,
+   "pct": 51,
+   "z": 0.2,
+   "gewicht": 0,
+   "naam": "RSI6 uiterst (onder 30 / boven 70)",
+   "d7": {
+    "n": 57,
+    "pct": 42.1
+   },
+   "d30": {
+    "n": 229,
+    "pct": 48.9
+   }
+  },
+  {
+   "id": "boll",
+   "n": 1350,
+   "pct": 51.6,
+   "z": 0.57,
+   "gewicht": 0,
+   "naam": "Koers boven/onder BOLL-midden",
+   "d7": {
+    "n": 159,
+    "pct": 56.6
+   },
+   "d30": {
+    "n": 692,
+    "pct": 54.8
+   }
+  },
+  {
+   "id": "zones",
+   "n": 994,
+   "pct": 49.5,
+   "z": -0.16,
+   "gewicht": 0,
+   "naam": "Eerste zone: welke kant is waarschijnlijker",
+   "d7": {
+    "n": 129,
+    "pct": 55
+   },
+   "d30": {
+    "n": 515,
+    "pct": 50.3
+   }
+  },
+  {
+   "id": "magneet",
+   "n": 1350,
+   "pct": 50.6,
+   "z": 0.22,
+   "gewicht": 0,
+   "naam": "Kant van de magneet",
+   "d7": {
+    "n": 159,
+    "pct": 56.6
+   },
+   "d30": {
+    "n": 692,
+    "pct": 53.2
+   }
+  },
+  {
+   "id": "stuiter",
+   "n": 377,
+   "pct": 47.7,
+   "z": -0.44,
+   "gewicht": 0,
+   "naam": "Na 3% of meer in 24 uur: terugveren",
+   "d7": {
+    "n": 62,
+    "pct": 51.6
+   },
+   "d30": {
+    "n": 235,
+    "pct": 48.9
+   }
+  }
+ ],
+ "bereik": {
+  "n": 1436,
+  "q80": 1.21,
+  "q95": 2.331,
+  "raak95oud": 92.3
+ },
+ "toets": {
+  "oordelen": 0,
+  "goed": 0,
+  "pct": null,
+  "wachten": 1100,
+  "uren": 1100
+ },
+ "d7": {
+  "oordelen": 0,
+  "goed": 0,
+  "pct": null,
+  "wachten": 164,
+  "uren": 164
+ },
+ "d30": {
+  "oordelen": 0,
+  "goed": 0,
+  "pct": null,
+  "wachten": 716,
+  "uren": 716
+ },
+ "kans7": {
+  "n": 1344,
+  "voorspeld": 41.5,
+  "echt": 49.4
+ },
+ "kans30": {
+  "n": 5760,
+  "voorspeld": 44.1,
+  "echt": 46.1
+ },
+ "uitleg": "Elk uur zegt elk signaal omhoog, omlaag of niets; na 4 uur wordt nagekeken. Gewicht = trefkans min 50%, alleen als het verschil met kop of munt duidelijk is (z>=2, n>=100). Oordeel-score: stap voor stap, alleen met metingen die op dat moment al bekend waren."
+}

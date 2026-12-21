@@ -188,6 +188,39 @@ body.stream #emaBox,#emaBox[hidden]{display:none!important}
 #emaBox .rij{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
 #emaBox .rij b{white-space:nowrap;font-variant-numeric:tabular-nums}
 #emaBox details{margin-top:6px;font-size:14px}#emaBox summary{cursor:pointer;color:var(--amb);font-weight:700;min-height:32px}
+.adv div.num{white-space:normal}
+/* tabbladen voor de volledige pagina (niet in stream, rustig scherm of los openen) */
+.ptabs{display:none}
+body.tabs:not(.rustig):not(.stream):not(.solo) .ptabs{display:flex;gap:4px;margin:16px 0 4px;position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:0 0 auto;font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:6px 14px;border-radius:10px 10px 0 0;border:1px solid transparent;background:transparent;color:var(--mute);cursor:pointer;position:relative}
+.ptabs button.on{color:var(--ink);background:var(--card);border-color:var(--line);border-bottom-color:var(--card)}
+.ptabs button .stip{position:absolute;top:6px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+body.tabs:not(.rustig):not(.stream):not(.solo) [data-tab]:not(.tabon){display:none!important}
+body.tabs:not(.rustig):not(.stream) #side2{margin-top:6px}
+body.tabs:not(.meer):not(.stream) .extra{display:none!important}
+#meerBtn{display:none}body.tabs:not(.rustig):not(.stream) #meerBtn{display:inline-block}
+body:not(.tabs) #leren,body.stream #leren,body.rustig #leren{display:none!important}
+body.stream #oord,body.rustig #oord,body.solo #oord{display:none!important}
+/* eindoordeel */
+#oord{margin-top:10px;border-radius:14px;padding:12px 14px;background:var(--card);border:2px solid var(--line)}
+#oord .ok{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+#oord .ok b.w{font-size:24px;letter-spacing:.02em}
+#oord .rd{margin-top:6px;font-size:15px;line-height:1.45}
+#oord .bz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+#oord .bz div{background:rgba(255,255,255,.04);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--mute)}
+#oord .bz b{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+#oord .ln{margin-top:8px;font-size:13px}#oord .ln button{font:inherit;background:none;border:0;color:var(--amb);font-weight:700;cursor:pointer;padding:0}
+#leren h2{margin:14px 0 6px}
+#leren .sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#leren .sc>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+#leren .sc b.g{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+#leren table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+#leren th,#leren td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#leren th{color:var(--mute);font-weight:600;font-size:12px}
+#leren td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#leren .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap}
+@media (max-width:700px){#leren .sc{grid-template-columns:1fr}#leren .verberg{display:none}#oord .ok b.w{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -205,6 +238,7 @@ body.stream #emaBox,#emaBox[hidden]{display:none!important}
   <div id="evInfo" hidden style="margin-top:8px;background:var(--card);border:1px solid #ffd23f;border-radius:12px;padding:14px"></div>
   <div id="nwBar" hidden style="margin-top:8px;padding:10px 14px;border-radius:10px;background:#3a0c19;border:1px solid #ff4d6a;font-weight:600"></div>
   <div id="alBar" hidden style="margin-top:10px;padding:12px 14px;border-radius:10px;background:#ffd23f;color:#111;font-weight:800;font-size:18px"></div>
+  <div id="oord" hidden></div>
   <div id="emaBox" hidden></div>
   <div class="chart" id="tvw" hidden style="background:#131722"><iframe id="tvwF" title="TradingView" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>
   <div class="chart" id="chart">
@@ -217,6 +251,8 @@ body.stream #emaBox,#emaBox[hidden]{display:none!important}
     </div>
   </div>
   <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="rustAan" style="font-weight:700">🧘 Rustig scherm</button><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="vlucht3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:#6fb8ff;color:#111;font-weight:800;text-decoration:none">✈️ Vlucht 3D</a><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button id="bronBtn" title="Heatmap wisselen tussen Binance en Coinbase">Bron: Binance</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <div id="ptabs" class="ptabs" role="tablist" aria-label="Onderdelen"></div>
+  <div id="leren"></div>
 
   <div id="liqk">
     <h2>Liquidatiekaart <span class="mute" style="font-weight:400">· laatste 7 dagen</span></h2>
@@ -325,6 +361,7 @@ body.stream #emaBox,#emaBox[hidden]{display:none!important}
 <div id="lesDlg"><div class="bx"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">📘 Lessen van vandaag</b><button id="lesX">✕ Sluiten</button></div><div id="lesBody" class="mute" style="margin-top:8px">Laden…</div></div></div>
 <script src="munt.js?v=2"></script>
 <script src="ema.js?v=1"></script>
+<script src="oordeel.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -342,7 +379,7 @@ const Phi=x=>{const t=1/(1+.2316419*x),y=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t
 const LEV=[[10,.3],[25,.3],[50,.25],[100,.15]];
 /* zelflerend: calib.json zegt hoe vaak een voorspelde kans echt uitkwam (elk uur bijgewerkt door tools/leer.js) */
 let CAL=null;fetch('calib.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.punten&&j.punten.length>=3){CAL=j;if(typeof data!=='undefined'&&data)tick(false)}}).catch(()=>{});
-function kalib(x){if(!CAL)return x;const P=CAL.punten;if(x<=P[0][0])return Math.max(.02,Math.min(.97,x*P[0][1]/P[0][0]));if(x>=P[P.length-1][0]){const q=P[P.length-1];return Math.max(.02,Math.min(.97,q[1]+(x-q[0])*(1-q[1])/(1-q[0]||1)))}
+function kalib(x,sig){if(!CAL)return x;const F=CAL.fijn;if(F&&F.beter&&sig&&typeof OORD!=='undefined'){const c=F.cellen[OORD.cel(Date.now(),sig,F.grens)];if(c&&c.length>=3)return OORD.kurve(c,x)}const P=CAL.punten;if(x<=P[0][0])return Math.max(.02,Math.min(.97,x*P[0][1]/P[0][0]));if(x>=P[P.length-1][0]){const q=P[P.length-1];return Math.max(.02,Math.min(.97,q[1]+(x-q[0])*(1-q[1])/(1-q[0]||1)))}
   for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i],f=(x-a[0])/(b[0]-a[0]);return Math.max(.02,Math.min(.97,a[1]+f*(b[1]-a[1])))}return x}
 function leerTekst(kort){if(!CAL)return'';const p=CAL.punten.reduce((a,b)=>Math.abs(b[0]-.7)<Math.abs(a[0]-.7)?b:a);
   return kort?`🧠 Zelflerend: ${CAL.n.toLocaleString('nl-NL')} voorspellingen${ISBTC?'':' op bitcoin'} nagekeken. Kansen zijn daarop bijgesteld.`:
@@ -408,7 +445,7 @@ function analyse(H,K1){
   if(P<BM){b-=.15;why.push(`Onder BOLL-midden ${fmt(BM)}`)}else{b+=.15;why.push(`Boven BOLL-midden ${fmt(BM)}`)}
   b=Math.max(-1,Math.min(1,b));
   const raakB=(p0,p)=>Math.max(.02,Math.min(.97,2*(1-Phi(Math.abs(Math.log(p/p0))/sig))));
-  const raakV=(p0,p)=>{let x=2*(1-Phi(Math.abs(Math.log(p/p0))/sig));x*=p<p0?(1-.3*b):(1+.3*b);return kalib(Math.max(.02,Math.min(.97,x)))};
+  const raakV=(p0,p)=>{let x=2*(1-Phi(Math.abs(Math.log(p/p0))/sig));x*=p<p0?(1-.3*b):(1+.3*b);return kalib(Math.max(.02,Math.min(.97,x)),sig)};
   const zones=(arr,below)=>{const out=[];for(let j=0;j<H.nb;j++){if(!arr[j])continue;const p=H.lo+(j+.5)*H.step;if(below?p>=P:p<=P)continue;let s=0;for(let k=-3;k<=3;k++)s+=arr[j+k]||0;out.push({p,s,amt:s})}
     out.forEach(z=>z.sc=z.s*raakV(P,z.p));out.sort((x,y)=>y.sc-x.sc);const pick=[];for(const z of out){if(pick.every(q=>Math.abs(pct(q.p,z.p))>.6))pick.push(z);if(pick.length===4)break}return pick};
   const dn=zones(H.lastL,true),up=zones(H.lastS,false);
@@ -517,6 +554,7 @@ function rustKaart(A){
   else if(V)zeg=`Na een harde val gaat de koers vaak eerst een beetje omhoog. Maar ${Math.round(VST.nieuweBodem/10)} van de 10 keer kwam er daarna toch nog een lagere bodem.`;
   else zeg=A.b<=-.2?'De koers wijst omlaag.':A.b>=.2?'De koers wijst omhoog.':'Geen duidelijke richting.';
   if(plaf&&bod)zeg+=` <b>Boven ${fmt(r(plaf))}</b>: meer kans omhoog. <b>Onder ${fmt(r(bod))}</b>: meer kans omlaag.`;
+  try{const O=window.__oord;if(O&&OST){const w=O.rem.length||!O.o.richting;zeg=`<b style="color:${w?'var(--amb)':O.o.richting>0?'var(--grn)':'var(--red)'}">Eindoordeel ${OST.uur} uur: ${w?'wachten':O.o.richting>0?'long-kant':'short-kant'}.</b> `+(O.rem.length?'Groot nieuws of een groot moment. ':'')+zeg}}catch(e){}
   h+=`<div class="zeg">${zeg}</div>${CAL?`<div style="font-size:13px;margin:6px 2px;color:#b9b0e0">${leerTekst(true)}</div>`:''}<div class="mute" style="font-size:12px">Geen advies. Dit zijn cijfers uit het verleden.</div>`;
   if(V)h+=`<details${rustOpen?' open':''}><summary>Meer uitleg over deze val</summary>${valBlok()}</details>`;
   h+=`<div class="knop"><button data-act="pos">Mijn positie</button><button data-act="alarm">${($('alm2')||{}).textContent||'Alarm'}</button><button data-act="alles">Alles tonen</button></div><div class="knop"><button data-act="vlucht">✈️ Vlucht 3D</button><button data-act="deel">📤 Deel</button></div>`;
@@ -577,6 +615,7 @@ function render(){
   if(CAL)html=`<div class="r" style="font-size:14px">${leerTekst(false)}</div>`+html;
   advies(A,document.body.classList.contains('stream')&&!posStream?'none':sd,ent);
   $('pr').innerHTML=html;$('why').innerHTML=A.why.map(w=>`<li><details><summary style="cursor:pointer">${w.replace(/[<>&]/g,'')}</summary><div style="color:var(--ink);margin:4px 0 8px">${uitleg(w,A)}</div></details></li>`).join('');
+  try{oordRender(A)}catch(e){console.warn('oordeel',e)}
   try{if(document.body.classList.contains('rustig'))$('rust').innerHTML=rustKaart(A)}catch(e){console.warn('rust',e)}
   draw();
 }
@@ -1084,6 +1123,7 @@ function watNu(A,sd,ent){try{const z=window.__lz;if(!z)return'';const P=A.P,r=x=
   let zin;if(kort===lang&&kort!=='twijfel')zin=`Kort én lang wijzen ${kort}: sterk signaal ${kort}.`;
   else if(kort!=='twijfel'&&lang!=='twijfel')zin=`Nu even ${kort}, maar vandaag ${lang}: een ${kort==='omhoog'?'stuiter binnen een daling':'terugval binnen een stijging'}. Niet ${kort==='omhoog'?'long':'short'} gaan; wacht op ${lang==='omlaag'?'een short hoger, bij de lijnen':'een long lager, bij de lijnen'}.`;
   else zin=`Geen duidelijke richting: niets doen tot de koers boven ${fmt((z.opH))} of onder ${fmt((z.opL))} sluit.`;
+  try{if(OST&&!OST.signalen.some(g=>g.gewicht)){zin=zin.replace(/: sterk signaal \w+\./,'.');zin+=` <span class="mute">Let op: zulke signalen zaten de afgelopen ${CAL&&CAL.dagen||60} dagen maar ongeveer de helft van de keren goed (zie Trefzekerheid).</span>`}}catch(e){}
   const kleur=x=>x==='omhoog'?'var(--grn)':x==='omlaag'?'var(--red)':'var(--amb)';
   const top=`<div style="font-size:15px;margin:6px 0 4px"><b>Kort (${typeof tf==='string'?tf:''}):</b> <b style="color:${kleur(kort)}">${kort.toUpperCase()}</b> · <b>Vandaag:</b> <b style="color:${kleur(lang)}">${lang.toUpperCase()}</b></div><div style="font-size:15px;margin-bottom:6px">👉 ${zin}</div>`;
   return `<div class="adv" style="border:2px solid #ffd23f"><div class="mute">Wat nu · ${new Date().toLocaleTimeString('nl-NL')}</div>${top}<div class="mute" style="margin-top:6px"><b>FEIT</b></div><ul class="pers">${li(F)}</ul><div class="mute"><b>INTERPRETATIE</b></div><ul class="pers">${li(I)}</ul><div class="mute"><b>DOEN</b></div><ul class="pers">${D.map(x=>`<li>🔴 ${x}</li>`).join('')}</ul><div class="mute" style="font-size:11px">Informatie, geen financieel advies</div></div>`}catch(e){console.warn('watNu',e);return''}}
@@ -1184,8 +1224,77 @@ function lqTeken(){if(!LQ)return;const cv=$('lqCv'),W=cv.clientWidth,Hh=cv.clien
   $('lqT').innerHTML=`<div>Boven de koers: meeste <b style="color:var(--grn)">shorts</b> rond <b class="num">${pK?fmt(pK):'–'}</b></div><div>Onder de koers: meeste <b style="color:#ff8a9d">longs</b> rond <b class="num">${pL?fmt(pL):'–'}</b></div>`}
 lqLaad();setInterval(lqLaad,300000);setInterval(lqTeken,5000);window.addEventListener('resize',lqTeken);
 
+/* Eindoordeel: telt alleen signalen mee die volgens het eigen nakijkwerk (oordeel.json) beter zijn dan kop of munt.
+   Nieuws met hoge impact (laatste 3 uur) of een groot moment (2 uur ervoor tot 30 min erna) = altijd wachten en een breder bereik. */
+let OST=null;
+function oordLaad(){fetch('oordeel.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.signalen){OST=j;if(data)render();lerenRender()}}).catch(()=>{})}
+oordLaad();setInterval(oordLaad,600000);
+function oordRem(){const now=Date.now(),R=[];
+  const ev=(EV||[]).map(e=>({...e,ms:Date.parse(e.t)})).filter(e=>e.ms-now<=2*36e5&&now-e.ms<=30*6e4).sort((a,b)=>a.ms-b.ms)[0];
+  if(ev)R.push(ev.ms>now?`Over ${dur(ev.ms-now)}: <b>${esc2(ev.naam)}</b>`:`<b>${esc2(ev.naam)}</b> was ${dur(now-ev.ms)} geleden: de koers kan nog alle kanten op`);
+  const nw=(NW.items||[]).map(n=>({...n,ms:Date.parse(n.t)})).filter(n=>n.impact==='hoog'&&now-n.ms<3*36e5&&n.ms<=now+6e5).sort((a,b)=>b.ms-a.ms)[0];
+  if(nw)R.push(`Belangrijk nieuws (${new Date(nw.ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}): ${esc2(nw.titel)}`);
+  return R}
+const pijl=v=>v>0?'<b style="color:var(--grn)">↑ omhoog</b>':v<0?'<b style="color:var(--red)">↓ omlaag</b>':'<span class="mute">– niets</span>';
+function oordRender(A){const el=$('oord');if(!el||typeof OORD==='undefined')return;
+  const G=OST&&OST.signalen,st=OORD.stemmen(A),o=OORD.oordeel(st,G),rem=oordRem(),tel=G?G.filter(g=>g.gewicht).length:0,uur=OST?OST.uur:OORD.UUR;
+  const dg=CAL&&CAL.dagen?CAL.dagen:60,opBtc=ISBTC?'':' (gemeten op bitcoin)';
+  window.__oord={st,o,rem};
+  let kop,kl,zin;
+  if(rem.length){kop='WACHTEN';kl='var(--amb)';zin='Groot nieuws of een groot moment: de koers kan hard en alle kanten op. Geen nieuwe trade, check je stop.'}
+  else if(!G){kop='…';kl='var(--line)';zin='Trefzekerheid wordt geladen…'}
+  else if(!o.richting){kop='WACHTEN';kl='var(--amb)';zin=tel?`De ${tel} betrouwbare signalen zijn het nu niet genoeg met elkaar eens.`:`Geen enkel signaal was de afgelopen ${dg} dagen beter dan kop of munt voor de komende ${uur} uur${opBtc}. De richting raden heeft dus geen zin. Handel alleen volgens je eigen plan, met een stop.`}
+  else{kop=o.richting>0?'LONG-KANT':'SHORT-KANT';kl=o.richting>0?'var(--grn)':'var(--red)';zin=`${tel} betrouwbare signalen wijzen ${o.richting>0?'omhoog':'omlaag'} voor de komende ${uur} uur${opBtc}. Getoetst: ${OST.toets.pct}% goed (${OST.toets.oordelen} keer).`}
+  const B=OST&&OST.bereik,f=rem.length?1.5:1,s=A.sig*Math.sqrt(uur/24),q8=(B?B.q80:1.28)*f,q9=(B?B.q95:1.96)*f,r=x=>fmt(rond(x));
+  el.hidden=false;el.style.borderColor=kl;
+  el.innerHTML=`<div class="ok"><span class="mute">Eindoordeel · komende ${uur} uur</span><b class="w" style="color:${kl}">${kop}</b></div>${rem.map(x=>`<div class="rd">⚠️ ${x}</div>`).join('')}<div class="rd">${zin}</div>
+  <div class="bz"><div>8 van de 10 keer tussen<b>${r(A.P*Math.exp(-q8*s))} – ${r(A.P*Math.exp(q8*s))}</b></div><div>19 van de 20 keer tussen<b>${r(A.P*Math.exp(-q9*s))} – ${r(A.P*Math.exp(q9*s))}</b></div></div>
+  <div class="ln mute">${f>1?'Bereik 1,5× zo breed door nieuws of agenda. ':''}Bereik geleerd uit ${B?B.n.toLocaleString('nl-NL'):'–'} eigen metingen${opBtc}.${document.body.classList.contains('tabs')?' <button data-gaan="leren">Waarom? Bekijk de trefzekerheid ›</button>':''} Geen financieel advies.</div>`;
+  const ts=document.querySelector('#ptabs [data-t="agenda"]');if(ts){const h=!!rem.length;if(h!==!!ts.querySelector('.stip'))ts.innerHTML='Agenda &amp; nieuws'+(h?'<i class="stip"></i>':'')}
+  if(typeof TAB!=='undefined'&&TAB==='leren')lerenRender()}
+function lerenRender(){const el=$('leren');if(!el||!document.body.classList.contains('tabs'))return;
+  if(!OST){el.innerHTML='<p class="mute">Trefzekerheid wordt geladen…</p>';return}
+  const st=(window.__oord||{}).st||[],P=v=>v===null||v===undefined?'–':String(v).replace('.',',')+'%';
+  const kaart=(t,d)=>`<div><div class="mute">Eindoordeel · ${t}</div>${d.oordelen?`<b class="g" style="color:${d.pct>=55?'var(--grn)':d.pct>=50?'var(--amb)':'var(--red)'}">${P(d.pct)}</b><div>${d.goed} van de ${d.oordelen} keer goed · ${d.wachten} uur wachten</div>`:`<b class="g" style="color:var(--amb)">Wachten</b><div>${d.uren} uur nagekeken: geen enkele keer een richting gegeven, omdat geen signaal betrouwbaar was.</div>`}</div>`;
+  const kans=(t,d)=>d?`<div><div class="mute">Raakkansen · ${t}</div><b class="g">${P(d.voorspeld)} → ${P(d.echt)}</b><div>Gemiddeld voorspeld (bijgesteld) tegen echt uitgekomen, ${d.n.toLocaleString('nl-NL')} zones. ${Math.abs(d.voorspeld-d.echt)<=4?'Klopt goed.':d.echt>d.voorspeld?'De koers bewoog meer dan verwacht.':'De koers bewoog minder dan verwacht.'}</div></div>`:'';
+  const tag=g=>g.gewicht>0?'<span class="tag" style="background:var(--grn);color:#111">telt mee</span>':g.gewicht<0?'<span class="tag" style="background:var(--amb);color:#111">omgekeerd</span>':'<span class="tag" style="background:#2a2350;color:var(--mute)">kop of munt</span>';
+  const F=CAL&&CAL.fijn,cp=CAL?CAL.punten:[];
+  el.innerHTML=`<h2>Hoe vaak had de site gelijk?</h2><div class="sc">${kaart('laatste 7 dagen',OST.d7)}${kaart('laatste 30 dagen',OST.d30)}${kans('laatste 7 dagen',OST.kans7)}${kans('laatste 30 dagen',OST.kans30)}</div>
+  <h2>Signalen <span class="mute" style="font-weight:400;font-size:14px">· goed voorspeld na ${OST.uur} uur${ISBTC?'':' (bitcoin)'}</span></h2>
+  <table><tr><th>Signaal</th><th>Zegt nu</th><th class="verberg">7 d</th><th>30 d</th><th>60 d</th><th></th></tr>
+  ${OST.signalen.map((g,i)=>`<tr><td>${esc2(g.naam)}</td><td>${pijl(st[i])}</td><td class="n verberg">${g.d7?P(g.d7.pct):'–'}</td><td class="n">${g.d30?P(g.d30.pct):'–'}</td><td class="n">${P(g.pct)}<div class="mute" style="font-size:11px">${g.n}×</div></td><td>${tag(g)}</td></tr>`).join('')}</table>
+  <p class="mute" style="font-size:13px">Een signaal telt pas mee als het over 60 dagen duidelijk vaker goed (of duidelijk vaker fout) zat dan 50%, en minstens 100 keer iets zei. Een paar goede dagen zijn nog geen bewijs. Het leerscript kijkt elk uur opnieuw. Zodra een signaal echt iets waard blijkt, telt het vanzelf mee.</p>
+  <h2>Kansen bijgesteld</h2><table><tr><th>Site zei</th>${cp.map(p=>`<td class="n">${Math.round(p[0]*100)}%</td>`).join('')}</tr><tr><th>Kwam uit</th>${cp.map(p=>`<td class="n">${Math.round(p[3]*100)}%</td>`).join('')}</tr></table>
+  <p class="mute" style="font-size:13px">${CAL?`Over ${CAL.n.toLocaleString('nl-NL')} voorspellingen. `:''}${F?`Fijner bijleren (per tijd van de dag en rustige/drukke markt): ${F.beter?'<b style="color:var(--grn)">in gebruik</b>, want het was in de toets beter':'<b>nog niet in gebruik</b>, want het was in de toets niet beter dan één bijstelling voor alles'} (Brier ${String(F.toets.brierFijn).replace('.',',')} tegen ${String(F.toets.brierAlgemeen).replace('.',',')}, lager is beter). Wordt elk uur opnieuw getoetst.`:''}</p>
+  <p class="mute" style="font-size:12px">Bijgewerkt ${new Date(OST.updated).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. Informatie, geen financieel advies.</p>`}
+
+/* Tabbladen: de volledige pagina in vijf delen. Niet in streamweergave, rustig scherm of los openen. */
+const TABS=[['nu','Nu'],['markt','Markt'],['agenda','Agenda &amp; nieuws'],['leren','🧠 Trefzekerheid'],['oefen','Oefenen &amp; doelen']];
+const TABDEEL={nu:['side2'],markt:['liqk','left'],agenda:['agWrap','kal','nwList'],leren:['leren'],oefen:['goal','paper','set']};
+let TAB='nu';
+function tabZet(t){if(!TABDEEL[t])t='nu';TAB=t;try{localStorage.setItem('mgTab',t)}catch(e){}
+  for(const b of $('ptabs').children){const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}
+  document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('tabon',e.dataset.tab===t));
+  if(t==='leren')lerenRender();if(t==='agenda')try{kal()}catch(e){}if(data)try{render()}catch(e){}try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+if(!document.body.classList.contains('stream')&&!document.body.classList.contains('solo')){
+  document.body.classList.add('tabs');
+  const w=document.createElement('div');w.id='agWrap';$('kal').before(w);w.append($('agList'),$('fedBox'));
+  for(const t in TABDEEL)for(const id of TABDEEL[t]){const e=$(id);if(e)e.dataset.tab=t}
+  $('ptabs').innerHTML=TABS.map(([t,n])=>`<button role="tab" data-t="${t}">${n}</button>`).join('');
+  $('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tabZet(b.dataset.t)});
+  ['ytBtn','tvwBtn','dH','dT','dU','dX','solo','sv3Btn','vAuto','kalBtn','tvBtn','bigBtn'].forEach(id=>{const e=$(id);if(e)e.classList.add('extra')});
+  const vl=document.querySelector('#tf a[href="vlucht3d.html"]');if(vl)vl.classList.add('extra');
+  const mb=document.createElement('button');mb.id='meerBtn';mb.style.fontWeight='700';$('tf').append(mb);
+  const meerZet=on=>{document.body.classList.toggle('meer',on);mb.textContent=on?'✕ Minder knoppen':'⋯ Meer (tekenen, 3D, tv)';try{localStorage.setItem('mgMeer',on?'1':'0')}catch(e){}};
+  mb.addEventListener('click',()=>meerZet(!document.body.classList.contains('meer')));
+  let m0=false,t0='nu';try{m0=localStorage.getItem('mgMeer')==='1';t0=localStorage.getItem('mgTab')||'nu'}catch(e){}
+  meerZet(m0);window.__nwOpen=true;tabZet(t0);
+  $('kalBtn').addEventListener('click',()=>{tabZet('agenda');$('kal').scrollIntoView({behavior:'smooth'})});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-gaan]');if(b){tabZet(b.dataset.gaan);$('ptabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+}
+
 /* Telefoon: advies (Wat nu, plannen, signaal) direct onder de koers, vóór de grafiek */
-function mobLay(){try{const m=window.matchMedia('(max-width:700px)').matches&&!document.body.classList.contains('stream'),adv=$('adv');
+function mobLay(){try{const m=window.matchMedia('(max-width:700px)').matches&&!document.body.classList.contains('stream')&&!document.body.classList.contains('tabs'),adv=$('adv');
   let h=document.getElementById('mobAdv');if(m){if(!h){h=document.createElement('div');h.id='mobAdv';$('tick').after(h)}if(adv.parentNode!==h)h.appendChild(adv)}
   else if(h&&adv.parentNode===h){$('advHome').after(adv)}}catch(e){}}
 mobLay();window.addEventListener('resize',mobLay);
