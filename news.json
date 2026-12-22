@@ -1,61 +1,13 @@
 {
- "updated": "2026-12-21T15:44:48Z",
+ "updated": "2026-12-22T11:39:22Z",
  "items": [
-  {
-   "t": "2026-12-21T14:00:00Z",
-   "titel": "Amerikaanse 10-jaarsrente weer boven 5%; olie stijgt verder door Iraanse aanvallen en Houthi's",
-   "impact": "middel",
-   "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html"
-  },
-  {
-   "t": "2026-12-21T13:20:00Z",
-   "titel": "Bitcoin zakt 4% naar circa $45.080 en duikt onder het jaarlaagste weekslot; ether naar $1.488",
-   "impact": "hoog",
-   "bron": "The Company Chronicle",
-   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-21-2026"
-  },
-  {
-   "t": "2026-12-21T12:53:00Z",
-   "titel": "Hongkong (SFC) laat cryptobrokers opnames stoppen tot ze bescherming tegen diefstal aantonen",
-   "impact": "middel",
-   "bron": "Cointelegraph",
-   "url": "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards"
-  },
-  {
-   "t": "2026-12-21T11:04:00Z",
-   "titel": "Circa $10 miljard aan bitcoinopties vervalt op 25 december; QCP waarschuwt voor scherpe uitslagen",
-   "impact": "middel",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/bitcoin-price-10-billion-christmas-options-expiry-qcp/"
-  },
-  {
-   "t": "2026-12-21T10:32:00Z",
-   "titel": "VS-Senaat bevestigt vier nieuwe commissarissen voor SEC en CFTC (50-47); invloed op cryptoregels",
-   "impact": "middel",
-   "bron": "Cointelegraph",
-   "url": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations"
-  },
-  {
-   "t": "2026-12-21T07:00:00Z",
-   "titel": "Saylor post 'oranje stip voor Kerst': hint op nieuwe bitcoinaankoop door Strategy (853.500 BTC)",
-   "impact": "middel",
-   "bron": "CoinMarketCap",
-   "url": "https://coinmarketcap.com/academy/article/strategy-bitcoin-buy-hint-saylor-orange-dot-christmas"
-  },
-  {
-   "t": "2026-12-21T06:08:00Z",
-   "titel": "Projectielen treffen tanker en bulkschip in Straat van Hormuz; Houthi's raken Saudische haven, Brent boven $90",
-   "impact": "middel",
-   "bron": "3News (UKMTO, Reuters)",
-   "url": "https://3news.com/news/world/hormuz-ships-hit-oil-prices"
-  },
-  {
-   "t": "2026-12-21T05:13:00Z",
-   "titel": "Markt ziet 83% kans op Fed-renteverhoging op 27 januari; kern-PCE woensdag verwacht op 3,4%",
-   "impact": "middel",
-   "bron": "Reuters via MarketScreener",
-   "url": "https://www.marketscreener.com/news/shares-climb-in-asia-traders-wary-on-nvidia-inflation-ce7850d2de80f520"
-  }
+  {"t": "2026-12-22T10:30:00Z", "titel": "Mijn treft tanker bij Hormuz, IRGC zegt Amerikaanse basis in Koeweit te raken; Brent boven $91,50", "impact": "hoog", "bron": "Newsquawk (UKMTO)", "url": "https://www.newsquawk.com/headlines/daily-us-opening-news---22nd-december-2026"},
+  {"t": "2026-12-22T08:07:00Z", "titel": "Bitcoin zakt onder $45.000 (−2,3%), ether −4,6% naar $1.449 vlak voor PCE-cijfers van woensdag", "impact": "middel", "bron": "Cryptonews", "url": "https://cryptonews.com/news/bitcoin-under-45000-ether-drops-pce"},
+  {"t": "2026-12-22T08:05:00Z", "titel": "Huis neemt chip-exportwet unaniem aan (331-0), nu naar Trump; China dreigt met tegenmaatregelen", "impact": "middel", "bron": "Cryptonews / Business Recorder", "url": "https://brecorder.com/news/40454816/china-threatens-countermeasures-over-us-chip-restrictions"},
+  {"t": "2026-12-22T06:45:00Z", "titel": "Spot-bitcoin-ETF's weer netto uitstroom ($115–217 mln op maandag); Fear & Greed-index op 12", "impact": "middel", "bron": "FinanceFeeds (Farside)", "url": "https://financefeeds.com/bitcoin-price-44771-tuesday-etf-outflows-return-fear-index-12-bull-51000-bear-40800/"},
+  {"t": "2026-12-21T21:00:00Z", "titel": "Trump tekent 100% tarief op antracietkolen per 11 januari; 15% voor EU, Japan, Korea en Taiwan", "impact": "middel", "bron": "GNcrypto", "url": "https://gncrypto.news/news/trump-100-percent-anthracite-tariff-bitcoin-below-45000"},
+  {"t": "2026-12-21T14:00:00Z", "titel": "Amerikaanse 10-jaarsrente weer boven 5%; olie stijgt verder door Iraanse aanvallen en Houthi's", "impact": "middel", "bron": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html"},
+  {"t": "2026-12-21T12:53:00Z", "titel": "Hongkong (SFC) laat cryptobrokers opnames stoppen tot ze bescherming tegen diefstal aantonen", "impact": "middel", "bron": "Cointelegraph", "url": "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards"},
+  {"t": "2026-12-21T12:30:00Z", "titel": "Strategy kocht 1.500 BTC tegen gemiddeld $45.551; houdt nu 855.000 BTC (8-K bij SEC)", "impact": "middel", "bron": "SEC (Strategy 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526504333/mstr-20261221.htm"}
  ]
 }

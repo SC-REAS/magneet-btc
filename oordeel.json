@@ -1,156 +1,156 @@
 {
- "updated": "2026-12-21T17:43:19Z",
+ "updated": "2026-12-22T11:39:23Z",
  "uur": 4,
  "signalen": [
   {
    "id": "trend",
-   "n": 778,
-   "pct": 51.4,
-   "z": 0.39,
+   "n": 769,
+   "pct": 52.1,
+   "z": 0.6,
    "gewicht": 0,
    "naam": "Trendscore (RSI, EMA en BOLL samen)",
    "d7": {
-    "n": 94,
-    "pct": 57.4
+    "n": 89,
+    "pct": 57.3
    },
    "d30": {
-    "n": 389,
-    "pct": 53.2
+    "n": 383,
+    "pct": 54
    }
   },
   {
    "id": "ema",
-   "n": 1205,
-   "pct": 50.5,
-   "z": 0.16,
+   "n": 1195,
+   "pct": 51,
+   "z": 0.36,
    "gewicht": 0,
    "naam": "Koers boven/onder EMA7 en EMA14 (1u)",
    "d7": {
-    "n": 149,
-    "pct": 57.7
+    "n": 136,
+    "pct": 57.4
    },
    "d30": {
-    "n": 622,
-    "pct": 52.1
+    "n": 610,
+    "pct": 52.8
    }
   },
   {
    "id": "rsi",
-   "n": 410,
-   "pct": 51,
-   "z": 0.2,
+   "n": 409,
+   "pct": 50.6,
+   "z": 0.12,
    "gewicht": 0,
    "naam": "RSI6 uiterst (onder 30 / boven 70)",
    "d7": {
-    "n": 57,
-    "pct": 42.1
+    "n": 49,
+    "pct": 42.9
    },
    "d30": {
-    "n": 229,
-    "pct": 48.9
+    "n": 222,
+    "pct": 47.7
    }
   },
   {
    "id": "boll",
-   "n": 1350,
-   "pct": 51.6,
-   "z": 0.57,
+   "n": 1338,
+   "pct": 51.9,
+   "z": 0.71,
    "gewicht": 0,
    "naam": "Koers boven/onder BOLL-midden",
    "d7": {
-    "n": 159,
-    "pct": 56.6
+    "n": 145,
+    "pct": 55.9
    },
    "d30": {
-    "n": 692,
-    "pct": 54.8
+    "n": 679,
+    "pct": 55.8
    }
   },
   {
    "id": "zones",
-   "n": 994,
-   "pct": 49.5,
-   "z": -0.16,
+   "n": 983,
+   "pct": 50.1,
+   "z": 0.02,
    "gewicht": 0,
    "naam": "Eerste zone: welke kant is waarschijnlijker",
    "d7": {
-    "n": 129,
-    "pct": 55
+    "n": 116,
+    "pct": 53.4
    },
    "d30": {
-    "n": 515,
-    "pct": 50.3
+    "n": 503,
+    "pct": 50.7
    }
   },
   {
    "id": "magneet",
-   "n": 1350,
-   "pct": 50.6,
-   "z": 0.22,
+   "n": 1338,
+   "pct": 51.1,
+   "z": 0.41,
    "gewicht": 0,
    "naam": "Kant van de magneet",
    "d7": {
-    "n": 159,
+    "n": 145,
     "pct": 56.6
    },
    "d30": {
-    "n": 692,
-    "pct": 53.2
+    "n": 679,
+    "pct": 54.2
    }
   },
   {
    "id": "stuiter",
-   "n": 377,
-   "pct": 47.7,
-   "z": -0.44,
+   "n": 372,
+   "pct": 47,
+   "z": -0.57,
    "gewicht": 0,
    "naam": "Na 3% of meer in 24 uur: terugveren",
    "d7": {
-    "n": 62,
-    "pct": 51.6
+    "n": 49,
+    "pct": 55.1
    },
    "d30": {
-    "n": 235,
-    "pct": 48.9
+    "n": 229,
+    "pct": 48.5
    }
   }
  ],
  "bereik": {
-  "n": 1436,
-  "q80": 1.21,
-  "q95": 2.331,
-  "raak95oud": 92.3
+  "n": 1418,
+  "q80": 1.222,
+  "q95": 2.355,
+  "raak95oud": 92.2
  },
  "toets": {
   "oordelen": 0,
   "goed": 0,
   "pct": null,
-  "wachten": 1100,
-  "uren": 1100
+  "wachten": 1088,
+  "uren": 1088
  },
  "d7": {
   "oordelen": 0,
   "goed": 0,
   "pct": null,
-  "wachten": 164,
-  "uren": 164
+  "wachten": 150,
+  "uren": 150
  },
  "d30": {
   "oordelen": 0,
   "goed": 0,
   "pct": null,
-  "wachten": 716,
-  "uren": 716
+  "wachten": 702,
+  "uren": 702
  },
  "kans7": {
   "n": 1344,
-  "voorspeld": 41.5,
-  "echt": 49.4
+  "voorspeld": 42.1,
+  "echt": 48.7
  },
  "kans30": {
   "n": 5760,
   "voorspeld": 44.1,
-  "echt": 46.1
+  "echt": 45.2
  },
  "uitleg": "Elk uur zegt elk signaal omhoog, omlaag of niets; na 4 uur wordt nagekeken. Gewicht = trefkans min 50%, alleen als het verschil met kop of munt duidelijk is (z>=2, n>=100). Oordeel-score: stap voor stap, alleen met metingen die op dat moment al bekend waren."
 }
