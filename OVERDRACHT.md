@@ -36,7 +36,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)
 
-- **Data:** koers en kaarsen van **Bybit spot BTC/USDC** (de markt van de eigenaar, api.bybit.com v5, CORS werkt vanuit de browser); liquidatiezones, slagveld en statistiek uit Binance futures BTCUSDT (fapi), terugval Binance spot (data-api.binance.vision). Zones worden verschoven met het prijsverschil. Elke 15 s
+- **Data:** koers en kaarsen van **Bybit spot BTC/USDC** (de markt van de eigenaar, api.bybit.com v5, CORS werkt vanuit de browser); liquidatiezones, slagveld en statistiek uit Binance futures BTCUSDT (fapi); sinds 21 dec 2026 telt de heatmap ook het futures-volume van **Bybit linear** (api.bybit.com v5, turnover) en **OKX swap** (www.okx.com/api/v5, volCcyQuote) per kaars op bij Binance (functie `meerBeurzen`, alleen USDT-munten, mislukt een beurs dan gaat het zonder door; bron staat in de statusregel), terugval Binance spot (data-api.binance.vision). Zones worden verschoven met het prijsverschil. Elke 15 s
 - **Heatmap + kaarsen**, wissel met **Koers**-weergave (EMA7, EMA14, BOLL 20/2, volume). "Wissel 20 s" schakelt automatisch; in streamweergave staat wisselen standaard aan
 - **Tijdvakken** 1m, 3m, 5m, 15m, 30m, 1u, 4u, 12u, 1d, 1w (sneltoetsen 1–0); zoomen met + / −, muiswiel, knijpen
 - **Liquidatiezones:** geschat uit volume × hefboom 10/25/50/100x (gewicht .3/.3/.25/.15), instap = (hoog+laag+slot)/3 per kaars, zone verdwijnt zodra de koers hem raakt. Bedragen ≈ 1% van het futures-volume (schatting)

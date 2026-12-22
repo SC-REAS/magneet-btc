@@ -342,8 +342,8 @@ body.stream #oord,body.rustig #oord,body.solo #oord{display:none!important}
     <div><label for="size">Grootte (<span data-mc>BTC</span>)</label><input id="size" inputmode="decimal"></div>
   </div>
   </div>
-  <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare Binance-data</div>
-  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en -volume (futures waar beschikbaar, anders spot), live elke 15 s. Met de knop Bron reken je de heatmap uit met de handel op Coinbase (spot, in dollars) in plaats van Binance. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
+  <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare data van Binance, Bybit en OKX</div>
+  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en futures-volume van Binance, Bybit en OKX samen (anders Binance spot), live elke 15 s. Met de knop Bron reken je de heatmap uit met de handel op Coinbase (spot, in dollars) in plaats van Binance. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
 </div>
 <div id="tv" hidden style="position:fixed;right:14px;bottom:14px;width:min(420px,92vw);aspect-ratio:16/9;z-index:50;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);border:2px solid #ffd23f;background:#000">
   <button id="tvX" style="position:absolute;right:6px;top:6px;z-index:2;min-height:32px;padding:2px 10px;border-radius:8px;border:0;background:#ffd23f;color:#111;font-weight:800">Sluiten</button>
@@ -400,7 +400,15 @@ let pan=0,yz=1,yOff=0,view='heat',auto=false,zoom=1,tf='15m',K1h=null,data=null,
 async function get(path,fut){if(fut&&!FUT)return null;
   const hosts=fut?['https://fapi.binance.com/fapi/v1/klines?symbol='+SYM_T+'&']:['https://data-api.binance.vision/api/v3/klines?symbol='+SYM_S+'&','https://api.binance.com/api/v3/klines?symbol='+SYM_S+'&'];
   for(const h of hosts){try{const r=await fetch(h+path,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null}
-async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true);if(k){src='Binance futures';return k}k=await get(`interval=${iv}&limit=${lim}`,false);src='Binance spot'+(EURO?' '+PAAR:'');return k}
+/* meer beurzen: futures-volume van Bybit en OKX optellen bij Binance (zelfde kaarstijd), zodat de zones de hele markt dekken */
+const BBI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'},OKB={'1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','1h':'1H','4h':'4H','12h':'12Hutc','1d':'1Dutc','1w':'1Wutc'};
+async function meerBeurzen(K,iv,lim){if(EURO||!/USDT$/.test(SYM_T))return '';const M=new Map(K.map(k=>[+k[0],k])),wel=[];
+  const telOp=(t,q)=>{const k=M.get(t);if(k&&q>0){k[7]=+k[7]+q;return 1}return 0};
+  const bb=(async()=>{try{const r=await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${SYM_T}&interval=${BBI[iv]}&limit=${Math.min(1000,lim)}`,{cache:'no-store'});if(!r.ok)return;const j=await r.json(),L=(j.result&&j.result.list)||[];let n=0;for(const x of L)n+=telOp(+x[0],+x[6]);if(n)wel.push('Bybit')}catch(e){}})();
+  const ok=(async()=>{try{const id=MUNT+'-USDT-SWAP';let L=[],na='';for(let i=0;i<2&&L.length<lim;i++){const r=await fetch(`https://www.okx.com/api/v5/market/${i?'history-candles':'candles'}?instId=${id}&bar=${OKB[iv]}&limit=${i?100:300}${na?'&after='+na:''}`,{cache:'no-store'});if(!r.ok)break;const d=(await r.json()).data||[];if(!d.length)break;L=L.concat(d);na=d[d.length-1][0]}
+    let n=0;for(const x of L)n+=telOp(+x[0],+x[7]);if(n)wel.push('OKX')}catch(e){}})();
+  await Promise.all([bb,ok]);return wel.join(' + ')}
+async function klines(iv,lim){let k=await get(`interval=${iv}&limit=${lim}`,true);if(k){src='Binance futures';const x=await meerBeurzen(k,iv,lim);if(x)src+=' + '+x;return k}k=await get(`interval=${iv}&limit=${lim}`,false);src='Binance spot'+(EURO?' '+PAAR:'');return k}
 
 /* Coinbase als bron voor de heatmap (spot, MUNT/USD). Coinbase geeft max 300 kaarsen per keer en niet elk tijdvak:
    3m, 30m, 4u, 12u en 1w worden uit kleinere kaarsen samengesteld. Historie blijft in het geheugen, daarna alleen het laatste stuk */
