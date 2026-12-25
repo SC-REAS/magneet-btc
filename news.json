@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-24T11:44:43Z",
+ "updated": "2026-12-25T11:44:45Z",
  "items": [
-  {"t": "2026-12-24T08:56:00Z", "titel": "Bitcoin kort boven $48.000, hoogste sinds 13 december; na hete PCE zakte BTC woensdag eerst naar $46.073", "impact": "middel", "bron": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/24/bitcoin-clears-48000-as-ai-cryptography-notes-clash-with-hot-inflation-data/"},
-  {"t": "2026-12-24T08:55:00Z", "titel": "Rond kerst loopt ~$10 mrd aan bitcoinopties op Deribit af (strikes rond $45.000 en $50.000); dunne markt", "impact": "middel", "bron": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/24/bitcoin-clears-48000-as-ai-cryptography-notes-clash-with-hot-inflation-data/"},
-  {"t": "2026-12-24T05:14:00Z", "titel": "Spot-bitcoin-ETF's woensdag weer $19,8 mln instroom na twee uitstroomdagen; IBIT +$58,7 mln, GBTC -$39,2 mln", "impact": "middel", "bron": "KuCoin (Farside)", "url": "https://www.kucoin.com/news/flash/us-bitcoin-spot-etfs-see-19-8m-net-inflow-ethereum-etfs-record-13-7m-net-outflow-on-dec-23"},
-  {"t": "2026-12-23T13:30:00Z", "titel": "PCE-inflatie november 3,8% (verwacht 3,7%), kern 3,4% (3,3%); kans op Fed-renteverhoging in januari stijgt", "impact": "hoog", "bron": "Admiral Markets", "url": "https://admiralmarkets.com/analytics/traders-blog/us-pce-inflation-november-2026-result"}
+  {"t": "2026-12-25T09:42:00Z", "titel": "Bitcoin raakt $50.200 op Bitstamp, hoogste sinds 10 december; $260 mln aan shortposities geliquideerd", "impact": "middel", "bron": "Cointelegraph", "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds"},
+  {"t": "2026-12-25T06:57:00Z", "titel": "Spot-bitcoin-ETF's kerstavond $281,7 mln instroom, grootste sinds 8 dec; FBTC +$140,8 mln, IBIT +$135,7 mln", "impact": "middel", "bron": "Phemex News (Farside)", "url": "https://phemex.com/news/article/us-spot-bitcoin-etfs-log-2817m-inflow-biggest-since-dec-8-as-btc-nears-50k-107622"},
+  {"t": "2026-12-25T06:12:00Z", "titel": "BTC ~5% hoger boven $50.600; olie zakt nu Trump geen directe nieuwe aanvallen op Iran plant", "impact": "middel", "bron": "CoinDesk", "url": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce"},
+  {"t": "2026-12-25T02:33:00Z", "titel": "Rond $10 mrd aan bitcoinopties loopt met kerst af in dunne markt; Citigroup vraagt SEC om notes op IBIT", "impact": "middel", "bron": "KuCoin", "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-25-2026"},
+  {"t": "2026-12-24T18:32:00Z", "titel": "Trump zegt chip-exportwet tegen China te zullen tekenen; Beijing dreigt met tegenmaatregelen", "impact": "middel", "bron": "CBS News", "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"}
  ]
 }
