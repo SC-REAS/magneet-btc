@@ -1,10 +1,26 @@
 {
- "updated": "2026-12-25T11:44:45Z",
+ "updated": "2026-12-26T11:50:00Z",
  "items": [
-  {"t": "2026-12-25T09:42:00Z", "titel": "Bitcoin raakt $50.200 op Bitstamp, hoogste sinds 10 december; $260 mln aan shortposities geliquideerd", "impact": "middel", "bron": "Cointelegraph", "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds"},
-  {"t": "2026-12-25T06:57:00Z", "titel": "Spot-bitcoin-ETF's kerstavond $281,7 mln instroom, grootste sinds 8 dec; FBTC +$140,8 mln, IBIT +$135,7 mln", "impact": "middel", "bron": "Phemex News (Farside)", "url": "https://phemex.com/news/article/us-spot-bitcoin-etfs-log-2817m-inflow-biggest-since-dec-8-as-btc-nears-50k-107622"},
-  {"t": "2026-12-25T06:12:00Z", "titel": "BTC ~5% hoger boven $50.600; olie zakt nu Trump geen directe nieuwe aanvallen op Iran plant", "impact": "middel", "bron": "CoinDesk", "url": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce"},
-  {"t": "2026-12-25T02:33:00Z", "titel": "Rond $10 mrd aan bitcoinopties loopt met kerst af in dunne markt; Citigroup vraagt SEC om notes op IBIT", "impact": "middel", "bron": "KuCoin", "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-25-2026"},
-  {"t": "2026-12-24T18:32:00Z", "titel": "Trump zegt chip-exportwet tegen China te zullen tekenen; Beijing dreigt met tegenmaatregelen", "impact": "middel", "bron": "CBS News", "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"}
+  {
+   "t": "2026-12-26T08:14:00Z",
+   "titel": "Bitcoin rond $49.300, Fear & Greed-index op 15 (extreme angst); ETF-cijfers pas maandag weer",
+   "impact": "middel",
+   "bron": "CryptoTicker",
+   "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/"
+  },
+  {
+   "t": "2026-12-26T06:57:00Z",
+   "titel": "Kerstrally boven $50.000 ebt weg: BTC zakt 2,8% naar ~$48.900 in dunne markt zonder duidelijke oorzaak",
+   "impact": "middel",
+   "bron": "FinanceFeeds",
+   "url": "https://financefeeds.com/bitcoin-price-48900-saturday-christmas-climb-above-50000-fades-bull-51000-bear-46100/"
+  },
+  {
+   "t": "2026-12-25T20:39:00Z",
+   "titel": "Coinbase bevestigt exploit van stortingsbug: bedrijfsgeld weg, klantgeld veilig; trackers schatten ~$80–86 mln",
+   "impact": "middel",
+   "bron": "Cryptopolitan",
+   "url": "https://www.cryptopolitan.com/coinbase-deposit-bug-drains-corporate-cash-with-theft-estimated-at-85-6m/"
+  }
  ]
 }
