@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-26T11:50:00Z",
+ "updated": "2026-12-27T11:44:27Z",
  "items": [
   {
-   "t": "2026-12-26T08:14:00Z",
-   "titel": "Bitcoin rond $49.300, Fear & Greed-index op 15 (extreme angst); ETF-cijfers pas maandag weer",
+   "t": "2026-12-27T10:53:00Z",
+   "titel": "BTC rond $49.700 (+1,8% in 24 uur) en zet koers naar $50.000; Fear & Greed nog op 13 (extreme angst)",
+   "impact": "middel",
+   "bron": "crypto.news",
+   "url": "https://crypto.news/bitcoin-price-50000-pieverse-rally-weekend-watch"
+  },
+  {
+   "t": "2026-12-27T08:16:00Z",
+   "titel": "Weekbalans: BTC +4,7% (bereik $44.425–$50.681); spot-ETF's per saldo slechts +$7,6 mln in kerstweek",
    "impact": "middel",
    "bron": "CryptoTicker",
-   "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/"
+   "url": "https://cryptoticker.io/en/crypto-market-week-52-2026/"
   },
   {
-   "t": "2026-12-26T06:57:00Z",
-   "titel": "Kerstrally boven $50.000 ebt weg: BTC zakt 2,8% naar ~$48.900 in dunne markt zonder duidelijke oorzaak",
+   "t": "2026-12-27T06:29:00Z",
+   "titel": "Markt rekent steeds meer op Fed-renteverhoging in januari; dollar sterker, BTC blijft onder $50.000 hangen",
    "impact": "middel",
-   "bron": "FinanceFeeds",
-   "url": "https://financefeeds.com/bitcoin-price-48900-saturday-christmas-climb-above-50000-fades-bull-51000-bear-46100/"
-  },
-  {
-   "t": "2026-12-25T20:39:00Z",
-   "titel": "Coinbase bevestigt exploit van stortingsbug: bedrijfsgeld weg, klantgeld veilig; trackers schatten ~$80–86 mln",
-   "impact": "middel",
-   "bron": "Cryptopolitan",
-   "url": "https://www.cryptopolitan.com/coinbase-deposit-bug-drains-corporate-cash-with-theft-estimated-at-85-6m/"
+   "bron": "Archyde",
+   "url": "https://archyde.com/bitcoin-traded-near-49-000-sunday"
   }
  ]
 }
