@@ -1,26 +1,33 @@
 {
- "updated": "2026-12-27T11:44:27Z",
+ "updated": "2026-12-28T11:44:40Z",
  "items": [
   {
-   "t": "2026-12-27T10:53:00Z",
-   "titel": "BTC rond $49.700 (+1,8% in 24 uur) en zet koers naar $50.000; Fear & Greed nog op 13 (extreme angst)",
+   "t": "2026-12-28T08:54:00Z",
+   "titel": "BTC zakt onder $48.100 (−2,35% in 24 uur); Fear & Greed op 15, markt wacht op Fed-notulen van 30 december",
    "impact": "middel",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/bitcoin-price-50000-pieverse-rally-weekend-watch"
+   "bron": "UkrMedia",
+   "url": "https://ukrmedia.news/en/economics/crypto-prices-december-28-2026/"
   },
   {
-   "t": "2026-12-27T08:16:00Z",
-   "titel": "Weekbalans: BTC +4,7% (bereik $44.425–$50.681); spot-ETF's per saldo slechts +$7,6 mln in kerstweek",
-   "impact": "middel",
-   "bron": "CryptoTicker",
-   "url": "https://cryptoticker.io/en/crypto-market-week-52-2026/"
+   "t": "2026-12-28T07:17:00Z",
+   "titel": "VS voert luchtaanvallen uit op Cuba; Trump: militaire basis en marinewerf in Havana vernietigd",
+   "impact": "hoog",
+   "bron": "CBS News",
+   "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/"
   },
   {
-   "t": "2026-12-27T06:29:00Z",
-   "titel": "Markt rekent steeds meer op Fed-renteverhoging in januari; dollar sterker, BTC blijft onder $50.000 hangen",
+   "t": "2026-12-28T06:13:00Z",
+   "titel": "Golf cyberaanvallen op banken wereldwijd; BTC houdt rond $48.300 na kort boven $50.000 met kerst",
    "impact": "middel",
-   "bron": "Archyde",
-   "url": "https://archyde.com/bitcoin-traded-near-49-000-sunday"
+   "bron": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/28/bitcoin-price-quantum-exposed-supply-falls-1-77m-btc/"
+  },
+  {
+   "t": "2026-12-28T04:04:00Z",
+   "titel": "Trump laat chip-exportwet tegen China ingaan zonder te tekenen; BTC zakt 2% tot onder $48.500",
+   "impact": "middel",
+   "bron": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs"
   }
  ]
 }
