@@ -1,33 +1,40 @@
 {
- "updated": "2026-12-28T11:44:40Z",
+ "updated": "2026-12-29T11:44:48Z",
  "items": [
   {
-   "t": "2026-12-28T08:54:00Z",
-   "titel": "BTC zakt onder $48.100 (−2,35% in 24 uur); Fear & Greed op 15, markt wacht op Fed-notulen van 30 december",
+   "t": "2026-12-29T11:23:00Z",
+   "titel": "Amerikaanse 10-jaarsrente weer boven 5%; Cuba verbreekt diplomatieke banden met VS, futures licht lager",
    "impact": "middel",
-   "bron": "UkrMedia",
-   "url": "https://ukrmedia.news/en/economics/crypto-prices-december-28-2026/"
+   "bron": "Reuters (via Devdiscourse)",
+   "url": "https://www.devdiscourse.com/article/international/4026668-us-stocks-us-stock-futures-slip-as-ai-trade-and-cuba-jitters-persist-yields-jump"
   },
   {
-   "t": "2026-12-28T07:17:00Z",
-   "titel": "VS voert luchtaanvallen uit op Cuba; Trump: militaire basis en marinewerf in Havana vernietigd",
-   "impact": "hoog",
-   "bron": "CBS News",
-   "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/"
-  },
-  {
-   "t": "2026-12-28T06:13:00Z",
-   "titel": "Golf cyberaanvallen op banken wereldwijd; BTC houdt rond $48.300 na kort boven $50.000 met kerst",
+   "t": "2026-12-29T06:43:00Z",
+   "titel": "BTC herovert $49.000 na Cuba-dip naar $47.690; open interest futures hoogste sinds oktober 2025",
    "impact": "middel",
    "bron": "The Crypto Times",
-   "url": "https://www.cryptotimes.io/2026/12/28/bitcoin-price-quantum-exposed-supply-falls-1-77m-btc/"
+   "url": "https://cryptotimes.io/2026/12/29/bitcoin-price-today-btc-reclaims-49k-after-trumps-cuba-attack-futures-bets-hit-14-month-high"
   },
   {
-   "t": "2026-12-28T04:04:00Z",
-   "titel": "Trump laat chip-exportwet tegen China ingaan zonder te tekenen; BTC zakt 2% tot onder $48.500",
+   "t": "2026-12-29T00:09:00Z",
+   "titel": "Dollar sterker, aandelen en goud lager na VS-aanval op Cuba; markt rekent op minstens twee Fed-verhogingen in 2027",
    "impact": "middel",
-   "bron": "CoinDesk",
-   "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs"
+   "bron": "Reuters (via The Star)",
+   "url": "https://www.thestar.com.my/business/business-news/2026/12/29/world-stocks-under-pressure-dollar-gains-after-us-strike-on-cuba"
+  },
+  {
+   "t": "2026-12-28T23:44:00Z",
+   "titel": "Trump noemt Fed 'grootste en gevaarlijkste vijand' van de VS en eist laagste rente ter wereld",
+   "impact": "middel",
+   "bron": "ABC News",
+   "url": "https://abcnews.com/Business/trump-federal-reserve-biggest-dangerous-enemy-us/story?id=139219725"
+  },
+  {
+   "t": "2026-12-28T13:52:00Z",
+   "titel": "Wall Street opent lager na Cuba-aanval; BTC rond $48.600 na nachtelijk dieptepunt bij $47.700",
+   "impact": "middel",
+   "bron": "Investopedia (via Yahoo Finance)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
   }
  ]
 }
