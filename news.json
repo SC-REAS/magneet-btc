@@ -1,40 +1,47 @@
 {
- "updated": "2026-12-29T11:44:48Z",
+ "updated": "2026-12-30T11:44:45Z",
  "items": [
   {
-   "t": "2026-12-29T11:23:00Z",
-   "titel": "Amerikaanse 10-jaarsrente weer boven 5%; Cuba verbreekt diplomatieke banden met VS, futures licht lager",
+   "t": "2026-12-30T09:00:00Z",
+   "titel": "Recordjaar voor crypto-hacks: ruim $9 miljard buitgemaakt in 2026, meer dan drie keer zoveel als in 2025",
    "impact": "middel",
-   "bron": "Reuters (via Devdiscourse)",
-   "url": "https://www.devdiscourse.com/article/international/4026668-us-stocks-us-stock-futures-slip-as-ai-trade-and-cuba-jitters-persist-yields-jump"
+   "bron": "The Block",
+   "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701"
   },
   {
-   "t": "2026-12-29T06:43:00Z",
-   "titel": "BTC herovert $49.000 na Cuba-dip naar $47.690; open interest futures hoogste sinds oktober 2025",
+   "t": "2026-12-30T07:09:00Z",
+   "titel": "BTC rond $48.600 blijft hangen onder weerstand $50.000; steun $47.600-$48.000, angstindex in extreme angst",
    "impact": "middel",
    "bron": "The Crypto Times",
-   "url": "https://cryptotimes.io/2026/12/29/bitcoin-price-today-btc-reclaims-49k-after-trumps-cuba-attack-futures-bets-hit-14-month-high"
+   "url": "https://www.cryptotimes.io/2026/12/30/bitcoin-price-today-50k-resistance-holds-amid-mixed-etf-flows-and-neutral-technicals/"
   },
   {
-   "t": "2026-12-29T00:09:00Z",
-   "titel": "Dollar sterker, aandelen en goud lager na VS-aanval op Cuba; markt rekent op minstens twee Fed-verhogingen in 2027",
+   "t": "2026-12-30T07:07:00Z",
+   "titel": "Spot-bitcoin-ETF's 29 dec $12,7 mln uitstroom; einde driedaagse instroomreeks van $449 mln",
    "impact": "middel",
-   "bron": "Reuters (via The Star)",
-   "url": "https://www.thestar.com.my/business/business-news/2026/12/29/world-stocks-under-pressure-dollar-gains-after-us-strike-on-cuba"
+   "bron": "crypto.news",
+   "url": "https://crypto.news/bitcoin-etfs-end-449m-inflow-streak-blackrock/"
   },
   {
-   "t": "2026-12-28T23:44:00Z",
-   "titel": "Trump noemt Fed 'grootste en gevaarlijkste vijand' van de VS en eist laagste rente ter wereld",
-   "impact": "middel",
-   "bron": "ABC News",
-   "url": "https://abcnews.com/Business/trump-federal-reserve-biggest-dangerous-enemy-us/story?id=139219725"
+   "t": "2026-12-30T05:55:00Z",
+   "titel": "Fed-notulen vandaag 19:00 UTC; markt prijst ~90% kans op renteverhoging in januari, 10-jaarsrente 5,07%",
+   "impact": "hoog",
+   "bron": "Bloomberg (via Swissinfo)",
+   "url": "https://www.swissinfo.ch/eng/stocks-edge-up-as-2026-nears-end,-yen-advances:-markets-wrap/92612489"
   },
   {
-   "t": "2026-12-28T13:52:00Z",
-   "titel": "Wall Street opent lager na Cuba-aanval; BTC rond $48.600 na nachtelijk dieptepunt bij $47.700",
+   "t": "2026-12-29T22:44:00Z",
+   "titel": "VN-Veiligheidsraad zonder besluit over VS-aanval op Cuba; Trump sluit nieuwe aanvallen niet uit",
    "impact": "middel",
-   "bron": "Investopedia (via Yahoo Finance)",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+   "bron": "PBS NewsHour",
+   "url": "https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba"
+  },
+  {
+   "t": "2026-12-29T19:31:00Z",
+   "titel": "S&P 500 en Nasdaq -0,5%; 10-jaarsrente naar 5,06% en dollarindex op 106,79 drukken risicobeleggingen",
+   "impact": "middel",
+   "bron": "Reuters (via Kitco)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-29/stocks-little-changed-us-europe-day-after-cuba-strike"
   }
  ]
 }
