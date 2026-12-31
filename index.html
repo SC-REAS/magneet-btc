@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0716">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Magneet BTC Live – liquidatie-heatmap, magneten en koop/verkoopsignalen voor bitcoin</title>
@@ -142,16 +142,31 @@ body.stream .disc{display:block;grid-column:1/-1;text-align:center;font-size:15p
 body.stream .r{padding:12px 14px}body.stream .h b{font-size:28px}
 
 /* apart openen: ?view=heat|koers|slagveld|kans|kalender */
+body.solo{--sh:calc(100vh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+@supports (height:100dvh){body.solo{--sh:calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 body.solo .wrap>*{display:none!important}
-body.solo .wrap{max-width:none;padding:8px;height:100vh}
-body.solo-heat #chart,body.solo-koers #chart{display:block!important;height:calc(100vh - 16px)!important;margin:0}
-body.solo-slagveld #left{display:flex!important;flex-direction:column;height:calc(100vh - 16px)}body.solo-slagveld #left .wr{flex:1;height:auto}
-body.solo-kans #side2{display:block!important;height:calc(100vh - 16px);overflow:auto}
+body.solo .wrap{max-width:none;padding:calc(8px + env(safe-area-inset-top)) 8px calc(70px + env(safe-area-inset-bottom))}
+body.solo-heat #chart,body.solo-koers #chart{display:block!important;height:var(--sh)!important;min-height:0!important;margin:0}
+body.solo-slagveld #left{display:flex!important;flex-direction:column;min-height:var(--sh);margin:0}body.solo-slagveld #left .wr{flex:1 0 260px;height:auto}
+body.solo-kans #side2{display:block!important}
 body.solo-kalender #kal{display:block!important}
+/* balk onderaan bij los openen: altijd een weg terug en door naar de andere onderdelen */
+#soloNav{display:none}
+body.solo #soloNav{display:flex;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#soloNav::-webkit-scrollbar{display:none}
+#soloNav a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+#soloNav a.terug{position:sticky;left:0;z-index:1;background:var(--amb);border-color:var(--amb);color:#111}
+#soloNav a.on{border-color:var(--amb)}
+/* vegen op de grafiek: omhoog/omlaag scrolt de pagina, opzij schuift door de tijd */
+#chart{touch-action:pan-y}body.solo #chart{touch-action:none}
+#allesOnder{display:none}
+#nuBtn{position:absolute;left:10px;bottom:12px;z-index:3;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:var(--amb);color:#111;font:inherit;font-weight:800}#nuBtn[hidden]{display:none}
+.box{top:28px}#bP{white-space:normal}#pr .h>b:last-child{flex:0 0 auto}
+body.rustig:not(.stream):not(.solo) #allesOnder{display:block;width:100%;min-height:48px;margin-top:12px;font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#1d1740;color:var(--ink)}
 
 body.stream #tvw{grid-column:2;grid-row:3;height:auto;min-height:0;margin:0}
 body.tvon #chart{display:none!important}
-body.solo-tv #tvw{display:block!important;height:calc(100vh - 16px)!important;margin:0}
+body.solo-tv #tvw{display:block!important;height:var(--sh)!important;min-height:0!important;margin:0}
 /* Rustig scherm: alleen het belangrijkste */
 body:not(.rustig) #rust{display:none}
 body.stream #liqk{display:none}
@@ -242,6 +257,7 @@ body.stream #oord,body.rustig #oord,body.solo #oord{display:none!important}
   <div id="emaBox" hidden></div>
   <div class="chart" id="tvw" hidden style="background:#131722"><iframe id="tvwF" title="TradingView" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>
   <div class="chart" id="chart">
+    <button id="nuBtn" hidden>Terug naar nu ›</button>
     <canvas id="cv"></canvas><canvas id="cvx" style="pointer-events:none"></canvas>
     <div class="box" id="box" hidden>
       <div class="t">LIQUIDATIE-HEATMAP<span id="bronT"></span><br>KANS OM MAGNEET TE RAKEN (MET TREND)</div>
@@ -251,6 +267,7 @@ body.stream #oord,body.rustig #oord,body.solo #oord{display:none!important}
     </div>
   </div>
   <div class="tabs" id="tf" style="flex-wrap:wrap"><button id="rustAan" style="font-weight:700">🧘 Rustig scherm</button><button id="posBtn" style="font-weight:700">Mijn positie</button><button id="lesBtn" style="font-weight:700">📘 Lessen</button><button id="alm2" style="font-weight:700">🔕 Alarm uit</button><button data-tf="1m">1m</button><button data-tf="3m">3m</button><button data-tf="5m">5m</button><button data-tf="15m" class="on">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1u</button><button data-tf="4h">4u</button><button data-tf="12h">12u</button><button data-tf="1d">1d</button><button data-tf="1w">1w</button><button data-big="1" id="kalBtn2" class="onlystream">Kalender</button><button data-big="1" id="ytBtn">YouTube</button><a href="vlucht3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:#6fb8ff;color:#111;font-weight:800;text-decoration:none">✈️ Vlucht 3D</a><a href="slagveld3d.html" target="_blank" rel="noopener" id="sv3Btn" style="display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800;text-decoration:none">🎖️ Slagveld 3D</a><button data-big="1" id="tvwBtn" title="TradingView-grafiek met alle tekentools">TradingView</button><button data-big="1" id="dH" title="Horizontale lijn: klik op de grafiek">― Lijn</button><button data-big="1" id="dT" title="Trendlijn: klik twee punten">╱ Trend</button><button data-big="1" id="dU" title="Laatste lijn weg">↶</button><button data-big="1" id="dX" title="Alle lijnen weg">Wis</button><select id="solo" title="Een onderdeel apart openen" style="min-height:40px;width:auto;padding:4px 8px;font-size:14px"><option value="">Apart openen…</option><option value="heat">Liquidatie-heatmap</option><option value="koers">Koersgrafiek</option><option value="slagveld">Slagveld</option><option value="slagveld3d">Slagveld 3D</option><option value="kans">Raakkansen en signaal</option><option value="kalender">Kalender</option><option value="tv">TradingView</option></select></div><div class="tabs"><button data-big="1" id="vHeat" class="on">Heatmap</button><button id="bronBtn" title="Heatmap wisselen tussen Binance en Coinbase">Bron: Binance</button><button data-big="1" id="vKoers">Koers</button><button data-big="1" id="vAuto">Wissel 20 s</button><button data-big="1" id="kalBtn">Kalender</button><button data-big="1" id="alm">Alarm uit</button><button data-big="1" id="tvBtn">Live tv</button><button data-big="1" id="zIn" style="margin-left:auto">+</button><button data-big="1" id="zOut">−</button><button id="bigBtn" data-big="1">Breed scherm</button></div>
+  <button id="allesOnder">▼ Alles tonen</button>
   <div id="ptabs" class="ptabs" role="tablist" aria-label="Onderdelen"></div>
   <div id="leren"></div>
 
@@ -343,8 +360,9 @@ body.stream #oord,body.rustig #oord,body.solo #oord{display:none!important}
   </div>
   </div>
   <div class="disc">Made by Jeffrey Pengel · educatief · geen financieel advies · schattingen op basis van openbare data van Binance, Bybit en OKX</div>
-  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en futures-volume van Binance, Bybit en OKX samen (anders Binance spot), live elke 15 s. Met de knop Bron reken je de heatmap uit met de handel op Coinbase (spot, in dollars) in plaats van Binance. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies.</p>
+  <p class="mute" id="note">Magneet BTC Live toont live waar bitcoin-liquidaties liggen (magneten), hoe groot de kans is dat de koers ze raakt, en wanneer een koop- of verkoopsignaal (buy/sell signal) wordt gedetecteerd. Made by Jeffrey Pengel. Bron: Binance-koersen en futures-volume van Binance, Bybit en OKX samen (anders Binance spot), live elke 15 s. Met de knop Bron reken je de heatmap uit met de handel op Coinbase (spot, in dollars) in plaats van Binance. Liquidatiezones zijn geschat uit volume en hefboom 10–100x. Een zone verdwijnt zodra de koers hem raakt. Bedragen in $ zijn schattingen. Raakkans komt uit afstand en beweeglijkheid, bijgesteld met RSI, EMA en BOLL. Geen garantie, geen financieel advies. Bezoeken worden geteld per dag en per land, zonder namen.</p>
 </div>
+<nav id="soloNav" aria-label="Onderdelen"></nav>
 <div id="tv" hidden style="position:fixed;right:14px;bottom:14px;width:min(420px,92vw);aspect-ratio:16/9;z-index:50;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);border:2px solid #ffd23f;background:#000">
   <button id="tvX" style="position:absolute;right:6px;top:6px;z-index:2;min-height:32px;padding:2px 10px;border-radius:8px;border:0;background:#ffd23f;color:#111;font-weight:800">Sluiten</button>
   <iframe id="tvF" title="Live zakelijk nieuws" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -362,6 +380,7 @@ body.stream #oord,body.rustig #oord,body.solo #oord{display:none!important}
 <script src="munt.js?v=2"></script>
 <script src="ema.js?v=1"></script>
 <script src="oordeel.js?v=1"></script>
+<script src="teller.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -506,6 +525,7 @@ function draw(){
   tag(H.P,fmt(H.P),'','#22d39a','#06150f');
   try{const V=valZoek();if(V)[[V.plaf,'plafond','#ffb020'],[V.L,'bodem','#ff4d6a']].forEach(([p,t,col])=>{if(p>pmin&&p<pmax){g.strokeStyle=col;g.lineWidth=1.5;g.setLineDash([8,5]);g.beginPath();g.moveTo(0,y(p));g.lineTo(cw,y(p));g.stroke();g.setLineDash([]);g.lineWidth=1;g.font='700 12px system-ui';const tx=t+' '+fmt(p),tw=g.measureText(tx).width+10;g.fillStyle='rgba(10,7,22,.85)';g.fillRect(2,y(p)-20,tw,16);g.fillStyle=col;g.fillText(tx,7,y(p)-7)}})}catch(e){}
   if(A.mag&&!(A.mag.p>pmin&&A.mag.p<pmax)){const top=A.mag.p>=pmax,yy=top?14:Hh-14,tx=`🧲 magneet ${fmt(A.mag.p)} ${top?'↑ boven':'↓ onder'} beeld`;g.font='700 12px system-ui';const tw=g.measureText(tx).width+12;g.fillStyle='#ffd23f';g.fillRect(cw-tw-4,yy-10,tw,20);g.fillStyle='#111';g.fillText(tx,cw-tw+2,yy+4)}
+  $('nuBtn').hidden=!(pan>0||Math.abs(yOff)>1e-9||yz!==1);$('nuBtn').textContent=pan>0?'Je kijkt naar eerder · naar nu ›':'Koers in beeld ›';
   window.__map={s0,E,xw,pmin,pmax,Hh,cw,W,t:H.t,N:H.N};try{drawLines(g)}catch(e){}
 }
 
@@ -570,6 +590,7 @@ function rustKaart(A){
 function rustZet(on){document.body.classList.toggle('rustig',on);try{localStorage.setItem('mgRustig',on?'1':'0')}catch(e){}if(data)render();try{window.dispatchEvent(new Event('resize'))}catch(e){}}
 $('rust').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')rustOpen=e.target.open},true);
 $('rust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='pos')$('posBtn').click();else if(a==='alarm'){$('alm2').click();setTimeout(()=>{if(data)render()},50)}else if(a==='alles'){rustZet(false);scrollTo(0,0)}else if(a==='vlucht')location.href=metMunt('vlucht3d.html');else if(a==='deel'){const d={title:`Magneet ${KOP} Live`,text:`Waar gaat ${ISBTC?'bitcoin':MI.naam} naartoe? Bekijk live de magneet 🧲`,url:'https://sc-reas.github.io/magneet-btc/'+(ISBTC?'':'?coin='+KEUZE)};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(d.url);b.textContent='✓ Link gekopieerd'}catch(e){}}}});
+$('allesOnder').addEventListener('click',()=>{rustZet(false);$('ptabs').scrollIntoView({block:'start'})});
 $('rustAan').addEventListener('click',()=>{rustZet(true);scrollTo(0,0)});
 try{if(!document.body.classList.contains('stream')&&localStorage.getItem('mgRustig')!=='0')document.body.classList.add('rustig')}catch(e){if(!document.body.classList.contains('stream'))document.body.classList.add('rustig')}
 
@@ -1003,8 +1024,10 @@ setInterval(()=>{if(!data)return;const P=data.A.P;if(lastP){for(const L of LN){c
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='h')setMode('h');if(e.key==='t')setMode('t');if(e.key==='Escape'&&dMode)setMode(dMode)});
 
 /* apart openen */
-{const v=new URLSearchParams(location.search).get('view');if(v){document.body.classList.add('solo','solo-'+v);if(v==='koers'||v==='heat'){auto=false;view=v;}setTimeout(()=>{if(data)render();draw();try{kal()}catch(e){}},300)}}
-$('solo').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const a=document.createElement('a');a.href=metMunt(v==='slagveld3d'?'slagveld3d.html':location.pathname+'?view='+v);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();e.target.value=''});
+{const DEEL={heat:'Heatmap',koers:'Koers',kans:'Raakkansen',slagveld:'Slagveld',kalender:'Kalender',tv:'TradingView'},v=new URLSearchParams(location.search).get('view');
+if(Object.prototype.hasOwnProperty.call(DEEL,v)&&!document.body.classList.contains('stream')){document.body.classList.remove('rustig');document.body.classList.add('solo','solo-'+v);
+  $('soloNav').innerHTML=`<a class="terug" href="${metMunt(location.pathname)}">‹ Hele pagina</a>`+Object.keys(DEEL).map(k=>`<a href="${metMunt(location.pathname+'?view='+k)}"${k===v?' class="on" aria-current="page"':''}>${DEEL[k]}</a>`).join('');if(v==='koers'||v==='heat'){auto=false;view=v;}setTimeout(()=>{if(data)render();draw();try{kal()}catch(e){}},300)}}
+$('solo').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const a=document.createElement('a');a.href=metMunt(v==='slagveld3d'?'slagveld3d.html':location.pathname+'?view='+v);if(innerWidth>700){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();e.target.value=''});
 
 /* TradingView-grafiek (Bybit BTC/USDC) met hun eigen tekentools, wisselbaar met onze heatmap */
 const TVI={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','4h':'240','12h':'720','1d':'D','1w':'W'};
@@ -1016,12 +1039,13 @@ if(new URLSearchParams(location.search).get('view')==='tv'){$('tvwF').src=tvwSrc
 
 /* TradingView-achtig bedienen: slepen = terug in de tijd, slepen op de prijsas = schalen, dubbelklik = terug naar nu, kruisdraad met gegevens */
 {let drag=null,raf=0;const ch=$('chart'),redraw=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;draw()})};
- ch.addEventListener('pointerdown',e=>{if(dMode||e.button!==0)return;const M=window.__map;if(!M)return;const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left;drag={x:e.clientX,y:e.clientY,pan,yz,yOff,axis:x>M.cw,span:M.pmax-M.pmin,Hh:M.Hh,xw:M.xw};ch.setPointerCapture(e.pointerId);ch.style.cursor=drag.axis?'ns-resize':'grabbing'});
- ch.addEventListener('pointermove',e=>{xhair(e);if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ ch.addEventListener('pointerdown',e=>{if(!e.isPrimary){drag=null;return}if(dMode||e.button!==0)return;const M=window.__map;if(!M)return;const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left;drag={x:e.clientX,y:e.clientY,pan,yz,yOff,axis:x>M.cw,span:M.pmax-M.pmin,Hh:M.Hh,xw:M.xw};ch.setPointerCapture(e.pointerId);ch.style.cursor=drag.axis?'ns-resize':'grabbing'});
+ ch.addEventListener('pointermove',e=>{xhair(e);if(!drag)return;const dx=e.clientX-drag.x,dy=e.pointerType==='touch'&&!drag.axis&&!document.body.classList.contains('solo')?0:e.clientY-drag.y;
    if(drag.axis){yz=Math.max(.2,Math.min(5,drag.yz*Math.exp(dy/150)))}else{pan=Math.max(0,Math.round(drag.pan+dx/drag.xw));yOff=drag.yOff+dy/drag.Hh*drag.span}redraw()});
  const end=()=>{if(!drag)return;drag=null;ch.style.cursor=dMode?'crosshair':''};ch.addEventListener('pointerup',end);ch.addEventListener('pointercancel',end);
  ch.addEventListener('pointerleave',()=>{const c=$('cvx');c.getContext('2d').clearRect(0,0,c.width,c.height)});
  ch.addEventListener('dblclick',()=>{pan=0;yz=1;yOff=0;draw()});
+ $('nuBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('nuBtn').addEventListener('click',e=>{e.stopPropagation();pan=0;yz=1;yOff=0;draw()});
  const iv={'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'4h':144e5,'12h':432e5,'1d':864e5,'1w':6048e5};
  function xhair(e){const M=window.__map,c=$('cvx');if(!M||!data)return;const d=Math.min(2,devicePixelRatio||1),W=c.clientWidth,Hh=c.clientHeight;if(c.width!==Math.round(W*d)){c.width=Math.round(W*d);c.height=Math.round(Hh*d)}
    const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,Hh);const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<0||y<0||x>M.cw||y>Hh)return;

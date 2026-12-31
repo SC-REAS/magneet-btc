@@ -1,6 +1,6 @@
 # Magneet BTC Live — overdracht
 
-Bijgewerkt: 21 december 2026 (Paramaribo-tijd)
+Bijgewerkt: 31 december 2026 (Paramaribo-tijd)
 Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de paginatekst)
 
 ## Waar alles staat
@@ -32,6 +32,8 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 | `vlucht3d.html` | 3D-vlucht (three.js r128): kaarsen als torens, liquidatiezones als gloeiende lagen, zones vooruit met kans, magneet als gouden ring; camera volgt een vliegtuigje met lichtspoor dat in 38 s door de grafiek vliegt en door de magneetring duikt; deeltjes worden naar de magneet gezogen; op de grond een verkaveling (weg, kavelgrenzen, per kaars een huisje: groen dak = omhoog, rood = omlaag, grootte = volume, bomen, gouden kavel met lichtstraal onder de magneet); slepen = rondkijken; ?stream=1 zonder knoppen; **?shorts=1** = Shorts-versie om op te nemen (grote vraag "Waar gaat bitcoin vandaag naartoe?", na ±30 s het antwoord met magneet en kans, onderaan de naam); knop 📤 Deel. `og.png` = voorbeeldplaatje bij het delen van de link (WhatsApp e.d.). Rekenkern is een kopie van build/analyse uit index.html (bij wijziging daar opnieuw kopiëren) |
 | `oordeel.js` | Eindoordeel, gedeeld door pagina en leerscript: 7 signalen (trend, EMA, RSI, BOLL, zones, magneet, stuiter) die elk omhoog/omlaag/niets zeggen, de weging, en de kansbijstelling per tijdvak en drukte (`kurve`, `cel`). Wijzig je dit bestand, hoog dan `?v=` in index.html op |
 | `oordeel.json` | Elk uur door `tools/leer.js`: per signaal hoe vaak het na 4 uur goed zat (60/30/7 dagen, z-score, gewicht), het eindoordeel stap voor stap nagekeken (alleen met wat toen bekend was), scorebord 7/30 dagen, en het geleerde bereik (q80/q95) |
+| `teller.js` | Bezoekersteller (31 dec 2026), gedeeld door de drie pagina's: telt bij Abacus (abacus.jasoncameron.dev, gratis, geen account) totaal, per dag, per land (geschat uit tijdzone) en nieuwe apparaten. Niet geteld: stream, robots, apparaten met `mgNietTellen=1`. Wijzig je dit bestand, hoog dan `?v=` op in alle vier de pagina's |
+| `bezoekers.html` | Cijfers van de teller. Wie hem opent, telt op dat apparaat niet meer mee (knop om dat te wijzigen) |
 | `OVERDRACHT.md` | Dit bestand |
 
 ## Wat de pagina doet (geen AI in de pagina, alles live berekend)
@@ -85,6 +87,7 @@ Eigenaar: Jeffrey Pengel · "Made by Jeffrey Pengel" (geen SC-REAS-naam in de pa
 - **Tabbladen en eindoordeel** (21 dec 2026): de volledige pagina (Alles tonen) staat in vijf tabbladen onder de grafiek: **Nu** (Wat nu, plannen, raakkansen), **Markt** (liquidatiekaart, slagveld, BTC per munt), **Agenda & nieuws** (agenda, FedWatch, kalender, nieuws; rode stip bij groot nieuws of moment), **🧠 Trefzekerheid** (scorebord en signalen) en **Oefenen & doelen** (winstdoel, inkomen, papiergeld, instellingen). Laatste tab onthouden op het apparaat. Minder gebruikte knoppen (tekenen, TradingView, YouTube, Slagveld 3D, live tv, kalender, breed scherm, apart openen) zitten achter **⋯ Meer**. Stream, rustig scherm en `?view=` werken zoals voorheen
 - **Eindoordeel** (geel/groen/rood kader boven de grafiek, ook één regel in het rustige scherm): telt alleen signalen mee die over 60 dagen aantoonbaar beter of slechter dan kop of munt waren (z ≥ 2, n ≥ 100); anders WACHTEN. Nieuws met impact hoog (laatste 3 uur) of een agendamoment (2 uur ervoor tot 30 min erna) = altijd WACHTEN en een 1,5× breder bereik. Toont het bereik voor 4 uur (8 van 10 en 19 van 20 keer), geleerd uit eigen metingen. **Eerste meting (21 dec):** geen enkel signaal haalt het, op geen enkele termijn van 1 tot 24 uur (47–55%); het geleerde bereik klopt wel (oude 95%-band raakte 92%, nu bijgesteld). Bij Wat nu staat daarom een kanttekening zolang niets betrouwbaar is
 - **Fijner bijleren**: `calib.json` heeft nu ook `fijn` (bijstelling per tijdvak van de dag × rustige/drukke markt), eerlijk getoetst op het laatste derde. De pagina gebruikt hem alleen als `fijn.beter` waar is. Eerste meting: niet beter (Brier 0,211 tegen 0,207), dus de algemene bijstelling blijft
+- **Los openen** (31 dec 2026): `?view=` heeft onderaan een vaste balk met "‹ Hele pagina" en de andere onderdelen; rustig scherm staat daar uit, anders bleven Raakkansen, Slagveld en Kalender leeg. Op de grafiek scrolt omhoog/omlaag vegen de pagina en schuift opzij vegen door de tijd. Rustig scherm heeft ook onder de grafiek een knop "Alles tonen". Is de grafiek verschoven (de candles zijn dan van eerder, het prijslabel rechts is wel van nu), dan staat er een gele knop "naar nu"
 - Telefoon: de regel "Instap · stop · doel" in Twee plannen brak niet af en maakte de pagina 86 px te breed; opgelost
 
 ## Geplande taak
