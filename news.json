@@ -1,47 +1,40 @@
 {
- "updated": "2026-12-30T11:44:45Z",
+ "updated": "2026-12-31T11:50:00Z",
  "items": [
   {
-   "t": "2026-12-30T09:00:00Z",
-   "titel": "Recordjaar voor crypto-hacks: ruim $9 miljard buitgemaakt in 2026, meer dan drie keer zoveel als in 2025",
+   "t": "2026-12-31T08:54:00Z",
+   "titel": "Spot-bitcoin-ETF's 30 dec $53 mln instroom, Fidelity +$56,7 mln; weektotaal $188 mln",
    "impact": "middel",
-   "bron": "The Block",
-   "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701"
+   "bron": "Cointelegraph (via cryptonews.net)",
+   "url": "https://cryptonews.net/news/bitcoin/33969988/"
   },
   {
-   "t": "2026-12-30T07:09:00Z",
-   "titel": "BTC rond $48.600 blijft hangen onder weerstand $50.000; steun $47.600-$48.000, angstindex in extreme angst",
+   "t": "2026-12-31T07:42:00Z",
+   "titel": "Trump tekent 15% importtarief op geraffineerd koper per 1 jan (30% in 2028); koperfutures tot +18%",
    "impact": "middel",
-   "bron": "The Crypto Times",
-   "url": "https://www.cryptotimes.io/2026/12/30/bitcoin-price-today-50k-resistance-holds-amid-mixed-etf-flows-and-neutral-technicals/"
+   "bron": "Seoul Economic Daily (Reuters/Bloomberg)",
+   "url": "https://en.sedaily.com/world/2026/12/31/copper-futures-surge-18-percent-as-trump-imposes-15-percent"
   },
   {
-   "t": "2026-12-30T07:07:00Z",
-   "titel": "Spot-bitcoin-ETF's 29 dec $12,7 mln uitstroom; einde driedaagse instroomreeks van $449 mln",
-   "impact": "middel",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/bitcoin-etfs-end-449m-inflow-streak-blackrock/"
-  },
-  {
-   "t": "2026-12-30T05:55:00Z",
-   "titel": "Fed-notulen vandaag 19:00 UTC; markt prijst ~90% kans op renteverhoging in januari, 10-jaarsrente 5,07%",
+   "t": "2026-12-31T05:40:00Z",
+   "titel": "BTC +7% naar ~$51.250 door short squeeze ($343 mln shorts geliquideerd) en akkoord over quantum-upgrade",
    "impact": "hoog",
-   "bron": "Bloomberg (via Swissinfo)",
-   "url": "https://www.swissinfo.ch/eng/stocks-edge-up-as-2026-nears-end,-yen-advances:-markets-wrap/92612489"
+   "bron": "crypto.news",
+   "url": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
   },
   {
-   "t": "2026-12-29T22:44:00Z",
-   "titel": "VN-Veiligheidsraad zonder besluit over VS-aanval op Cuba; Trump sluit nieuwe aanvallen niet uit",
+   "t": "2026-12-30T21:00:00Z",
+   "titel": "Wall Street derde verliesdag op rij na Fed-notulen; 10-jaarsrente boven 5% drukt risicobeleggingen",
    "impact": "middel",
-   "bron": "PBS NewsHour",
-   "url": "https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba"
+   "bron": "Kiplinger",
+   "url": "https://www.kiplinger.com/investing/stocks/stocks-extend-losing-streak-after-fed-minutes-stock-market-today"
   },
   {
-   "t": "2026-12-29T19:31:00Z",
-   "titel": "S&P 500 en Nasdaq -0,5%; 10-jaarsrente naar 5,06% en dollarindex op 106,79 drukken risicobeleggingen",
-   "impact": "middel",
-   "bron": "Reuters (via Kitco)",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-29/stocks-little-changed-us-europe-day-after-cuba-strike"
+   "t": "2026-12-30T19:00:00Z",
+   "titel": "Fed-notulen: bijna alle leden zien meer renteverhogingen, enkelen open voor grotere stappen; januari-hike ingeprijsd",
+   "impact": "hoog",
+   "bron": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html"
   }
  ]
 }
