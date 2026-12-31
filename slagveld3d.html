@@ -31,12 +31,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #rng button{font-size:13px;padding:0 10px}
 #rng .m{color:var(--mute);font-size:12px}
 #msg{left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;max-width:320px}
-@media(max-width:600px){#st{width:auto;left:10px;top:52px;right:10px;padding:6px 10px}#st .p{font-size:22px}#st .r.m,#st>.m:last-child{display:none}#leg{right:10px;font-size:12px;gap:8px}#leg a{display:none}#rng{padding:6px}#rng .m{display:none}}
+@media(max-width:600px){#st{width:auto;left:10px;top:92px;right:10px;padding:6px 10px}#st .p{font-size:22px}#st .r.m,#st>.m:last-child{display:none}#leg{right:10px;font-size:12px;gap:8px}#leg>span{font-size:11px}#leg a{order:-1;display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:8px;background:var(--amb);color:#111;font-weight:800}#rng{padding:6px}#rng .m{display:none}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><select id="land" title="Kies een land" aria-label="Land"></select><a href="./" title="Terug naar Magneet BTC Live">← Magneet <span data-mc>BTC</span></a></div>
+<div class="hud" id="leg"><span><i style="background:var(--grn)"></i>Stieren · bied-liquiditeit</span><span><i style="background:var(--red)"></i>Beren · laat-liquiditeit</span><select id="land" title="Kies een land" aria-label="Land"></select><a href="./" title="Terug naar Magneet BTC Live">‹ Magneet&nbsp;<span data-mc>BTC</span></a></div>
 <div class="hud" id="st">
   <div class="m" id="src">Orderboek laden…</div>
   <div class="p" id="px">–</div>

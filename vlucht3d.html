@@ -26,6 +26,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #knop button,#knop a{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:#1d1740;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 #merk{left:12px;bottom:12px;font-size:12px;color:var(--mute);padding:6px 10px}
 #laad{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mute)}
+#knop .terug,#shTerug{background:var(--amb);border-color:var(--amb);color:#111}
+#shTerug{display:none;position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:9;min-height:44px;align-items:center;padding:8px 16px;border-radius:10px;font-weight:800;text-decoration:none}body.shorts.tik #shTerug{display:flex}
 body.stream #knop{display:none}
 #hook,#antw,#cta{display:none;position:fixed;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .6s;text-shadow:0 2px 14px #000,0 0 30px #000}
 body.shorts #hook,body.shorts #antw,body.shorts #cta{display:block}
@@ -36,7 +38,7 @@ body.shorts #top,body.shorts #knop,body.shorts #merk{display:none}
 #antw small{display:block;font-size:.42em;color:#eee9ff;font-weight:700;margin-top:10px}
 #cta{bottom:7%;font-size:min(4.6vw,24px);font-weight:800;padding:0 16px}
 #cta small{display:block;font-size:.6em;color:#9a92bd;font-weight:500;margin-top:4px}
-@media (max-width:600px){#knop{bottom:54px}#top .p{font-size:26px}}
+@media (max-width:600px){#knop{bottom:54px;left:12px;right:12px;flex-wrap:wrap;justify-content:center}#knop .terug{order:-1}#top .p{font-size:26px}}
 </style>
 </head>
 <body>
@@ -46,7 +48,8 @@ body.shorts #top,body.shorts #knop,body.shorts #merk{display:none}
 <div id="hook">Waar gaat <span data-mn>bitcoin</span><br>vandaag naartoe?<small id="hookP"></small></div>
 <div id="antw"></div>
 <div id="cta">Elke dag de magneet 🧲 Magneet <span data-mc>BTC</span> Live<small>educatief · geen financieel advies</small></div>
-<div class="hud" id="knop"><button id="bP">⏸</button><button id="bR">↻</button><button id="bD">📤 Deel</button><a href="?shorts=1">🎬 Shorts</a><a href="./">←</a></div>
+<div class="hud" id="knop"><button id="bP">⏸</button><button id="bR">↻</button><button id="bD">📤 Deel</button><a href="?shorts=1">🎬 Shorts</a><a href="./" class="terug">‹ Terug</a></div>
+<a href="./" id="shTerug" class="terug">‹ Terug</a>
 <div class="hud" id="merk">Magneet <span data-mc>BTC</span> Live · Made by Jeffrey Pengel · geen financieel advies</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="munt.js?v=2"></script>
@@ -55,10 +58,10 @@ body.shorts #top,body.shorts #knop,body.shorts #merk{display:none}
 {
 const $=id=>document.getElementById(id);
 if(/[?&]stream=1/.test(location.search))document.body.classList.add('stream');
-const SHORTS=/[?&]shorts=1/.test(location.search);if(SHORTS)document.body.classList.add('shorts');
+const SHORTS=/[?&]shorts=1/.test(location.search);if(SHORTS){document.body.classList.add('shorts');/* tik = 4 s een terugknop, zodat de opname zelf schoon blijft */let t=0;addEventListener('pointerdown',()=>{document.body.classList.add('tik');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('tik'),4000)})}
 const fmt=prijs;
 document.querySelectorAll('[data-mc]').forEach(x=>x.textContent=MUNT);if(!ISBTC)document.querySelectorAll('[data-mn]').forEach(x=>x.textContent=MI.naam);document.title='Vlucht 3D – Magneet '+KOP;
-document.querySelectorAll('#knop a').forEach(a=>a.href=metMunt(a.getAttribute('href')));
+document.querySelectorAll('#knop a,#shTerug').forEach(a=>a.href=metMunt(a.getAttribute('href')));
 /* rekenkern: gekopieerd uit index.html (build/analyse) */
 const pct=(a,b)=>(a-b)/b*100;
 const ema=(a,n)=>{const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e};
