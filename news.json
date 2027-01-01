@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-31T11:50:00Z",
+ "updated": "2027-01-01T11:50:00Z",
  "items": [
   {
-   "t": "2026-12-31T08:54:00Z",
-   "titel": "Spot-bitcoin-ETF's 30 dec $53 mln instroom, Fidelity +$56,7 mln; weektotaal $188 mln",
+   "t": "2027-01-01T06:11:00Z",
+   "titel": "BTC begint 2027 rond $49.100, ruim 4% lager na piek boven $51.000; $258 mln liquidaties, vooral longs",
    "impact": "middel",
-   "bron": "Cointelegraph (via cryptonews.net)",
-   "url": "https://cryptonews.net/news/bitcoin/33969988/"
+   "bron": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2027/01/01/bitcoin-enters-2027-near-49k-cryptoquant-projects-99k-price-with-post-quantum-caveat/"
   },
   {
-   "t": "2026-12-31T07:42:00Z",
-   "titel": "Trump tekent 15% importtarief op geraffineerd koper per 1 jan (30% in 2028); koperfutures tot +18%",
+   "t": "2026-12-31T21:30:00Z",
+   "titel": "Trump verhoogt importtarief op Canadese auto's en auto-onderdelen van 25% naar 35%",
    "impact": "middel",
-   "bron": "Seoul Economic Daily (Reuters/Bloomberg)",
-   "url": "https://en.sedaily.com/world/2026/12/31/copper-futures-surge-18-percent-as-trump-imposes-15-percent"
+   "bron": "CryptoTicker (proclamatie Witte Huis)",
+   "url": "https://cryptoticker.io/en/trump-canada-car-tariffs-35-percent-crypto-news/"
   },
   {
-   "t": "2026-12-31T05:40:00Z",
-   "titel": "BTC +7% naar ~$51.250 door short squeeze ($343 mln shorts geliquideerd) en akkoord over quantum-upgrade",
+   "t": "2026-12-31T21:24:00Z",
+   "titel": "Wall Street sluit 2026 af met vierde verliesdag op rij; 10-jaarsrente rond 5,2%, BTC -44,5% over het jaar",
+   "impact": "middel",
+   "bron": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html"
+  },
+  {
+   "t": "2026-12-31T17:08:00Z",
+   "titel": "Olie +7% naar ~$90 (Brent): Trump overweegt nieuwe aanvallen op Iran; Houthi's vallen Saudi-Arabië aan",
    "impact": "hoog",
-   "bron": "crypto.news",
-   "url": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
+   "bron": "Reuters (via GV Wire)",
+   "url": "https://gvwire.com/2026/12/31/oil-surges-7-as-trump-weighs-resuming-iran-strikes/"
   },
   {
-   "t": "2026-12-30T21:00:00Z",
-   "titel": "Wall Street derde verliesdag op rij na Fed-notulen; 10-jaarsrente boven 5% drukt risicobeleggingen",
+   "t": "2026-12-31T15:15:00Z",
+   "titel": "Spot-bitcoin-ETF's op weg naar eerste jaar met netto-uitstroom: -$7,3 mld in 2026; 30 dec +$53 mln",
    "impact": "middel",
-   "bron": "Kiplinger",
-   "url": "https://www.kiplinger.com/investing/stocks/stocks-extend-losing-streak-after-fed-minutes-stock-market-today"
-  },
-  {
-   "t": "2026-12-30T19:00:00Z",
-   "titel": "Fed-notulen: bijna alle leden zien meer renteverhogingen, enkelen open voor grotere stappen; januari-hike ingeprijsd",
-   "impact": "hoog",
-   "bron": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html"
+   "bron": "CoinMarketCap (data SoSoValue)",
+   "url": "https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026"
   }
  ]
 }
