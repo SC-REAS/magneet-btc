@@ -1,40 +1,47 @@
 {
- "updated": "2027-01-01T11:50:00Z",
+ "updated": "2027-01-02T11:50:00Z",
  "items": [
   {
-   "t": "2027-01-01T06:11:00Z",
-   "titel": "BTC begint 2027 rond $49.100, ruim 4% lager na piek boven $51.000; $258 mln liquidaties, vooral longs",
+   "t": "2027-01-02T08:12:00Z",
+   "titel": "Fear & Greed-index zakt naar 12 (extreme angst); bitcoin-ETF's oudjaar -$32 mln, maandag weer handel",
    "impact": "middel",
-   "bron": "The Crypto Times",
-   "url": "https://www.cryptotimes.io/2027/01/01/bitcoin-enters-2027-near-49k-cryptoquant-projects-99k-price-with-post-quantum-caveat/"
+   "bron": "CryptoTicker (data Farside)",
+   "url": "https://cryptoticker.io/en/crypto-market-january-2-2027/"
   },
   {
-   "t": "2026-12-31T21:30:00Z",
-   "titel": "Trump verhoogt importtarief op Canadese auto's en auto-onderdelen van 25% naar 35%",
-   "impact": "middel",
-   "bron": "CryptoTicker (proclamatie Witte Huis)",
-   "url": "https://cryptoticker.io/en/trump-canada-car-tariffs-35-percent-crypto-news/"
-  },
-  {
-   "t": "2026-12-31T21:24:00Z",
-   "titel": "Wall Street sluit 2026 af met vierde verliesdag op rij; 10-jaarsrente rond 5,2%, BTC -44,5% over het jaar",
-   "impact": "middel",
-   "bron": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html"
-  },
-  {
-   "t": "2026-12-31T17:08:00Z",
-   "titel": "Olie +7% naar ~$90 (Brent): Trump overweegt nieuwe aanvallen op Iran; Houthi's vallen Saudi-Arabië aan",
+   "t": "2027-01-02T07:26:00Z",
+   "titel": "Iran vuurt raketten af op VS-bases in zes landen (o.a. Saoedi-Arabië, VAE, Qatar); één dode in Dubai",
    "impact": "hoog",
-   "bron": "Reuters (via GV Wire)",
-   "url": "https://gvwire.com/2026/12/31/oil-surges-7-as-trump-weighs-resuming-iran-strikes/"
+   "bron": "Stars and Stripes",
+   "url": "https://www.stripes.com/theaters/middle_east/2027-01-02/iran-retaliation-strikes-us-forces-23925253.html"
   },
   {
-   "t": "2026-12-31T15:15:00Z",
-   "titel": "Spot-bitcoin-ETF's op weg naar eerste jaar met netto-uitstroom: -$7,3 mld in 2026; 30 dec +$53 mln",
+   "t": "2027-01-02T04:00:00Z",
+   "titel": "BTC zakt naar ~$46.500 na aanvallen op Iran; $465 mln liquidaties in 24 uur, bijna $400 mln longs",
    "impact": "middel",
-   "bron": "CoinMarketCap (data SoSoValue)",
-   "url": "https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026"
+   "bron": "Bitcoin.com News (data Coinglass)",
+   "url": "https://news.bitcoin.com/crypto-news/bitcoin-sinks-to-46-5k-as-us-and-israel-strike-iran/"
+  },
+  {
+   "t": "2027-01-02T02:10:00Z",
+   "titel": "Trump houdt vandaag om 14:00 UTC (11:00 Paramaribo) persconferentie over de aanvallen op Iran",
+   "impact": "hoog",
+   "bron": "APA",
+   "url": "https://en.apa.az/america/trump-to-hold-press-conference-on-strikes-against-iran-545743"
+  },
+  {
+   "t": "2027-01-01T23:43:00Z",
+   "titel": "VS en Israël lanceren nieuwe gezamenlijke aanvallen op Iran; Trump: raket-, lucht- en drone-aanval",
+   "impact": "hoog",
+   "bron": "Euronews",
+   "url": "https://www.euronews.com/2027/01/02/us-and-israel-launch-massive-strikes-across-iran-trump-warns-tehran-against-retaliation"
+  },
+  {
+   "t": "2027-01-01T22:41:00Z",
+   "titel": "AP: VS voorbereid op dagenlange aanvallen op Iran; strijd om Straat van Hormuz laait op",
+   "impact": "hoog",
+   "bron": "AP (via ClickOnDetroit)",
+   "url": "https://www.clickondetroit.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
   }
  ]
 }
